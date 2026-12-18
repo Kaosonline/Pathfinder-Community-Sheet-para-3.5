@@ -1,0 +1,5 @@
+# Roll20 exige line endings Unix (LF) nos arquivos da ficha
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
