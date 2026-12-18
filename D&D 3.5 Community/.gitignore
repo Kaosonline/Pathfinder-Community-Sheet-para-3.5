@@ -1,0 +1,6 @@
+# Root level ignores
+node_modules/
+dist/
+prod/
+.vscode/
+.clineignore

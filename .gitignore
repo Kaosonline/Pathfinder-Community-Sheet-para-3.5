@@ -1,0 +1,15 @@
+# clone de referencia do repo do Roll20 (nao faz parte do projeto)
+repo/
+
+# artefatos de build/dependencias
+node_modules/
+dist/
+prod/
+out/
+
+# editor
+.vscode/
+.clineignore
+
+# logs e temporarios
+*.log
