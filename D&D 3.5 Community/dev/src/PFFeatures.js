@@ -9,7 +9,7 @@ import * as PFMacros from './PFMacros';
 import * as PFMenus from './PFMenus';
 import * as PFAbility from './PFAbility';
 
-export var featureLists = ["class-ability", "feat", "racial-trait", "trait", 'npc-spell-like-abilities'],
+export var featureLists = ["class-ability", "feat", "racial-trait", 'npc-spell-like-abilities'],
 migrateMap  = {
 	'feat':{'copyAttrs':['name','short-description','used','used_max','showinmenu','description','max-calculation','ability_type'],
 		'LU':['_name','_short-description','_used','_used_max','_showinmenu','_description','_macro-text','_npc-macro-text','_max-calculation','_ability_type'],
@@ -21,10 +21,6 @@ migrateMap  = {
 		'hasNPCMacro':true,
 		'classDefault':'@{level}',
 		'ruleCategory':'racial-traits'},
-	'trait':{'copyAttrs':['name','short-description','used','used_max','showinmenu','description','max-calculation','ability_type'],
-		'LU':['_name','_short-description','_used','_used_max','_showinmenu','_description','_macro-text','_max-calculation','_ability_type'],
-		'classDefault':'@{level}',
-		'ruleCategory':'traits'},
 	'class-ability':{'copyAttrs':['name','short-description','used','used_max','showinmenu','description','max-calculation'],
 		'LU':['_name','_short-description','_used','_used_max','_showinmenu','_description','_macro-text','_max-calculation','_class-number'],
 		'ruleCategory':'class-features',
@@ -36,12 +32,10 @@ migrateMap  = {
 		'ruleCategory':'spell-like-abilities'},
 };
 var migrateButtonMap = {
-	merge_traits_now:'trait',
 	merge_race_traits_now:'racial-trait',
 	merge_feats_now:'feat',
 	merge_class_features_now:'class-ability',
 	merge_slas_now:'npc-spell-like-abilities',
-	delete_traits_now:'trait',
 	delete_race_traits_now:'racial-trait',
 	delete_feats_now:'feat',
 	delete_class_features_now:'class-ability',
@@ -52,7 +46,6 @@ otherCommandMacros = {
 	'class-ability':" [^{original-class-features-list}](~@{character_id}|class-ability_button)",
 	'feat':" [^{original-feats-list}](~@{character_id}|REPLACENPCfeat_button)",
 	'racial-trait':" [^{original-racial-traits-list}](~@{character_id}|REPLACENPCracial-trait_button)",
-	'trait':" [^{original-traits-list}](~@{character_id}|trait_button)",
 	'npc-spell-like-abilities': " [^{original-spell-like-abilities-list}](~@{character_id}|npc-spell-like-abilities_button)"
 },
 events = {
@@ -69,8 +62,8 @@ export function resetTopCommandMacro (callback){
 			callback();
 		}
 	});
-	getAttrs(["is_npc","NPC-orig_ability_header_macro","orig_ability_header_macro","use_traits","use_racial_traits","use_feats","use_class_features","use_spell-like-abilities"],function(v){
-		var usesTraits=0,
+	getAttrs(["is_npc","NPC-orig_ability_header_macro","orig_ability_header_macro","use_racial_traits","use_feats","use_class_features","use_spell-like-abilities"],function(v){
+		var usesRacialTraits=0,
 		usesRacialTraits=0,
 		usesFeats=0,
 		usesClass=0,
@@ -85,7 +78,6 @@ export function resetTopCommandMacro (callback){
 			prefix=isNPC?"NPC-":"";
 			usesFeats = parseInt(v["use_feats"],10)||0;
 			usesClass = parseInt(v["use_class_features"],10)||0;
-			usesTraits = parseInt(v.use_traits,10)||0;
 			usesRacialTraits=parseInt(v.use_racial_traits,10)||0;
 			usesSLAs = parseInt(v["use_spell-like-abilities"],10)||0;
 
@@ -93,7 +85,6 @@ export function resetTopCommandMacro (callback){
 				(usesClass?otherCommandMacros['class-ability']:"") +
 				(usesFeats?otherCommandMacros['feat'].replace(/REPLACENPC/g,prefix):"") +
 				(usesSLAs?otherCommandMacros['npc-spell-like-abilities']:"") +
-				(usesTraits?otherCommandMacros['trait']:"") +
 				(usesRacialTraits?otherCommandMacros['racial-trait'].replace(/REPLACENPC/g,prefix):"");
 			if (newMacro) {
 				//no space in front needed for this one
@@ -107,7 +98,6 @@ export function resetTopCommandMacro (callback){
 					(usesClass?otherCommandMacros['class-ability']:"") +
 					(usesFeats?otherCommandMacros['feat'].replace(/REPLACENPC/g,''):"") +
 					(usesSLAs?otherCommandMacros['npc-spell-like-abilities']:"") +
-					(usesTraits?otherCommandMacros['trait']:"") +
 					(usesRacialTraits?otherCommandMacros['racial-trait'].replace(/REPLACENPC/g,''):"");
 				if (newMacro) {
 					//no space in front needed for this one
@@ -139,10 +129,9 @@ export function resetCommandMacro (callback){
 		}
 	});
 
-	getAttrs(["use_traits","use_racial_traits","use_class_features","use_feats","use_spell-like-abilities"],function(v){
+	getAttrs(["use_racial_traits","use_class_features","use_feats","use_spell-like-abilities"],function(v){
 		var featureList = [],
 		doneWithOneButton,
-		usesTraits=0,
 		usesRacialTraits=0,
 		usesFeats=0,
 		usesClass=0,
@@ -153,17 +142,12 @@ export function resetCommandMacro (callback){
 		try {
 			usesFeats = parseInt(v["use_feats"],10)||0;
 			usesClass = parseInt(v["use_class_features"],10)||0;
-			usesTraits = parseInt(v.use_traits,10)||0;
 			usesRacialTraits=parseInt(v.use_racial_traits,10)||0;
 			usesSLAs = parseInt(v["use_spell-like-abilities"],10)||0;
 			//TAS.debug("at PFFeatures.resetCommandMacro",v);
 			if (usesFeats){
 				featureList.push('feat');
 				numberLists += 2;
-			}
-			if (usesTraits){
-				featureList.push('trait');
-				numberLists++;
 			}
 			if (usesRacialTraits){
 				featureList.push('racial-trait');
@@ -406,7 +390,6 @@ export function setNewDefaults (callback,section){
 	}),
 	sectionToDefaultRuleCategoryMap={
 		'feat':'feats',
-		'trait':'traits',
 		'racial-trait':'racial-traits',
 		'class-ability':'class-features',
 		'npc-spell-like-abilities': 'spell-like-abilities'
@@ -493,7 +476,7 @@ export var recalculate = TAS.callback(function PFFeaturesRecalculate(callback, s
 function registerEventHandlers () {
 	var tempstr="";
 
-	on("change:merge_traits_now change:merge_race_traits_now change:merge_feats_now change:merge_class_features_now change:merge_slas_now",
+	on("change:merge_race_traits_now change:merge_feats_now change:merge_class_features_now change:merge_slas_now",
 		TAS.callback(function eventMergeOldList(eventInfo){
 			TAS.debug("caught " + eventInfo.sourceAttribute + " event: " + eventInfo.sourceType);
 			if (eventInfo.sourceType === "player" || eventInfo.sourceType === "api" ) {
@@ -512,7 +495,7 @@ function registerEventHandlers () {
 			SWUtils.evaluateAndSetNumber("repeating_" + section + "_max-calculation", "repeating_" + section + "_used_max");
 		}));
 	});
-	on("change:use_traits change:use_racial_traits change:use_class_features change:use_feats change:use_spell-like-abilities", TAS.callback(function eventEnableFeaturesConfig(eventInfo) {
+	on("change:use_racial_traits change:use_class_features change:use_feats change:use_spell-like-abilities", TAS.callback(function eventEnableFeaturesConfig(eventInfo) {
 		TAS.debug("caught " + eventInfo.sourceAttribute + " event: " + eventInfo.sourceType);
 		if (eventInfo.sourceType === "player" || eventInfo.sourceType === "api" ) {
 			resetTopCommandMacro(null,eventInfo);

@@ -17,8 +17,8 @@ import * as PFEncumbrance from './PFEncumbrance';
 import * as PFSize from './PFSize';
 import * as PFSkills from './PFSkills';
 
-export var buffColumns = ['Ranged', 'Melee','CMB', 'DMG', 'DMG_ranged',
-	"AC", "Touch", "CMD","flat-footed",
+export var buffColumns = ['Ranged', 'Melee','Grapple', 'DMG', 'DMG_ranged',
+	"AC", "Touch", "Grapple-DC","flat-footed",
 	"speed", "initiative","size","check_skills",
 	"HP-temp", "Fort", "Will", "Ref", "Check", "CasterLevel",
 	'STR','DEX','CON','INT','WIS','CHA',
@@ -480,9 +480,9 @@ export function migrate (outerCallback) {
 					if (_.size(ids)){
 						fields = SWUtils.cartesianAppend(['repeating_buff_'],ids,
 							['_buff-DMG_macro-text','_buff-DMG','_buff-DMG-show','_buff-DMG_ranged_macro-text','_buff-DMG_ranged',
-							'_buff-Melee_macro-text','_buff-Melee','_buff-Melee-show','_buff-CMB_macro-text','_buff-CMB_ranged',
+							'_buff-Melee_macro-text','_buff-Melee','_buff-Melee-show','_buff-Grapple_macro-text','_buff-Grapple_ranged',
 							'_buff-Check_macro-text','_buff-Check','_buff-Check-show','_buff-check_skills_macro-text','_buff-check_skills']);
-						fields = fields.concat(['buff_Check-total','buff_check_skills-total','buff_Melee-total','buff_DMG-total','buff_DMG_ranged-total','buff-CMB-total']);
+						fields = fields.concat(['buff_Check-total','buff_check_skills-total','buff_Melee-total','buff_DMG-total','buff_DMG_ranged-total','buff-Grapple-total']);
 						getAttrs(fields,function(v){
 							var setter={},resetconditions=false,tempInt=0;
 							try {
@@ -505,12 +505,12 @@ export function migrate (outerCallback) {
 											setter[prefix+'check_skills-show']=1;
 										}
 									}
-									if(v[prefix+'Melee_macro-text']&&!v[prefix+'CMB_macro-text']){
-										setter[prefix+'CMB_macro-text']=v[prefix+'Melee_macro-text'];
-										setter[prefix+'CMB']=parseInt(v[prefix+'Melee'],10)||0;
+									if(v[prefix+'Melee_macro-text']&&!v[prefix+'Grapple_macro-text']){
+										setter[prefix+'Grapple_macro-text']=v[prefix+'Melee_macro-text'];
+										setter[prefix+'Grapple']=parseInt(v[prefix+'Melee'],10)||0;
 										resetconditions=true;
 										if (parseInt(v[prefix+'Melee-show'],10)){
-											setter[prefix+'CMB-show']=1;
+											setter[prefix+'Grapple-show']=1;
 										}
 									}
 								});
@@ -524,7 +524,7 @@ export function migrate (outerCallback) {
 								}
 								tempInt = parseInt(v['buff_Melee-total'],10)||0;
 								if (tempInt){
-									setter['buff_CMB-total']=tempInt+ parseInt(v['buff_CMB-total'],10)||0;
+									setter['buff_Grapple-total']=tempInt+ parseInt(v['buff_Grapple-total'],10)||0;
 								}
 							}catch (err){
 								TAS.error("PFBuffsOld.migrateDmgAbility",err);

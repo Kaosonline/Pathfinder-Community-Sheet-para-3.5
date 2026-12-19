@@ -10,7 +10,6 @@ var menuMap={
     'class-ability':{'name':'original-class-features-list','section':'class-ability','useshowinmenu':1},
     'feat':{'npcMacroName':'NPC-feat','npcName':' ^{npc} ','name':'original-feats-list','section':'feat','npcLinkField':'npc-roll','useshowinmenu':1},
     'racial-trait':{'npcMacroName':'NPC-racial-trait','npcName':' ^{npc} ','name':'original-racial-traits-list','section':'racial-trait','npcLinkField':'npc-roll','useshowinmenu':1},
-    'trait':{'name':'original-traits-list','section':'trait','useshowinmenu':1},
     'npc-spell-like-abilities':{'name':'original-spell-like-abilities-list','section':'npc-spell-like-abilities','useshowinmenu':1},
     'ability':{'npcMacroName':'NPC-ability','npcName':' ^{npc} ','name':'abilities','section':'ability','groupBy':'rule_category','translateGroup':1,'npcLinkField':'npc-roll','useshowinmenu':1},
     'ex':{'npcMacroName':'NPC-ex','npcName':' ^{npc} ','name':'extraordinary-abilities-menu','section':'ability','filterField':'ability_type','filterValue':'Ex','groupBy':'frequency','translateGroup':1,'altUsesField':'rounds_between','npcLinkField':'npc-roll','useshowinmenu':1},
@@ -361,10 +360,8 @@ export function resetOneCommandMacro (menuName,isNPC,callback,header,groupMap){
 }
 
 function updateAllMenusMenu(eventInfo) {
-  getAttrs(['allmenus_macro', 'is_npc', 'unchained_skills-show', 'BG-Skill-Use'], function (v) {
+  getAttrs(['allmenus_macro', 'is_npc'], function (v) {
     const output = {};
-    const unchained = parseInt(v['unchained_skills-show']);
-    const bgSkillUse = parseInt(v['BG-Skill-Use']);
     const isNPC = parseInt(v['is_npc']);
 
     let baseMacro =
@@ -380,30 +377,9 @@ function updateAllMenusMenu(eventInfo) {
 
     // PC
     if (!isNPC) {
-      if (unchained && bgSkillUse === 1) {
-        skillsMacro =
-          '{{row07=[^{adventure}](~@{character_id}|adventure_skills) }} {{row08=[^{background}](~@{character_id}|background_skills) }} ';
-        TAS.debug(`~~~ PC w/Background Skills Enabled`);
-      }
-      if (unchained && bgSkillUse === 0) {
-        skillsMacro = '{{row07=[^{consolidated}](~@{character_id}|consolidated_skills) }} ';
-        endMacro = '{{row08=[^{items}](~@{character_id}|items) }} @{allspells_macro} @{allcustom_macro}';
-        TAS.debug(`~~~ PC w/Consolidated Skills Enabled`);
-      }
       output['allmenus_macro'] = baseMacro.concat(skillsMacro, endMacro);
       // NPC
     } else {
-      if (unchained && bgSkillUse === 1) {
-        skillsMacroNPC =
-          '{{row07=[^{adventure}](~@{character_id}|NPC-adventure_skills) }} {{row08=[^{background}](~@{character_id}|NPC-background_skills) }} ';
-        endMacroNPC = '{{row09=[^{items}](~@{character_id}|NPC-items) }} @{NPC-allspells_macro} @{NPC-allcustom_macro}';
-        TAS.debug(`~~~ NPC w/Background Skills Enabled`);
-      }
-      if (unchained && bgSkillUse === 0) {
-        skillsMacroNPC = '{{row07=[^{consolidated}](~@{character_id}|NPC-consolidated_skills) }} ';
-        endMacroNPC = '{{row08=[^{items}](~@{character_id}|NPC-items) }} @{NPC-allspells_macro} @{NPC-allcustom_macro}';
-        TAS.debug(`~~~ NPC w/Consolidated Skills Enabled`);
-      }
       output['NPC-allmenus_macro'] = baseMacroNPC.concat(skillsMacroNPC, endMacroNPC);
     }
     setAttrs(output, {
@@ -412,7 +388,7 @@ function updateAllMenusMenu(eventInfo) {
   });
 }
 
-on('change:unchained_skills-show change:bg-skill-use change:is_npc ', (eventInfo) => {
+on('change:is_npc', (eventInfo) => {
   TAS.debug('caught ' + eventInfo.sourceAttribute + ' event' + eventInfo.sourceType);
   updateAllMenusMenu(eventInfo);
 });

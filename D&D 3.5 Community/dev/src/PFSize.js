@@ -213,13 +213,13 @@ export function setSizeFromString(str,setter){
 			setter['default_char_size']=sizeMap.size;
 			setter.size_skill = sizeMap.skillSize;
 			// D&D 3.5: modificador de tamanho para grapple e 4x o de CA
-			setter["CMD-size"] = (sizeMap.size * -4);
+			setter["Grapple-DC-size"] = (sizeMap.size * -4);
 			setter.size_skill_double = (sizeMap.skillSize * 2);
 		} else {
 			setter['size']=0;
 			setter['default_char_size']=0;
 			setter.size_skill = 0;
-			setter["CMD-size"] = 0;
+			setter["Grapple-DC-size"] = 0;
 			setter.size_skill_double =0;
 			if (!sizeMap){
 				sizeMap = {'size':0,'skillSize':0};
@@ -266,14 +266,14 @@ export function updateSize (levelChange,v,eventInfo,setter) {
 		size = parseInt(v['size'], 10) || 0;
 		if (newSize!==size){
 			setter['size']=newSize;
-			setter["CMD-size"] = (newSize * -4);
+			setter["Grapple-DC-size"] = (newSize * -4);
 			skillSize = skillSizeMap[String(newSize)];
 			setter.size_skill = skillSize;
 			setter.size_skill_double = (2*skillSize);
 		} else {
 			//if the same, we may be resetting, so check each one:
-			if ((parseInt(v["CMD-size"],10)||0) !== (newSize *-4)){
-				setter["CMD-size"] = (newSize * -4);
+			if ((parseInt(v["Grapple-DC-size"],10)||0) !== (newSize *-4)){
+				setter["Grapple-DC-size"] = (newSize * -4);
 			}
 			skillSize = skillSizeMap[String(newSize)];
 			if ((parseInt(v.size_skill,10)||0) !== skillSize){
@@ -303,7 +303,7 @@ function updateSizeAsync (callback, silently,eventInfo) {
 			callback(change);
 		}
 	};
-	getAttrs(["size", "size_skill","size_skill_double", "default_char_size", "CMD-size", "buff_size-total","size_display"], function (v) {
+	getAttrs(["size", "size_skill","size_skill_double", "default_char_size", "Grapple-DC-size", "buff_size-total","size_display"], function (v) {
 		var params = {},
 		setter = {},
 		levelChange=0,currSize=0,defSize=0,ddLevelChange=0,forceResize=0;

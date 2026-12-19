@@ -29,9 +29,9 @@ export var //values in the bonus dropdown
     'check',
     'check_ability',
     'check_skills',
-    'cmb',
-    'cmb2',
-    'cmd',
+    'grapple',
+    'grapple2',
+    'grapple-dc',
     'con',
     'con_skills',
     'crit_conf',
@@ -94,8 +94,8 @@ export var //values in the bonus dropdown
     check: 'Check',
     check_ability: 'check_ability',
     check_skills: 'check_skills',
-    cmb: 'CMB',
-    cmd: 'CMD',
+    'grapple': 'Grapple',
+    'grapple-dc': 'Grapple-DC',
     con: 'CON',
     con_skills: 'CON_skills',
     dex: 'DEX',
@@ -128,7 +128,7 @@ export var //values in the bonus dropdown
     wis_skills: 'WIS_skills',
     melee2: 'melee2',
     ranged2: 'ranged2',
-    cmb2: 'cmb2',
+    'grapple2': 'grapple2',
     dmg_melee2: 'dmg_melee2',
     dmg_ranged2: 'dmg_ranged2',
     kineticblast: 'kineticblast',
@@ -175,8 +175,8 @@ var armorcols = ['armor', 'shield', 'natural'],
   //buffsFFcmdOnlyTemp = '',
   //map of buffs to other buffs that affect it. left is "parent" buff that is subtracted from right
   buffsAffectingOthers = {
-    ac: ['cmd', 'touch', 'flatfooted'],
-    attack: ['melee', 'ranged', 'cmb', 'melee2', 'ranged2', 'cmb2'],
+    ac: ['grapple-dc', 'touch', 'flatfooted'],
+    attack: ['melee', 'ranged', 'grapple', 'melee2', 'ranged2', 'grapple2'],
     check: ['initiative', 'check_skills', 'check_ability', 'str_skills', 'dex_skills', 'con_skills', 'int_skills', 'wis_skills', 'cha_skills'],
     dmg: ['dmg_melee', 'dmg_ranged', 'dmg_melee2', 'dmg_ranged2'],
     dmg_melee: ['dmg_melee2'],
@@ -190,13 +190,13 @@ var armorcols = ['armor', 'shield', 'natural'],
     melee2: ['melee', 'attack'],
     ranged: ['attack'],
     ranged2: ['ranged', 'attack'],
-    cmb: ['attack'],
-    cmb2: ['cmb', 'attack'],
+    'grapple': ['attack'],
+    'grapple2': ['grapple', 'attack'],
     dmg_melee: ['dmg'],
     dmg_melee2: ['dmg_melee', 'dmg'],
     dmg_ranged: ['dmg'],
     dmg_ranged2: ['dmg_ranged', 'dmg'],
-    cmd: ['ac'],
+    'grapple-dc': ['ac'],
     flatfooted: ['ac'],
     touch: ['ac'],
     fort: ['saves'],
@@ -311,10 +311,10 @@ var armorcols = ['armor', 'shield', 'natural'],
       CHA_skills: [PFSkills.recalculateAbilityBasedSkills],
       Melee: [PFAttackGrid.updateAttackGrid],
       Ranged: [PFAttackGrid.updateAttackGrid],
-      CMB: [PFAttackGrid.updateAttackGrid],
+      'Grapple': [PFAttackGrid.updateAttackGrid],
       melee2: [PFAttackGrid.updateAttackGrid],
       ranged2: [PFAttackGrid.updateAttackGrid],
-      cmb2: [PFAttackGrid.updateAttackGrid],
+      'grapple2': [PFAttackGrid.updateAttackGrid],
     },
     buffTotalAbilityEvents: {
       STR: [PFAbilityScores.updateAbilityScore],
@@ -345,7 +345,7 @@ var armorcols = ['armor', 'shield', 'natural'],
       dodge: [PFDefense.updateDefenses],
       natural: [PFDefense.updateDefenses],
       'flat-footed': [PFDefense.updateDefenses],
-      CMD: [PFDefense.updateDefenses],
+      'Grapple-DC': [PFDefense.updateDefenses],
       'HP-temp': [PFHealth.updateTempMaxHP],
       Check: [PFInitiative.updateInitiative],
       check_ability: [PFInitiative.updateInitiative],
@@ -436,9 +436,9 @@ function mergeOldIntoNewBuffs(callback) {
             buffs = _.without(buffs, 'size');
           }
           //check for buffs that should be combined into 1:
-          if (buffs.indexOf('CMD') >= 0 && buffs.indexOf('AC') >= 0) {
-            if (parseInt(v[prefix + 'buff-AC'], 10) === parseInt(v[prefix + 'buff-CMD'], 10)) {
-              //TAS.debug('both ac and cmd');
+          if (buffs.indexOf('Grapple-DC') >= 0 && buffs.indexOf('AC') >= 0) {
+            if (parseInt(v[prefix + 'buff-AC'], 10) === parseInt(v[prefix + 'buff-Grapple-DC'], 10)) {
+              //TAS.debug('both ac and grapple-dc');
               buffCounter++;
               buffprefix = tempprefix + buffCounter;
               setter[buffprefix + '-show'] = 1;
@@ -451,11 +451,11 @@ function mergeOldIntoNewBuffs(callback) {
                 setter[buffprefix + '_bonustype'] = 'untyped';
               }
               //if flat footed assume uncanny dodge already so will be built in
-              buffs = _.without(buffs, 'AC', 'CMD', 'flat-footed', 'Touch');
+              buffs = _.without(buffs, 'AC', 'Grapple-DC', 'flat-footed', 'Touch');
             }
           }
           if (buffs.indexOf('Melee') >= 0 && buffs.indexOf('Ranged') >= 0) {
-            //assume they did not add CMB since it is brand new
+            //assume they did not add Grapple since it is brand new
             if (parseInt(v[prefix + 'buff-Melee'], 10) === parseInt(v[prefix + 'buff-Ranged'], 10)) {
               //TAS.debug('both melee and ranged');
               buffCounter++;
@@ -465,7 +465,7 @@ function mergeOldIntoNewBuffs(callback) {
               setter[buffprefix + '_val'] = v[prefix + 'buff-Melee'];
               setter[buffprefix + '_bonus'] = 'attack';
               setter[buffprefix + '_bonustype'] = 'untyped';
-              buffs = _.without(buffs, 'Melee', 'Ranged', 'CMB');
+              buffs = _.without(buffs, 'Melee', 'Ranged', 'Grapple');
             }
           }
           if (buffs.indexOf('Fort') >= 0 && buffs.indexOf('Will') >= 0 && buffs.indexOf('Ref') >= 0) {
@@ -931,7 +931,7 @@ function updateBuffTotal(col, rows, v, setter) {
           });
 
           // START SUMMING
-          // if ac, touch, cmd, flatfooted, copy dodge out
+          // if ac, touch, grapple-dc, flatfooted, copy dodge out
           if (col === 'ac' && bonuses.dodge) {
             totaldodge += bonuses.dodge;
             bonuses.dodge = 0;
@@ -985,7 +985,7 @@ function updateBuffTotal(col, rows, v, setter) {
         }
       }
     }
-    // Final assignment to output (AC/CMD/Total Columns)
+    // Final assignment to output (AC/Grapple-DC/Total Columns)
     if (col === 'ac') {
       TAS.info('column is AC, setting dodge to ' + totaldodge);
       tempdodge = parseInt(v['buff_dodge-total'], 10) || 0;
@@ -1443,52 +1443,6 @@ function getCommonBuffEntries(name, v, onByDefault) {
       setter[prefix + 'notes'] = SWUtils.getTranslated('buff-rage-note');
       setter[prefix + 'description-show'] = 1;
       break;
-    case 'unchainedrage':
-      setter[prefix + 'name'] = SWUtils.getTranslated('buff-rage-unchained');
-      setter[prefix + 'bufftype'] = 'class';
-      setter[prefix + 'tabcat'] = 'class';
-      setter[prefix + 'b1-show'] = 1;
-      setter[prefix + 'b1_bonus'] = 'melee';
-      setter[prefix + 'b1_bonustype'] = 'untyped';
-      setter[prefix + 'b1_macro-text'] = '2 + min(2,(floor(@{level}/11)+floor(@{level}/20)))';
-      if (calc === 1) {
-        if (level < 11) {
-          tempint = 2;
-        } else if (level === 20) {
-          tempint = 4;
-        } else {
-          tempint = 3;
-        }
-      } else {
-        tempint = 2;
-      }
-      setter[prefix + 'b1_val'] = tempint;
-      setter[prefix + 'b2-show'] = 1;
-      setter[prefix + 'b2_bonus'] = 'dmg_melee';
-      setter[prefix + 'b2_bonustype'] = 'untyped';
-      setter[prefix + 'b2_macro-text'] = '2 + min(2,(floor(@{level}/11)+floor(@{level}/20)))';
-      setter[prefix + 'b2_val'] = tempint;
-      setter[prefix + 'b3-show'] = 1;
-      setter[prefix + 'b3_bonus'] = 'ac';
-      setter[prefix + 'b3_bonustype'] = 'untyped';
-      setter[prefix + 'b3_macro-text'] = '-2';
-      setter[prefix + 'b3_val'] = -2;
-      setter[prefix + 'b4-show'] = 1;
-      setter[prefix + 'b4_bonus'] = 'will';
-      setter[prefix + 'b4_bonustype'] = 'untyped';
-      setter[prefix + 'b4_macro-text'] = '2 + min(2,(floor(@{level}/11)+floor(@{level}/20)))';
-      tempint = tempint;
-      setter[prefix + 'b4_val'] = tempint;
-      setter[prefix + 'b5-show'] = 1;
-      setter[prefix + 'b5_bonus'] = 'hptemp';
-      setter[prefix + 'b5_hide'] = 1;
-      setter[prefix + 'b5_macro-text'] = '@{level}*(2+(floor(@{level}/11)+floor(@{level}/20)))';
-      tempint = tempint * level;
-      setter[prefix + 'b5_val'] = tempint;
-      setter[prefix + 'add_note_to_roll'] = 'skill';
-      setter[prefix + 'notes'] = SWUtils.getTranslated('buff-rage-note');
-      setter[prefix + 'description-show'] = 1;
-      break;
     case 'prayer':
       setter[prefix + 'name'] = SWUtils.getTranslated('buff-prayer');
       setter[prefix + 'bufftype'] = 'spell';
@@ -1795,48 +1749,6 @@ function getCommonBuffEntries(name, v, onByDefault) {
       setter[prefix + 'b2_macro-text'] = '4';
       setter[prefix + 'b2_val'] = 4;
       break;
-    case 'inspiredrage':
-      setter[prefix + 'name'] = SWUtils.getTranslated('buff-inspired-rage');
-      setter[prefix + 'bufftype'] = 'song';
-      setter[prefix + 'tabcat'] = 'song';
-      setter[prefix + 'b1-show'] = 1;
-      setter[prefix + 'b1_bonus'] = 'str';
-      setter[prefix + 'b1_bonustype'] = 'morale';
-      setter[prefix + 'b1_macro-text'] = '2+(2*floor(@{level}/8))';
-      tempint = 2;
-      if (calc) {
-        if (level < 8) {
-          tempint = 2;
-        } else if (level < 16) {
-          tempint = 4;
-        } else {
-          tempint = 6;
-        }
-      }
-      setter[prefix + 'b1_val'] = tempint;
-      setter[prefix + 'b2-show'] = 1;
-      setter[prefix + 'b2_bonus'] = 'con';
-      setter[prefix + 'b2_bonustype'] = 'morale';
-      setter[prefix + 'b2_macro-text'] = '2+(2*floor(@{level}/8))';
-      setter[prefix + 'b2_val'] = tempint;
-      setter[prefix + 'b3-show'] = 1;
-      setter[prefix + 'b3_bonus'] = 'ac';
-      setter[prefix + 'b3_bonustype'] = 'untyped';
-      setter[prefix + 'b3_macro-text'] = '-1';
-      setter[prefix + 'b3_val'] = -1;
-      setter[prefix + 'b4-show'] = 1;
-      setter[prefix + 'b4_bonus'] = 'will';
-      setter[prefix + 'b4_bonustype'] = 'morale';
-      setter[prefix + 'b4_macro-text'] = '1+floor(@{level}/4)';
-      tempint = 1;
-      if (calc) {
-        tempint = 1 + Math.floor(level / 4);
-      }
-      setter[prefix + 'b4_val'] = tempint;
-      setter[prefix + 'add_note_to_roll'] = 'skill';
-      setter[prefix + 'notes'] = SWUtils.getTranslated('buff-inspired-rage-note');
-      setter[prefix + 'description-show'] = 1;
-      break;
     case 'heroism':
       setter[prefix + 'name'] = SWUtils.getTranslated('buff-heroism');
       setter[prefix + 'bufftype'] = 'spell';
@@ -1856,33 +1768,6 @@ function getCommonBuffEntries(name, v, onByDefault) {
       setter[prefix + 'b3_bonustype'] = 'morale';
       setter[prefix + 'b3_macro-text'] = '2';
       setter[prefix + 'b3_val'] = 2;
-      break;
-    case 'blessingoffervor':
-      setter[prefix + 'name'] = SWUtils.getTranslated('buff-blessing-of-fervor');
-      setter[prefix + 'bufftype'] = 'spell';
-      setter[prefix + 'tabcat'] = 'spell';
-      setter[prefix + 'b1-show'] = 1;
-      setter[prefix + 'b1_bonus'] = 'attack';
-      setter[prefix + 'b1_bonustype'] = 'untyped';
-      setter[prefix + 'b1_macro-text'] = '2';
-      setter[prefix + 'b1_val'] = 2;
-      setter[prefix + 'b2-show'] = 1;
-      setter[prefix + 'b2_bonus'] = 'ac';
-      setter[prefix + 'b2_bonustype'] = 'dodge';
-      setter[prefix + 'b2_macro-text'] = '2';
-      setter[prefix + 'b2_val'] = 2;
-      setter[prefix + 'b3-show'] = 1;
-      setter[prefix + 'b3_bonus'] = 'ref';
-      setter[prefix + 'b3_bonustype'] = 'dodge';
-      setter[prefix + 'b3_macro-text'] = '2';
-      setter[prefix + 'b3_val'] = 2;
-      setter[prefix + 'b4-show'] = 1;
-      setter[prefix + 'b4_bonus'] = 'speed';
-      setter[prefix + 'b4_bonustype'] = 'enhancement';
-      setter[prefix + 'b4_macro-text'] = '30';
-      setter[prefix + 'b4_val'] = 30;
-      setter[prefix + 'notes'] = SWUtils.getTranslated('buff-blessing-of-fervor-note');
-      setter[prefix + 'description-show'] = 1;
       break;
     case 'goodhope':
       setter[prefix + 'name'] = SWUtils.getTranslated('buff-good-hope');
@@ -1929,26 +1814,6 @@ function getCommonBuffEntries(name, v, onByDefault) {
       setter[prefix + 'b4_bonus'] = 'check';
       setter[prefix + 'b4_macro-text'] = '-2';
       setter[prefix + 'b4_val'] = -2;
-      break;
-    case 'archonsaura':
-      setter[prefix + 'name'] = SWUtils.getTranslated('buff-archons-aura');
-      setter[prefix + 'bufftype'] = 'spell';
-      setter[prefix + 'tabcat'] = 'spell';
-      setter[prefix + 'b1-show'] = 1;
-      setter[prefix + 'b1_bonus'] = 'attack';
-      setter[prefix + 'b1_macro-text'] = '-2';
-      setter[prefix + 'b1_val'] = -2;
-      setter[prefix + 'b2-show'] = 1;
-      setter[prefix + 'b2_bonus'] = 'saves';
-      setter[prefix + 'b2_macro-text'] = '-2';
-      setter[prefix + 'b2_val'] = -2;
-      setter[prefix + 'b3-show'] = 1;
-      setter[prefix + 'b3_bonus'] = 'ac';
-      setter[prefix + 'b3_macro-text'] = '-2';
-      setter[prefix + 'b3_val'] = -2;
-      setter[prefix + 'add_note_to_roll'] = 'defense';
-      setter[prefix + 'description-show'] = '1';
-      setter[prefix + 'notes'] = SWUtils.getTranslated('buff-archons-aura-note');
       break;
     case 'curse':
       setter[prefix + 'name'] = SWUtils.getTranslated('buff-curse');
@@ -2114,128 +1979,6 @@ function getCommonBuffEntries(name, v, onByDefault) {
       setter[prefix + 'b1_val'] = tempint;
       setter[prefix + 'description-show'] = '1';
       setter[prefix + 'notes'] = 'Can change bonus to shield';
-      break;
-    case 'ward':
-      setter[prefix + 'name'] = SWUtils.getTranslated('buff-ward');
-      setter[prefix + 'bufftype'] = 'hex';
-      setter[prefix + 'tabcat'] = 'hex';
-      setter[prefix + 'b1-show'] = 1;
-      setter[prefix + 'b1_bonus'] = 'ac';
-      setter[prefix + 'b1_bonustype'] = 'deflection';
-      setter[prefix + 'b1_macro-text'] = '2 + (floor(@{level}/8))';
-      tempint = 2;
-      if (calc) {
-        tempint = 2 + Math.floor(level / 8);
-      }
-      setter[prefix + 'b1_val'] = tempint;
-      setter[prefix + 'b2-show'] = 1;
-      setter[prefix + 'b2_bonus'] = 'saves';
-      setter[prefix + 'b2_bonustype'] = 'resistance';
-      setter[prefix + 'b2_macro-text'] = '2 + (floor(@{level}/8))';
-      setter[prefix + 'b2_val'] = tempint;
-      setter[prefix + 'add_note_to_roll'] = 'save';
-      setter[prefix + 'description-show'] = '1';
-      setter[prefix + 'notes'] = SWUtils.getTranslated('buff-ward-note');
-      break;
-    case 'battlespirit':
-      setter[prefix + 'name'] = SWUtils.getTranslated('buff-battle-spirit');
-      setter[prefix + 'bufftype'] = 'aura';
-      setter[prefix + 'tabcat'] = 'aura';
-      setter[prefix + 'b1-show'] = 1;
-      setter[prefix + 'b1_bonus'] = 'attack';
-      setter[prefix + 'b1_bonustype'] = 'morale';
-      setter[prefix + 'b1_macro-text'] = '1 + (floor(@{level}/8))';
-      tempint = 1;
-      if (calc) {
-        tempint = 1 + Math.floor(level / 8);
-      }
-      setter[prefix + 'b1_val'] = tempint;
-      setter[prefix + 'b2-show'] = 1;
-      setter[prefix + 'b2_bonus'] = 'dmg';
-      setter[prefix + 'b2_bonustype'] = 'morale';
-      setter[prefix + 'b2_macro-text'] = '1 + (floor(@{level}/8))';
-      setter[prefix + 'b2_val'] = tempint;
-      break;
-    case 'battleward':
-      setter[prefix + 'name'] = SWUtils.getTranslated('buff-battle-ward');
-      setter[prefix + 'bufftype'] = 'hex';
-      setter[prefix + 'tabcat'] = 'hex';
-      setter[prefix + 'b1-show'] = 1;
-      setter[prefix + 'b1_bonus'] = 'ac';
-      setter[prefix + 'b1_bonustype'] = 'deflection';
-      setter[prefix + 'b1_macro-text'] = '3 + (floor(@{level}/8))';
-      tempint = 3;
-      if (calc) {
-        tempint = 3 + Math.floor(level / 8);
-      }
-      setter[prefix + 'b1_val'] = tempint;
-      setter[prefix + 'add_note_to_roll'] = 'defense';
-      setter[prefix + 'description-show'] = '1';
-      setter[prefix + 'notes'] = SWUtils.getTranslated('buff-battle-ward-note');
-      break;
-    case 'hamperinghex':
-      setter[prefix + 'name'] = SWUtils.getTranslated('buff-hampering-hex');
-      setter[prefix + 'bufftype'] = 'hex';
-      setter[prefix + 'tabcat'] = 'hex';
-      setter[prefix + 'b1-show'] = 1;
-      setter[prefix + 'b1_bonus'] = 'ac';
-      setter[prefix + 'b1_macro-text'] = '-2';
-      setter[prefix + 'b1_val'] = -2;
-      setter[prefix + 'notes'] = 'At 8th level the penalty becomes -4';
-      break;
-    case 'boneward':
-      setter[prefix + 'name'] = SWUtils.getTranslated('buff-bone-ward');
-      setter[prefix + 'bufftype'] = 'hex';
-      setter[prefix + 'tabcat'] = 'hex';
-      setter[prefix + 'b1-show'] = 1;
-      setter[prefix + 'b1_bonus'] = 'ac';
-      setter[prefix + 'b1_bonustype'] = 'deflection';
-      setter[prefix + 'b1_macro-text'] = '2 + (floor(@{level}/8))';
-      tempint = 2;
-      if (calc) {
-        tempint = 2 + Math.floor(level / 8);
-      }
-      setter[prefix + 'b1_val'] = tempint;
-      break;
-    case 'stardust':
-      setter[prefix + 'name'] = SWUtils.getTranslated('buff-stardust');
-      setter[prefix + 'bufftype'] = 'spell';
-      setter[prefix + 'tabcat'] = 'spell';
-      setter[prefix + 'b1-show'] = 1;
-      setter[prefix + 'b1_bonus'] = 'attack';
-      setter[prefix + 'b1_macro-text'] = '-1 - (floor(@{level}/4))';
-      tempint = -1;
-      if (calc) {
-        tempint = -1 * (1 + Math.floor(level / 4));
-      }
-      setter[prefix + 'b1_val'] = tempint;
-      setter[prefix + 'add_note_to_roll'] = 'skill';
-      setter[prefix + 'description-show'] = '1';
-      setter[prefix + 'notes'] = SWUtils.getTranslated('buff-stardust-note');
-      break;
-    case 'airbarrier':
-      setter[prefix + 'name'] = SWUtils.getTranslated('buff-air-barrier');
-      setter[prefix + 'bufftype'] = 'hex';
-      setter[prefix + 'tabcat'] = 'hex';
-      setter[prefix + 'b1-show'] = 1;
-      setter[prefix + 'b1_bonus'] = 'armor';
-      setter[prefix + 'b1_bonustype'] = 'armor';
-      setter[prefix + 'b1_macro-text'] = '4 + (2*(floor (max((@{level}-3),0) /4)))';
-      tempint = 4;
-      if (calc) {
-        if (level < 7) {
-          tempint = 4;
-        } else if (tempint < 11) {
-          tempint = 6;
-        } else if (tempint < 15) {
-          tempint = 8;
-        } else if (tempint < 19) {
-          tempint = 10;
-        }
-      }
-      setter[prefix + 'b1_val'] = tempint;
-      setter[prefix + 'description-show'] = '1';
-      setter[prefix + 'notes'] = SWUtils.getTranslated('buff-air-barrier-note');
       break;
     case 'powerattack':
       setter[prefix + 'name'] = SWUtils.getTranslated('buff-power-attack');

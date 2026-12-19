@@ -74,7 +74,7 @@ function expandAll() {
         'attack-bonuses-show': 1,
         atkm2_show: 1,
         ranged_2_show: 1,
-        cmb_2_show: 1,
+        grapple_2_show: 1,
         'attack-notes-show': 1,
         'attack-options-show': 1,
         'two-weapon-show': 1,
@@ -96,19 +96,16 @@ function expandAll() {
         'abilities-show': 1,
         'spellclasses-show': 1,
         'spellclass-0-show': 1,
-        'spellclass-0-spellpoints-show': 1,
         'spellclass-0-spells-notes-show': 1,
         'spellclass-0-perday-show': 1,
         'spellclass-0-domains-show': 1,
         domain02_show: 1,
         domain03_show: 1,
         'spellclass-1-show': 1,
-        'spellclass-1-spellpoints-show': 1,
         'spellclass-1-spells-notes-show': 1,
         'spellclass-1-perday-show': 1,
         'spellclass-1-domains-show': 1,
         'spellclass-2-show': 1,
-        'spellclass-2-spellpoints-show': 1,
         'spellclass-2-spells-notes-show': 1,
         'spellclass-2-perday-show': 1,
         'spellclass-2-domains-show': 1,
@@ -164,9 +161,6 @@ function expandAll() {
         'racial-trait-min-show': 0,
         'racial-trait-expand-show': 0,
         'racial-trait-column-show': 0,
-        'traits-min-show': 0,
-        'traits-expand-show': 0,
-        'traits-column-show': 0,
         'npc-spell-like-abilities-min-show': 0,
         'npc-spell-like-abilities-expand-show': 0,
         'npc-spell-like-abilities-column-show': 0,
@@ -234,7 +228,6 @@ function expandAll() {
                 case 'class-ability':
                 case 'feat':
                 case 'racial-trait':
-                case 'trait':
                   memo[prefix + 'description-show'] = 1;
                   break;
                 case 'item':
@@ -285,16 +278,13 @@ function setupNewSheet(callback) {
       }
     });
   });
-  getAttrs(['is_npc', 'set_pfs'], function (v) {
-    var isNPC = parseInt(v.is_npc, 10) || 0,
-      isPFS = parseInt(v.set_pfs, 10) || 0;
+  getAttrs(['is_npc'], function (v) {
+    var isNPC = parseInt(v.is_npc, 10) || 0;
     PFMigrate.setAllMigrateFlags(function () {
       PFSkills.migrate();
       PFCustom.migrate();
       if (isNPC) {
         PFNPC.setToNPC(done);
-      } else if (isPFS) {
-        PFHealth.setToPFS(done);
       } else {
         done();
       }
@@ -371,7 +361,6 @@ function migrate(oldversion, callback, errorCallback) {
         //future updates here. any above will recalc whole sheet after callback
         PFInitiative.recalculate(null, false, oldversion);
         PFHealth.recalculate(null, false, oldversion);
-        PFMigrate.migrateSpellPointFlag(null, oldversion);
       }
       if (oldversion < 1.2) {
         PFHealth.recalculate();

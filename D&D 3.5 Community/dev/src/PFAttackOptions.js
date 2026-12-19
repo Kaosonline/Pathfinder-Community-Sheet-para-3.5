@@ -9,7 +9,7 @@ import * as PFUtils  from './PFUtils';
 var optionTemplates = {
     melee_notes: "{{melee_notes=REPLACE}}",
     ranged_notes: "{{ranged_notes=REPLACE}}",
-    CMB_notes: "{{CMB_notes=REPLACE}}",
+    Grapple_notes: "{{Grapple_notes=REPLACE}}",
     attack_notes: "{{attack_notes=REPLACE}}",
     header_image: "{{header_image=REPLACE}}"
 },
@@ -17,24 +17,24 @@ optionDefaults = {
     notes: {
         melee: "@{melee-attack-notes}",
         ranged: "@{ranged-attack-notes}",
-        CMB: "@{CMB-notes}",
+        'Grapple': "@{Grapple-notes}",
         attack: "@{attack-notes}",
         dual: "@{melee-attack-notes}"
     },
     image: {
         melee: "@{header_image-pf_attack-melee}",
         ranged: "@{header_image-pf_attack-ranged}",
-        CMB: "@{header_image-pf_attack-cmb}",
+        'Grapple': "@{header_image-pf_attack-grapple}",
         dual: "@{header_image-pf_attack-dual}"
     }
 },
 //not used since melee options field actually look at the text..
-//optionAttrs = ["melee-attack-notes", "ranged-attack-notes", "CMB-notes", "attack-notes", "header_image-pf_attack-melee", "header_image-pf_attack-ranged", "header_image-pf_attack-cmb"],
-optionToggles = ["toggle_attack_melee_notes", "toggle_attack_ranged_notes", "toggle_attack_CMB_notes", "toggle_attack_attack_notes", "toggle_attack_header_image"],
-optionMacros = ["toggle_global_attack_macro_insert","toggle_global_cmb_macro_insert","toggle_global_ranged_macro_insert","toggle_global_melee_macro_insert",
-    "toggle_global_damage_macro_insert","toggle_global_cmb_damage_macro_insert","toggle_global_damage_ranged_macro_insert","toggle_global_melee_damage_macro_insert",
-    "global_attack_macro_insert","global_cmb_macro_insert","global_ranged_macro_insert","global_melee_macro_insert",
-    "global_damage_macro_insert","global_cmb_damage_macro_insert","global_damage_ranged_macro_insert","global_melee_damage_macro_insert"],
+//optionAttrs = ["melee-attack-notes", "ranged-attack-notes", "Grapple-notes", "attack-notes", "header_image-pf_attack-melee", "header_image-pf_attack-ranged", "header_image-pf_attack-grapple"],
+optionToggles = ["toggle_attack_melee_notes", "toggle_attack_ranged_notes", "toggle_attack_Grapple_notes", "toggle_attack_attack_notes", "toggle_attack_header_image"],
+optionMacros = ["toggle_global_attack_macro_insert","toggle_global_grapple_macro_insert","toggle_global_ranged_macro_insert","toggle_global_melee_macro_insert",
+    "toggle_global_damage_macro_insert","toggle_global_grapple_damage_macro_insert","toggle_global_damage_ranged_macro_insert","toggle_global_melee_damage_macro_insert",
+    "global_attack_macro_insert","global_grapple_macro_insert","global_ranged_macro_insert","global_melee_macro_insert",
+    "global_damage_macro_insert","global_grapple_damage_macro_insert","global_damage_ranged_macro_insert","global_melee_damage_macro_insert"],
 //attackOptionRegex = PFUtils.getOptionsCompiledRegexMap(optionTemplates),
 repeatingOptionAttrs = ["attack-type", "damage-ability", "damage-dice-num","damage-die","damage","attack"],
 repeatingOptionHelperAttrs = [""],// ["damage-mod", "attack-mod"],

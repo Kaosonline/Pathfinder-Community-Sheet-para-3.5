@@ -152,7 +152,8 @@ function updateCasterRanges (spellclassidx, eventInfo, force, callback, silently
  */
 function updateConcentration (classidx, eventInfo, callback, silently) {
     //TAS.debug("at PFSpellCasterClasses.updateConcentration");
-    SWUtils.updateRowTotal(["Concentration-" + classidx, "spellclass-" + classidx + "-level-total", "Concentration-" + classidx + "-mod", "Concentration-" + classidx + "-misc-mod"], 0, null, false, callback, silently);
+    // D&D 3.5: concentracao = pericia Concentration + misc da classe (sem nivel de conjurador/atributo)
+    SWUtils.updateRowTotal(["Concentration-" + classidx, "Concentration", "Concentration-" + classidx + "-misc-mod"], 0, null, false, callback, silently);
 }
 
 /*********************************** SPELLS PER DAY section *************************************/
@@ -632,7 +633,8 @@ export var recalculate = TAS.callback(function PFSpellCasterClassesRecalculate(c
 var events = {
     // events for updates to top of class page, each one calls isSpellClassExists
     spellcastingClassEventsAuto: {
-        "change:concentration-REPLACE-mod": [updateBonusSpells, updateSaveDCs, updateConcentration, PFSpells.updateSpellsCasterAbilityRelated],
+        "change:concentration": [updateConcentration],
+        "change:concentration-REPLACE-mod": [updateBonusSpells, updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated],
         "change:concentration-REPLACE-ability": [updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated],
         "change:spellclass-REPLACE-level-total": [updateSaveDCs, updateConcentration, updateCasterRanges, PFSpells.updateSpellsCasterLevelRelated],
         "change:concentration-REPLACE-misc-mod": [updateConcentration, PFSpells.updateSpellsCasterLevelRelated],

@@ -316,10 +316,10 @@ export function migrate(callback, oldversion) {
                 case 'concentration-1-ability':
                 case 'concentration-2-ability':
                 case 'FF-ability':
-                case 'CMD-ability':
+                case 'Grapple-DC-ability':
                 case 'melee2-ability':
                 case 'ranged2-ability':
-                case 'cmb2-ability':
+                case 'grapple2-ability':
                   tempstr = PFUtils.findAbilityInString(v[a]) || '0';
                   break;
                 default:

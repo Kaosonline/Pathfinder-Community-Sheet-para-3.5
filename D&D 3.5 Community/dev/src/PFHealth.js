@@ -4,7 +4,6 @@ import {PFLog, PFConsole} from './PFLog';
 import TAS from './TheAaronSheet.js';
 import PFConst from './PFConst';
 import * as PFMigrate from './PFMigrate';
-import * as PFClassRaceGrid from './PFClassRaceGrid';
 import * as SWUtils from './SWUtils';
 
 /** updateCurrHP- when updating hp, check nonLethalDmg level
@@ -179,20 +178,6 @@ export function updateTempMaxHP (callback, silently, forceReset, eventInfo) {
 		}
 	});
 }
-export function setToPFS (callback,eventInfo){
-	var done = _.once(function(){
-		if (typeof callback === "function"){
-			callback();
-		}
-	});
-	SWUtils.setWrapper({'use_prestige_fame':1, 'auto_calc_hp':1, 'autohp_percent':1,'maxhp_lvl1':1},
-		PFConst.silentParams,
-		function (){
-			if (eventInfo){
-				PFClassRaceGrid.setHitPoints(done,false,eventInfo);
-			}
-	});
-}
 export function ensureNPCHPZero(callback){
 	getAttrs(['npc-hd','npc-hd-num','NPC-HP','is_npc'],function(v){
 		var npcHD = parseInt(v['npc-hd'],10)||0,
@@ -225,6 +210,17 @@ export function migrate (callback, oldversion){
 		ensureNPCHPZero();
 	}
 }
+/** migrateDeathThreshold - o padrao antigo do Death Threshold era -CON (regra Pathfinder);
+ * no D&D 3.5 a morte ocorre em -10. So troca se o campo ainda tiver o valor padrao antigo.
+ */
+function migrateDeathThreshold () {
+	getAttrs(['death_threshold-macro-text'], function (v) {
+		if ((v['death_threshold-macro-text'] || '').replace(/\s/g, '') === '-@{CON}') {
+			SWUtils.setWrapper({'death_threshold-macro-text': '-10'}, PFConst.silentParams);
+		}
+	});
+}
+
 export var recalculate = TAS.callback(function PFHealthRecalculate(callback, silently, oldversion) {
 	var done = _.once(function () {
 		TAS.info("leaving PFHealth.recalculate");
@@ -239,19 +235,10 @@ export var recalculate = TAS.callback(function PFHealthRecalculate(callback, sil
 		updateTempMaxHP(callUpdateMaxHPLookup);
 	});
 	//TAS.debug("at PFHealth.recalculate");
+	migrateDeathThreshold();
 	migrate(callUpdateTempHP,oldversion);
 });
 function registerEventHandlers () {
-	on("change:set_pfs",TAS.callback(function eventsetPFSFlag(eventInfo){
-		TAS.debug("caught " + eventInfo.sourceAttribute + " event: " + eventInfo.sourceType);
-		if(eventInfo.sourceType === "player" || eventInfo.sourceType === "api") {
-			getAttrs(["set_pfs"],function(v){
-				if (parseInt(v.set_pfs,10)){
-					setToPFS(null,eventInfo);
-				}
-			});
-		}
-	}));
 	//HP~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 	on("change:hp-ability-mod change:level change:total-hp change:hp-formula-mod ", TAS.callback(function eventUpdateHPPlayerMisc(eventInfo) {
 		TAS.debug("caught " + eventInfo.sourceAttribute + " event: " + eventInfo.sourceType);

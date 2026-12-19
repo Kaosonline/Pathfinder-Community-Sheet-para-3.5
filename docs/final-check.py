@@ -60,6 +60,15 @@ def missing_attrs(src: Path):
     refs = set(re.findall(r"@\{([^}]+)\}", html))
     builtin = {"character_name", "character_id", "selected", "target", "token_name", "whisper",
                "rolltotal", "rollname", "speaker", "player_name"}
+
+    # Roll20 trata nomes de atributo sem diferenciar caixa, e um campo dentro de uma
+    # secao repetivel e referenciado como repeating_<secao>_$X_<campo> (o fieldset o
+    # define apenas como attr_<campo>). Normaliza os dois casos antes de comparar.
+    def norm(name: str) -> str:
+        return re.sub(r"^repeating_[^_]+_\$X_", "", name).lower()
+
+    defined = {norm(d) for d in defined}
+    refs = {norm(r) for r in refs}
     return {r for r in refs if r not in defined and r not in builtin and not r.startswith("selected|")}
 
 

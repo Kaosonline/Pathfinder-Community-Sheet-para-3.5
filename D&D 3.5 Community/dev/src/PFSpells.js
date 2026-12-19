@@ -578,8 +578,8 @@ function setAttackEntryVals(spellPrefix, weaponPrefix, v, setter, noName) {
     }
     if (attackType) {
       output[weaponPrefix + 'attack-type'] = v[spellPrefix + 'spell-attack-type'];
-      if (/CMB/i.test(attackType)) {
-        output[weaponPrefix + 'vs'] = 'cmd';
+      if (/Grapple/i.test(attackType)) {
+        output[weaponPrefix + 'vs'] = 'grapple-dc';
       } else {
         output[weaponPrefix + 'vs'] = 'touch';
       }

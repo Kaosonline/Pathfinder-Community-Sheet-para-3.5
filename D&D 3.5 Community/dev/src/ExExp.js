@@ -970,13 +970,13 @@ export function handleExpression (msg) {
   //also replace leading + with '', and replace (+  with (0+
   var chunks = [],
   asts = [],
-  cmd,
+  commandText,
   state,
   ast;
   msg = msg.replace(/\s/g, '').replace(/^-/, '0-').replace(/\(-/g, '(0-').replace(/^\+/, '').replace(/\(\+/g, '(0+');
-  cmd = msg;
+  commandText = msg;
   state = {
-    's': cmd
+    's': commandText
   };
   //TAS.debug(msg);
   ast = parseExpression(state, null);

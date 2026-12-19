@@ -111,6 +111,40 @@ function run() {
     eq(mock.state.writes['Max-Skill-Ranks'], 8, 'minimo 1 por nivel: wizard (2) = 2 + 6');
   });
 
+  test('pool: mudancas feitas pelo jogador recalculam (INT 14, 1 nivel, 2 skills/lvl)', () => {
+    mock.reset({'class-0-skill': 2, 'class-0-level': 1, 'INT-base': 14, 'first-class': 0, 'level': 1});
+    mock.fire('change:INT-base', 'player');
+    eq(mock.state.writes['Max-Skill-Ranks'], 16, '(2+2) + 3x(2+2) = 16');
+    mock.reset({'class-0-skill': 2, 'class-0-level': 1, 'INT-base': 14, 'first-class': 0, 'level': 1, 'is_human': 1});
+    mock.fire('change:is_human', 'player');
+    eq(mock.state.writes['Max-Skill-Ranks'], 20, 'humano nivel 1: 16 + 4');
+  });
+
+  test('cabecalho mostra todas as classes com nivel', () => {
+    mock.reset({'class-0-name': 'Fighter', 'class-0-level': 5, 'class-1-name': 'Wizard', 'class-1-level': 2, 'class-2-level': 0});
+    mock.fire('change:class-0-level', 'sheetworker');
+    eq(mock.state.writes['class-display'], 'Fighter 5 / Wizard 2', 'junta nome e nivel das classes ativas');
+  });
+
+  test('max ranks por pericia recalcula quando o nivel muda', () => {
+    mock.reset({'level': 1, 'Balance-cs': 1, 'Tumble-cs': 0});
+    mock.fire('change:level', 'sheetworker');
+    eq(mock.state.writes['Balance-maxranks'], 4, 'classe: nivel+3');
+    eq(mock.state.writes['Tumble-maxranks'], 2, 'cross: (nivel+3)/2');
+  });
+
+  test('contadores de linhas opcionais: default 0 quando vazios, escolha preservada', () => {
+    mock.reset({'class-0-skill': 8, 'class-0-level': 1, 'INT-base': 10, 'first-class': 0, 'level': 1});
+    mock.fire('change:class-0-level', 'sheetworker');
+    eq(mock.state.writes['craft_num_show'], 0, 'vazio -> 0');
+    eq(mock.state.writes['craft-row-1-show'], 0, 'nenhuma linha visivel');
+    mock.reset({'class-0-skill': 8, 'class-0-level': 1, 'INT-base': 10, 'first-class': 0, 'level': 1, 'craft_num_show': 3});
+    mock.fire('change:craft_num_show', 'player');
+    eq(mock.state.writes['craft_num_show'], undefined, 'valor escolhido nao e sobrescrito');
+    eq(mock.state.writes['craft-row-3-show'], 1, '3 linhas visiveis');
+    eq(mock.state.writes['craft-row-4-show'], 0, '4a linha oculta');
+  });
+
   test('pool usa INT permanente (inherent conta, buff nao)', () => {
     mock.reset({'class-0-skill': 8, 'class-0-level': 1, 'INT-base': 10, 'INT-inherent': 2, 'INT-enhance': 6, 'first-class': 0, 'level': 1});
     mock.fire('change:class-0-level', 'sheetworker');
@@ -121,13 +155,13 @@ function run() {
   test('grapple: tamanho 3.5 = 4x o de CA (Large +4, Small -4, Medium 0)', () => {
     let setter = {};
     PFSize.setSizeFromString('large', setter);
-    eq(setter['CMD-size'], 4, 'Large -> +4');
+    eq(setter['Grapple-DC-size'], 4, 'Large -> +4');
     setter = {};
     PFSize.setSizeFromString('small', setter);
-    eq(setter['CMD-size'], -4, 'Small -> -4');
+    eq(setter['Grapple-DC-size'], -4, 'Small -> -4');
     setter = {};
     PFSize.setSizeFromString('medium', setter);
-    eq(setter['CMD-size'], 0, 'Medium -> 0');
+    eq(setter['Grapple-DC-size'], 0, 'Medium -> 0');
   });
 
   test('conjuracao defensiva: DC = 15 + nivel da magia', () => {

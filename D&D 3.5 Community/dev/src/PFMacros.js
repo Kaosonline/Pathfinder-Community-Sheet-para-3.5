@@ -314,13 +314,13 @@ export function checkScrollDesc() {
 
 // one-time update to check base attack macro-text for "@{toggle_global" and adds it if not
 export function checkBaseAttacks() {
-  getAttrs(['Melee-Attack-macro', 'Melee2-Attack-macro', 'Ranged-Attack-macro', 'Ranged2-Attack-macro', 'CMB-Check-macro', 'CMB2-Check-macro'], function (values) {
+  getAttrs(['Melee-Attack-macro', 'Melee2-Attack-macro', 'Ranged-Attack-macro', 'Ranged2-Attack-macro', 'Grapple-Check-macro', 'Grapple2-Check-macro'], function (values) {
     var macroTextMelee = values['Melee-Attack-macro'],
       macroTextMelee2 = values['Melee2-Attack-macro'],
       macroTextRanged = values['Ranged-Attack-macro'],
       macroTextRanged2 = values['Ranged2-Attack-macro'],
-      macroTextCMB = values['CMB-Check-macro'],
-      macroTextCMB2 = values['CMB2-Check-macro'];
+      macroTextCMB = values['Grapple-Check-macro'],
+      macroTextCMB2 = values['Grapple2-Check-macro'];
 
     if (/@{global/.test(macroTextMelee)) {
       macroTextMelee = macroTextMelee.replace(/@{global/g, '@{toggle_global');
@@ -362,18 +362,18 @@ export function checkBaseAttacks() {
       macroTextCMB = macroTextCMB.replace(/@{global/g, '@{toggle_global');
       TAS.debug('~~~~~~~~~current macroTextCMB macro-text: ' + macroTextCMB);
       setAttrs({
-        ['CMB-Check-macro']: macroTextCMB,
+        ['Grapple-Check-macro']: macroTextCMB,
       });
-      TAS.debug('~~~~~~~~~@{CMB-Check-macro} macro-text updated: ' + macroTextCMB);
+      TAS.debug('~~~~~~~~~@{Grapple-Check-macro} macro-text updated: ' + macroTextCMB);
     }
 
     if (/@{global/.test(macroTextCMB2)) {
       macroTextCMB2 = macroTextCMB2.replace(/@{global/g, '@{toggle_global');
       TAS.debug('~~~~~~~~~current macroTextCMB2 macro-text: ' + macroTextCMB2);
       setAttrs({
-        ['CMB2-Check-macro']: macroTextCMB2,
+        ['Grapple2-Check-macro']: macroTextCMB2,
       });
-      TAS.debug('~~~~~~~~~@{CMB2-Check-macro} macro-text updated: ' + macroTextCMB2);
+      TAS.debug('~~~~~~~~~@{Grapple2-Check-macro} macro-text updated: ' + macroTextCMB2);
     }
   });
 }

@@ -53,11 +53,11 @@ export function findAbilityInString(stringToSearch) {
   if (/ranged/i.test(stringToSearch)) {
     return 'attk-ranged';
   }
-  if (/cmb2/i.test(stringToSearch)) {
-    return 'CMB2';
+  if (/grapple2/i.test(stringToSearch)) {
+    return 'Grapple2';
   }
-  if (/cmb/i.test(stringToSearch)) {
-    return 'CMB';
+  if (/grapple/i.test(stringToSearch)) {
+    return 'Grapple';
   }
   if (/dual/i.test(stringToSearch)) {
     return 'dual';
@@ -256,10 +256,9 @@ export function deleteOption(optionText, optionKey, regexMap) {
  * @param {int} hdie # of sides (4,6,8,10,12,etc)
  * @param {float} mult optional percent of max to average, must be .5 (average), .75, or 1. If null then assume .5
  * @param {boolean} firstMax if true then 1st level gets 100% hp
- * @param {boolean} ispfs if true then round up EVERY level.
  * @returns {int} hit point average.
  */
-export function getAvgHP(hdice, hdie, mult, firstMax, ispfs) {
+export function getAvgHP(hdice, hdie, mult, firstMax) {
   let hp = 0;
   let bonus = 1;
   let hpMult = mult || 1;
@@ -269,10 +268,6 @@ export function getAvgHP(hdice, hdie, mult, firstMax, ispfs) {
     return 0;
   }
   if (!(hpMult === 0.5 || hpMult === 0.75 || hpMult === 1)) {
-    hpMult = 0.5;
-  }
-  if (ispfs) {
-    bonus = 2;
     hpMult = 0.5;
   }
   if (hpMult === 1) {

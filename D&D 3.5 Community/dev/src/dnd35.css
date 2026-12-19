@@ -161,14 +161,7 @@
     line-height: 1em;
     font-size: 1.3rem;
 }
-
-/* standalone generic toggles */
-.charsheet .wounds-show,
-.charsheet .mythic-show,
-.charsheet .psionic-show,
 .charsheet .racial-traits-show,
-.charsheet .traits-show,
-.charsheet .featlist-show,
 .charsheet .classfeatures-show,
 .charsheet .oldslas-show,
 .charsheet .nextitem-show,
@@ -177,13 +170,8 @@
 .charsheet .advanced-macro-show,
 .charsheet .buff-exists,
 .charsheet .condition-exists,
-.charsheet .horror-show,
 .charsheet .section-state,
-.charsheet .bg-show,
-.charsheet .unchained-show,
-.charsheet .consolidated-show,
 .charsheet .tabcopy,
-.charsheet .error-show,
 .charsheet .warn-show,
 .charsheet .error-mshow,
 .charsheet .warn-mshow {
@@ -520,10 +508,6 @@
     display: inline;
 }
 
-.charsheet .kinetic-sect .linked-fields {
-    width: 10em;
-}
-
 /* like br */
 .charsheet .cheat {
     width: 100%;
@@ -549,9 +533,6 @@
 .charsheet .upper {
     text-transform: uppercase;
 }
-
-.charsheet .header-row,
-.charsheet .space-below,
 .charsheet .iterative_attack_section {
     margin-bottom: .5em;
 }
@@ -606,13 +587,6 @@
     background-color: inherit;
     outline: none;
     box-shadow: none;
-}
-
-.charsheet .pf-border {
-    border: 0.1rem solid #d3d3d3;
-    border-radius: 0.5rem;
-    box-sizing: content-box;
-    padding: .5em .5em 0 .5em;
 }
 
 .charsheet h1,
@@ -1071,7 +1045,6 @@ pf-wrapper,
 
 .charsheet .number,
 .charsheet input[type="text"].number,
-.charsheet .small-label2number,
 .charsheet .sect-buff .linked-fields .number,
 .charsheet .sect-buff .linked-fields input[type="number"] {
     width: 3.5em;
@@ -1092,11 +1065,6 @@ pf-wrapper,
 .charsheet .pf-wrapper.is-readonly .table-cell.small-label span {
     font-size: 1rem;
     padding: 0;
-}
-
-.charsheet .buff-row {
-    display: table-row;
-    vertical-align: bottom;
 }
 
 /* we should go and change all sheet-table-cell to div */
@@ -1301,11 +1269,6 @@ also need 1 more level in selector or base css will override border */
     background-color: #4a6486;
 }
 
-.charsheet .roundborder {
-    border: 0.1rem solid #808080;
-    border-radius: 0.5rem;
-}
-
 .charsheet .linked-custom,
 .charsheet .linked-custom-wideinputs {
     display: inline-block;
@@ -1331,9 +1294,7 @@ also need 1 more level in selector or base css will override border */
 }
 
 .charsheet .linked-custom textarea,
-.charsheet .linked-custom .macro-text-inline,
-.charsheet .kinetic-sect .linked-tablecell .macro-text-inline,
-.charsheet .kinetic-sect .linked-tablecell select.linked-cellfield {
+.charsheet .linked-custom .macro-text-inline{
     width: calc(94% - 7em);
     vertical-align: bottom;
 }
@@ -1376,37 +1337,6 @@ also need 1 more level in selector or base css will override border */
     clear: both;
     width: calc(100% - .5em);
     background-color: transparent;
-}
-
-.charsheet .burn-sect {
-    display: flex;
-    flex-flow: row wrap;
-    align-items: stretch;
-    align-content: flex-start;
-    justify-content: space-between;
-}
-
-.charsheet .burn-sect .linked-custom > span,
-.charsheet .burn-sect .linked-custom .linked-fields > span {
-    font-weight: bold;
-    font-style: italic;
-    font-size: 1.2rem;
-    color: black;
-    white-space: normal;
-}
-
-.charsheet .burn-sect .linked-custom .linked-fields {
-    width: calc(100% - 7.5em);
-}
-
-.charsheet .burn-sect .linked-custom {
-    width: calc(20% - 4px);
-    flex: 1 1 calc(20% - 4px);
-}
-
-.charsheet .burn-sect .linked-custom:nth-child(n+4) {
-    width: calc(30% - 4px);
-    flex: 3 3 calc(30% - 4px);
 }
 
 .charsheet .linked-custom-notes > span,
@@ -1479,8 +1409,7 @@ also need 1 more level in selector or base css will override border */
 
 .charsheet .pf-wrapper .section-config .table-row span:not(.table-config-row-name),
 .charsheet .pf-wrapper .section-config .sheetconfig .corerules .table-row span:not(.table-config-row-name),
-.charsheet .pf-wrapper .section-config .sheetconfig .corerules .table-row span b,
-.charsheet .pf-wrapper .section-config .rule-options .table .table-row span b {
+.charsheet .pf-wrapper .section-config .sheetconfig .corerules .table-row span b{
     align-items: center;
     color: initial;
     font-weight: normal;
@@ -1492,8 +1421,7 @@ also need 1 more level in selector or base css will override border */
     border-bottom: 1px solid #444;
 }
 
-.charsheet .sheetconfig .table-row,
-.charsheet .rule-options .table-row {
+.charsheet .sheetconfig .table-row{
     align-items: center;
     display: grid;
     grid-template-columns: 10em 1fr 1fr;
@@ -1519,14 +1447,7 @@ also need 1 more level in selector or base css will override border */
     height: 100%;
 }
 
-.charsheet .migrations .table-row {
-    display: grid;
-    grid-template-columns: 6em 1fr 1fr 1fr 1fr;
-    justify-items: flex-start;
-}
-
 .charsheet .sheetconfig .table-row > .table-config-row-name,
-.charsheet .rule-options .table-row > .table-config-row-name,
 .charsheet .header-images .table-row > .table-config-row-name {
     height: 100%;
     margin: auto;
@@ -1535,23 +1456,19 @@ also need 1 more level in selector or base css will override border */
     width: 100%;
 }
 
-.charsheet .sheetconfig .table .table-row:nth-child(odd),
-.charsheet .rule-options .table .table-row:nth-child(odd) {
+.charsheet .sheetconfig .table .table-row:nth-child(odd){
     background-color: transparent;
 }
 
-.charsheet .sheetconfig .table .table-row:nth-child(even),
-.charsheet .rule-options .table .table-row:nth-child(even) {
+.charsheet .sheetconfig .table .table-row:nth-child(even){
     background-color: #a6a6a6;
 }
 
-.charsheet .sheetconfig .table .table-row:nth-child(odd) span b,
-.charsheet .rule-options .table .table-row:nth-child(odd) span b {
+.charsheet .sheetconfig .table .table-row:nth-child(odd) span b{
     color: inherit;
 }
 
-.charsheet .sheetconfig .table .table-row:nth-child(even) span b,
-.charsheet .rule-options .table .table-row:nth-child(even) span b {
+.charsheet .sheetconfig .table .table-row:nth-child(even) span b{
     color: inherit;
 }
 
@@ -1605,7 +1522,6 @@ also need 1 more level in selector or base css will override border */
 
 .charsheet input[readonly]::-webkit-inner-spin-button,
 .charsheet input.calc::-webkit-inner-spin-button,
-.charsheet input.disabled::-webkit-inner-spin-button,
 .charsheet input[type="number"]:not(:hover)::-webkit-inner-spin-button {
     -webkit-appearance: none;
     appearance: none;
@@ -1802,18 +1718,6 @@ also need 1 more level in selector or base css will override border */
     color: #fff;
 }
 
-.charsheet .skills .table-row.adventure,
-.charsheet .skills .table-row.bg,
-.charsheet .skills .table-row.adventure textarea,
-.charsheet .skills .table-row.bg textarea,
-.charsheet .table-row.adventure input,
-.charsheet .skills .table-row.bg input,
-.charsheet .table-row.adventure select,
-.charsheet .skills .table-row.bg select {
-    font-size: 1.2rem;
-    margin: 1px 2px 0 2px;
-}
-
 .charsheet .skills .table-row:hover {
     color: initial;
     background-color: #f0f8ff;
@@ -1825,8 +1729,6 @@ also need 1 more level in selector or base css will override border */
     height: 2.4rem;
     padding: 0;
 }
-
-.charsheet button[type="roll"].custom-button::before,
 .charsheet button[type="roll"].command-button::before,
 .charsheet button[type="action"].command-button::before {
     content: "" !important;
@@ -2174,7 +2076,6 @@ also need 1 more level in selector or base css will override border */
 .charsheet .tabs:not(.custbordernav) ~ .tabinput.tab8:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section8,
 .charsheet .tabs:not(.custbordernav) ~ .tabinput.tab9:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section9,
 .charsheet .tabs:not(.custbordernav) ~ .tabinput.tab10:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section10,
-.charsheet .tabs:not(.custbordernav) ~ .tabinput.tab11:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section11,
 .charsheet .tabs.custbordernav ~ .tabinput.tab0:checked ~ .repeating-fields .custnavsection-new:not(:checked) ~ .custnavsection-0:not(:checked) ~ .custrepeating-border,
 .charsheet .tabs.custbordernav ~ .tabinput.tab1:checked ~ .repeating-fields .custnavsection-new:not(:checked) ~ .custnavsection-1:not(:checked) ~ .custrepeating-border,
 .charsheet .tabs.custbordernav ~ .tabinput.tab2:checked ~ .repeating-fields .custnavsection-new:not(:checked) ~ .custnavsection-2:not(:checked) ~ .custrepeating-border,
@@ -2284,8 +2185,7 @@ also need 1 more level in selector or base css will override border */
 .charsheet .tabs.custbordernav.abilitiesnav ~ .tabinput.tab7:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section7,
 .charsheet .tabs.custbordernav.abilitiesnav ~ .tabinput.tab8:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section8,
 .charsheet .tabs.custbordernav.abilitiesnav ~ .tabinput.tab9:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section9,
-.charsheet .tabs.custbordernav.abilitiesnav ~ .tabinput.tab10:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section10,
-.charsheet .tabs.custbordernav.abilitiesnav ~ .tabinput.tab11:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section11 {
+.charsheet .tabs.custbordernav.abilitiesnav ~ .tabinput.tab10:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section10{
     display: none;
 }
 
@@ -2325,10 +2225,6 @@ also need 1 more level in selector or base css will override border */
 .charsheet .h2-section.currency {
     display: flex;
     align-items: stretch;
-}
-
-.charsheet .spellcasting-options .table-row:nth-child(2) {
-    border-top: 1pt solid black;
 }
 
 .charsheet .spells-per-day .table.table-header {
@@ -2490,8 +2386,7 @@ also need 1 more level in selector or base css will override border */
     margin-right: -20em;
 }
 
-.charsheet .skills .showsect,
-.charsheet .skill-minishow {
+.charsheet .skills .showsect{
     width: 7em;
     margin: 0 0 0 3.5rem;
     color: #333;
@@ -2674,8 +2569,7 @@ also need 1 more level in selector or base css will override border */
 .charsheet .sect.expand .level-show,
 .charsheet .sect.expand .iterations-show,
 .charsheet .sect.expand .advmacro-text-show,
-.charsheet .sect.expand .armor-attributes-show,
-.charsheet .sect.expand .all-saves-macro-show {
+.charsheet .sect.expand .armor-attributes-show{
     width: 11em;
     margin-right: -11em;
 }
@@ -2717,17 +2611,6 @@ also need 1 more level in selector or base css will override border */
     margin-top: .5em;
 }
 
-.charsheet .innerlabel,
-.charsheet .innerlabel.showarrow {
-    position: absolute !important;
-    opacity: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 99;
-    margin: 0;
-    padding: 0;
-}
-
 /* generic css buttons borders and colors only */
 
 .charsheet .cssbutton {
@@ -2739,7 +2622,6 @@ also need 1 more level in selector or base css will override border */
 .charsheet .addarmorbutton,
 .charsheet .configbutton,
 .charsheet .addshieldbutton,
-.charsheet .createmacrobutton,
 .charsheet .createattackbutton {
     margin-right: -2.4rem;
 }
@@ -2803,19 +2685,6 @@ span[data-i18n-title="recalculate-cmd"]:has(.cssbutton:hover) ~ span[data-i18n-t
 span[data-i18n-title="display-settings-config"]:has(.cssbutton:checked) ~ span[data-i18n-title="display-settings-config"],
 span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[data-i18n-title="display-settings-config"] {
     color: #e20c0c;
-}
-
-span[data-i18n-title="display-settings-config"]:has(input.cssbutton) ~ span[data-i18n-title="display-settings-config"].display-settings,
-span[data-i18n-title="display-settings-config"]:has(input.cssbutton) ~ span[data-i18n-title="display-settings-config"].display-sheet {
-    display: none;
-}
-
-span[data-i18n-title="display-settings-config"]:has(input.cssbutton:checked) ~ span[data-i18n-title="display-settings-config"].display-settings {
-    display: flex;
-}
-
-span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked)) ~ span[data-i18n-title="display-settings-config"].display-sheet {
-    display: flex;
 }
 
 .charsheet .csstextbutton:hover,
@@ -2898,17 +2767,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 
 .charsheet .attack-damage > .small-label2 .refreshbutton + span::before {
     padding: .35rem 0 0 0;
-}
-
-.charsheet .table-cell.small-label.cssbutton-cell {
-    padding-top: 1em;
-}
-
-.charsheet .createmacrobutton + span::before {
-    font-family: "Pictos Three" !important;
-    content: 'g';
-    vertical-align: top;
-    padding: 0.4rem 0 0 0 !important;
 }
 
 .charsheet .createattackbutton + span::before {
@@ -3157,7 +3015,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 
 .tab-content .charsheet .boldlabel-check:checked + b:not(.offCase),
 .tab-content .charsheet .boldlabel-check:checked + label b:not(.offCase),
-.tab-content .charsheet .condition-exists.sect-either-show-n:checked ~ label,
 .tab-content .charsheet .condition-exists:checked + label,
 .tab-content .charsheet .monster-indicator label:has(.condition-exists) {
     background-color: #4a6486;
@@ -3234,19 +3091,9 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     transition: all .2s ease-in-out;
 }
 
-.charsheet .no-pad-right {
-    padding-right: 0 !important;
-}
-
 .charsheet hr {
     border-color: Black;
     margin: 0.5rem 0;
-}
-
-.charsheet .hr.skinny {
-    border-color: DarkGray;
-    height: 0.1rem;
-    margin: 0;
 }
 
 .charsheet .npc-hr {
@@ -3361,9 +3208,7 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     position: relative;
 }
 
-.charsheet .table-rollbuttoncell,
-.charsheet .table.cell .table-rollbuttoncell,
-.charsheet .small-label2-table-rollbuttoncell {
+.charsheet .table-rollbuttoncell{
     vertical-align: top;
 }
 
@@ -3502,10 +3347,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     margin-right: .25em;
 }
 
-.charsheet button[type="roll"].blank-roll-button::before {
-    content: ' ';
-}
-
 .charsheet .options {
     padding: 0.2rem 0 0.2rem 0.5rem;
     border: 0.1rem solid #808080;
@@ -3540,20 +3381,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 .charsheet .skill-options .table-row .table-cell label b {
     white-space: normal;
 }
-
-.charsheet .pf-wrapper.is-readonly .options-readonly,
-.charsheet .pf-wrapper.is-readonly .options-readonly .table-cell {
-    background-color: WhiteSmoke;
-}
-
-.charsheet .options-table-named,
-.charsheet .conditionstable {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-}
-
-.charsheet .options-table-named .table-name,
-.charsheet .table-named .table-name,
 .charsheet .conditions .table-name {
     border-top-left-radius: 0.5rem;
     border-top-right-radius: 0.5rem;
@@ -3618,13 +3445,8 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 .charsheet .warn-mshow:checked ~ .highlight textarea {
     outline: 0.2rem #B8860B dashed !important;
 }
-
-.charsheet .error-show:checked + input.highlight,
-.charsheet .error-show:checked + textarea.highlight,
 .charsheet .error-mshow:checked ~ input.highlight,
 .charsheet .error-mshow:checked ~ textarea.highlight,
-.charsheet .error-show:checked + .highlight input,
-.charsheet .error-show:checked + .highlight textarea,
 .charsheet .error-mshow:checked ~ .highlight input,
 .charsheet .error-mshow:checked ~ .highlight textarea {
     outline: 0.2rem #FF0044 dotted !important;
@@ -3648,18 +3470,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     display: table-header-group;
     overflow: hidden;
     border-collapse: collapse;
-}
-
-.charsheet .table-group-head .table-divider,
-.charsheet .table-group-head .table-divider-lg {
-    vertical-align: bottom;
-}
-
-.charsheet .header-row {
-    background-color: Black;
-    color: White;
-    padding-left: 1rem;
-    min-height: 1em;
 }
 
 .charsheet .table-header {
@@ -3714,10 +3524,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     vertical-align: top;
 }
 
-.charsheet .linked-fieldsuse-size {
-    max-height: 3.6em;
-}
-
 .charsheet .small-label2 span:not(.autoexpand) {
     padding: 0 .07em 0 .07em;
     text-align: center;
@@ -3730,8 +3536,7 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     white-space: nowrap;
 }
 
-.charsheet .text-button,
-.charsheet .buttontext-button {
+.charsheet .text-button{
     border: 0;
     width: 90%;
     padding: .125em .125em .125em .25em;
@@ -3743,7 +3548,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 
 .charsheet .small-label2 .text-button span,
 .charsheet .text-button,
-.charsheet .buttontext-button,
 .charsheet .text-button span {
     text-align: left;
     font-size: 1.6rem;
@@ -3889,26 +3693,11 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     position: relative;
 }
 
-.charsheet .wound-threshold {
-    background-color: WhiteSmoke;
-    display: inline-block;
-    height: auto;
-    margin-right: .125em;
-    min-height: 11.8em;
-    min-width: 11.5em;
-    width: auto;
-}
-
 .charsheet .hit-point-calcs {
     width: calc(70% - 4px);
     display: inline-block;
     height: auto;
     min-width: 20em;
-}
-
-.charsheet .wounds-show:checked ~ .hit-point-calcs {
-    width: auto;
-    max-width: calc(49% - 4px);
 }
 
 .charsheet .pf-wrapper.is-readonly .initiative {
@@ -3983,19 +3772,8 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     float: left;
 }
 
-.charsheet .pf-wrapper.is-readonly .tab99:checked ~ .section .col .section-mythic {
-    width: calc(100% - 4px);
-    float: left;
-}
-
-.charsheet .pf-wrapper.is-readonly .tab99:not(:checked) ~ .section .col .ability-buttons,
-.charsheet .pf-wrapper.is-readonly .tab99:not(:checked) ~ .section .col .section-mythic {
+.charsheet .pf-wrapper.is-readonly .tab99:not(:checked) ~ .section .col .ability-buttons{
     width: calc(50% - 6px);
-    float: left;
-}
-
-.charsheet .pf-wrapper.is-readonly .tab99:not(:checked) ~ .section .col .section-mythic {
-    width: calc(100% - 4px);
     float: left;
 }
 
@@ -4019,8 +3797,7 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     margin-top: 1.25em;
 }
 
-.charsheet .notes-cell,
-.charsheet .table-cellnotes-cell {
+.charsheet .notes-cell{
     vertical-align: top;
 }
 
@@ -4037,19 +3814,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     vertical-align: top;
     padding-left: 0;
     padding-right: .5em;
-}
-
-.charsheet .roll-config {
-    width: 39%;
-}
-
-.charsheet .roll-appear {
-    width: 59%;
-    float: right;
-}
-
-.charsheet .table-cellrepeating-rollbutton {
-    vertical-align: top;
 }
 
 .charsheet .divider-subtext {
@@ -4147,8 +3911,7 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     text-align: center !important;
 }
 
-.charsheet .spellcaster-button,
-.charsheet .table-cellspellcaster-button {
+.charsheet .spellcaster-button{
     text-align: left;
 }
 
@@ -4158,19 +3921,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     width: auto;
     text-align: left;
     margin: 0;
-}
-
-.charsheet .table-group-headhidden-head {
-    position: absolute;
-    left: -2000px;
-}
-
-.charsheet .hidden-head .table-header {
-    height: 0.1rem;
-    min-height: 0.1rem;
-    line-height: 0.1rem;
-    max-height: 0.1rem;
-    font-size: .25em;
 }
 
 /* tiny padding in skills */
@@ -4222,10 +3972,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 
 .charsheet .nontable-repeating *:has(.super) + .divider-db-lg {
     margin-left: 1.2rem;
-}
-
-.charsheet .entry-vlong {
-    width: 13em;
 }
 
 .charsheet .entry-long {
@@ -4290,26 +4036,9 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 }
 
 /*** when collapsed (sheet-counted unchecked) shrink width
-  * if split, then widen width (so it is more than 1/2 wide)
-  * split should override collapse/minimize
-  * without -shrink should .expand on split but not collapse
-  */
-.charsheet .entry-60p,
-.charsheet .entry-60p-shrink {
+  * if split{
     width: 59%;
 }
-
-.charsheet .minimize-show:checked ~ .repeating-fields .entry-60p-shrink .counted:not(:checked) ~ .entry-60p-shrink {
-    width: 40%;
-}
-
-.charsheet .pf-wrapper.is-readonly .entry-60p-shrink,
-.charsheet .split-column-show:checked ~ .repeating-fields .entry-60p,
-.charsheet .split-column-show:checked ~ .repeating-fields .entry-60p-shrink {
-    width: 80%;
-}
-
-.charsheet .entry-30p,
 .charsheet .entry-30p-shrink {
     width: 30%;
 }
@@ -4320,7 +4049,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 }
 
 .charsheet .pf-wrapper.is-readonly .entry-30p-shrink,
-.charsheet .split-column-show:checked ~ .repeating-fields .entry-30p,
 .charsheet .split-column-show:checked ~ .repeating-fields .entry-30p-shrink {
     width: 40%;
 }
@@ -4369,8 +4097,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 .charsheet .split-column-show:checked ~ .repeating-fields .entry-15p-shrink {
     width: auto;
 }
-
-.charsheet .entry-12p,
 .charsheet .entry-12p-shrink {
     width: 12%;
 }
@@ -4413,8 +4139,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 .charsheet .split-column-show:checked ~ .repeating-fields .entry-8p-shrink {
     width: 10%;
 }
-
-.charsheet .entry-5p,
 .charsheet .entry-5p-shrink {
     width: 5%;
 }
@@ -4425,74 +4149,23 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 }
 
 .charsheet .pf-wrapper.is-readonly .entry-5p-shrink,
-.charsheet .split-column-show:checked ~ .repeating-fields .entry-5p,
 .charsheet .split-column-show:checked ~ .repeating-fields .entry-5p-shrink {
     width: 8%;
 }
 
-.charsheet .entry-rowname {
-    width: 35%;
-}
-
-.charsheet .pf-wrapper.is-readonly .entry-rowname {
-    width: 65%;
-}
-
-.charsheet .minimize-show:checked ~ .repeating-fields .entry-vlong,
-.charsheet .split-column-show:checked ~ .repeating-fields .entry-vlong,
-.charsheet .counted:not(:checked) ~ .small-label2entry-vlong {
-    width: 11em;
-}
-
 .charsheet .minimize-show:checked ~ .repeating-fields .entry-long,
-.charsheet .split-column-show:checked ~ .repeating-fields .entry-long,
-.charsheet .counted:not(:checked) ~ .small-label2entry-long {
+.charsheet .split-column-show:checked ~ .repeating-fields .entry-long{
     width: 9em;
 }
 
 .charsheet .minimize-show:checked ~ .repeating-fields .entry-short,
-.charsheet .split-column-show:checked ~ .repeating-fields .entry-short,
-.charsheet .counted:not(:checked) ~ .small-label2entry-short {
+.charsheet .split-column-show:checked ~ .repeating-fields .entry-short{
     width: 4.5em;
 }
 
 .charsheet .minimize-show:checked ~ .repeating-fields .entry-vshort,
-.charsheet .split-column-show:checked ~ .repeating-fields .entry-vshort,
-.charsheet .counted:not(:checked) ~ .small-label2entry-vshort {
+.charsheet .split-column-show:checked ~ .repeating-fields .entry-vshort{
     width: 3.5em;
-}
-
-.charsheet .minimize-show:checked ~ .repeating-fields .small-label2space-right-collapse,
-.charsheet .minimize-show:checked ~ .repeating-fields .linked-fieldsspace-right-collapse,
-.charsheet .counted:not(:checked) ~ .small-label2space-right-collapse,
-.charsheet .counted:not(:checked) ~ .linked-fieldsspace-right-collapse {
-    margin-right: .125em;
-}
-
-/* old buffs */
-.charsheet .sect-buffoldbuff .linked-fields {
-    width: 13.5em;
-}
-
-.charsheet .minimize-show:checked ~ .sect-buffoldbuff .linked-fields,
-.charsheet .sect-buffoldbuff .counted:not(:checked) ~ .linked-fields {
-    width: 4em;
-}
-
-/* new buffs*/
-.charsheet .sect-buffnewbuff .linked-fields {
-    max-width: 32em;
-}
-
-.charsheet .minimize-show:checked ~ .sect-buffnewbuff .linked-fields,
-.charsheet .sect-buffnewbuff .counted:not(:checked) ~ .linked-fields {
-    width: 13.5em;
-}
-
-.charsheet .sect-buffnewbuff .linked-fields {
-    border: 0.1rem solid #808080;
-    border-radius: 0.5rem;
-    margin: .125em 0 .125em 0;
 }
 
 /******* end of generic repeating items ********/
@@ -4546,10 +4219,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     justify-content: left;
 }
 
-.charsheet .command-buttons .table-cell {
-    text-align: left;
-}
-
 .charsheet .attack-options .table-row .table-cell label,
 .charsheet .spell-options .table-row .table-cell label {
     display: flex;
@@ -4580,17 +4249,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 .charsheet .monster-indicator {
     font-size: 1.2rem;
     margin: 2px .5rem auto auto;
-}
-
-.charsheet .section-header {
-    display: inline-table;
-    vertical-align: bottom;
-}
-
-.charsheet .section-header .small-label2 {
-    display: table-cell;
-    padding: 0 .25em 0 .25em;
-    vertical-align: bottom;
 }
 
 .charsheet .announcements-row {
@@ -4667,34 +4325,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     min-width: 3em;
     max-width: 4em;
 }
-
-/* Hides Type select when Feats or Traits are selected */
-
-.charsheet .custnavsection-1:not(:checked) ~ div > .feats-traits-dropdown,
-.charsheet .custnavsection-2:not(:checked) ~ div > .feats-traits-dropdown {
-    display: none;
-}
-
-.charsheet .custnavsection-1:checked ~ div > .feats-traits-dropdown,
-.charsheet .custnavsection-2:checked ~ div > .feats-traits-dropdown {
-    display: inline-block;
-}
-
-.charsheet .custnavsection-1:checked ~ div > .feats-traits-dropdown .show-traits,
-.charsheet .custnavsection-2:checked ~ div > .feats-traits-dropdown .show-feats {
-    display: none;
-}
-
-.charsheet .custnavsection-1:checked ~ div > .feats-traits-dropdown .autoexpand,
-.charsheet .custnavsection-1:checked ~ div > .feats-traits-dropdown input,
-.charsheet .custnavsection-2:checked ~ div > .feats-traits-dropdown .autoexpand,
-.charsheet .custnavsection-2:checked ~ div > .feats-traits-dropdown input {
-    height: auto;
-    position: revert;
-    white-space: nowrap;
-}
-
-.charsheet .tabcopy:not(:checked) ~ div > .feats-traits-dropdown,
 .charsheet .tabcopy:not(:checked) ~ div > .exspsu-dropdown {
     width: min-content;
     padding: revert;
@@ -4702,10 +4332,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 
 .charsheet .section-ability-list .small-label2 span:not(.autoexpand) {
     font-size: 1rem;
-}
-
-.charsheet span.table-cell.linked-tablecellextra-sect {
-    text-align: right;
 }
 
 .charsheet .defense-table .table-group-head span.table-header {
@@ -4781,12 +4407,12 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 .charsheet .sect2-show:not(:checked) ~ .sect2,
 .charsheet .sect3-show:not(:checked) ~ .sect3,
 .charsheet .sect-show-inverse:checked ~ .sect-inverse,
-.charsheet .sect2-show-inverse:checked ~ .sect2-inverse,
 .charsheet .subsect-show-inverse:checked ~ div .sect-inverse,
 .charsheet .subsect-show:not(:checked) ~ div .sect,
 .charsheet .subsect2-show:not(:checked) ~ div .sect2,
 .charsheet .subsect3-show:not(:checked) ~ div .sect3,
 .charsheet label:has(.sect2-show:not(:checked)) ~ .sect2,
+.charsheet label:has(.sect2-show:not(:checked)) > .sect2:not(.sect2-show),
 
 .charsheet .repeating-fields .nontable-repeating .toggle-casting-type:checked ~ .spontaneous,
 .charsheet .repeating-fields .nontable-repeating .toggle-casting-type:checked ~ label .spontaneous,
@@ -4797,8 +4423,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 /* .charsheet .deletesect-show:not(:checked) + .deletesect, */
 .charsheet label:has(.extra-show:not(:checked)) ~ .extra-sect,
 .charsheet label:has(.extra-show:not(:checked)) ~ div .extra-sect,
-.charsheet label:has(.extra-show:checked) ~ .extra-sect-inverse,
-.charsheet label:has(.extra-show:checked) ~ div .extra-sect-inverse,
 /* buttons */
 .charsheet .progress-show:not(:checked) ~ .progress-icon,
 .charsheet label:has(.progress-show:not(:checked)) ~ .progress-icon,
@@ -4810,12 +4434,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 .charsheet .use-size-show:checked ~ .repeating-fields .size-affects-show:not(:checked) ~ .use-size,
 .charsheet .nextitem-show:not(:checked) + .nextitem,
 .charsheet .nextitem2-hide:checked + .nextitem2,
-/* logic .section */
-.charsheet .xor-A-show:not(:checked) ~ .xor-B-show:not(:checked) ~ .xor-sect,
-.charsheet .xor-A-show:checked ~ .xor-B-show:checked ~ .xor-sect,
-.charsheet .nexor-A-show:checked ~ .nexor-B-show:not(:checked) ~ .nexor-sect,
-.charsheet .nexor-A-show:not(:checked) ~ .nexor-B-show:checked ~ .nexor-sect,
-.charsheet .or3-show:not(:checked) ~ .or3-show:not(:checked) ~ .or3-show:not(:checked) ~ .or3-sect,
 .charsheet .or4-show:not(:checked) ~ .or4-show:not(:checked) ~ .or4-show:not(:checked) ~ .or4-show:not(:checked) ~ .or4-sect,
 .charsheet .or-A-show:not(:checked) ~ .or-B-show:not(:checked) ~ .either-or-sect,
 .charsheet .or-A-show:not(:checked) ~ .or-B-show:not(:checked) ~ div.class-table .either-or-sect,
@@ -4830,7 +4448,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 .charsheet .not-A-show:checked ~ .or-B-show:not(:checked) ~ div .not-A-or-B-sect,
 .charsheet .not-C-show:checked ~ .or-D-show:not(:checked) ~ .not-C-or-D-sect,
 .charsheet .not-C-show:checked ~ .or-D-show:not(:checked) ~ div .not-C-or-D-sect,
-.charsheet .sect-either-show-n:not(:checked) ~ .sect,
 /* conditions and buffs  */
 .charsheet .either-or-sect:has(.condition-exists:checked) + .panel-name,
 .charsheet .condition-exists:not(:checked) + label,
@@ -4845,7 +4462,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 .charsheet .spellclass2-show:not(:checked) ~ .sect-spellclass2,
 /* other .sections */
 .charsheet .extra-damage-show:not(:checked) ~ .extra-damage,
-.charsheet .show-spell-cell:not(:checked) ~ div .spell-cell,
 .charsheet .init-notes-show:not(:checked) ~ .init-notes,
 .charsheet .save-notes-show:not(:checked) ~ .save-notes,
 .charsheet .ability-notes-show:not(:checked) ~ .ability-notes,
@@ -4854,53 +4470,50 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 .charsheet .weapon-attributes-show:not(:checked) ~ .weapon-attributes,
 .charsheet .attack-damage-show:not(:checked) ~ .attack-damage,
 /* skills */
-.charsheet .custom-skill-2-show:not(:checked) ~ .custom-skill-3-show:not(:checked) ~ .custom-skill-6-show:not(:checked) ~ .custom-skill-10-show:not(:checked) ~ .custom-skill-2,
-.charsheet .custom-skill-3-show:not(:checked) ~ .custom-skill-6-show:not(:checked) ~ .custom-skill-10-show:not(:checked) ~ .custom-skill-3,
-.charsheet .custom-skill-6-show:not(:checked) ~ .custom-skill-10-show:not(:checked) ~ .custom-skill-6,
-.charsheet .custom-skill-10-show:not(:checked) ~ .custom-skill-10,
-.charsheet .misc-skill-2-show:not(:checked) ~ .misc-skill-3-show:not(:checked) ~ .misc-skill-6-show:not(:checked) ~ .misc-skill-10-show:not(:checked) ~ .misc-skill-2,
-.charsheet .misc-skill-3-show:not(:checked) ~ .misc-skill-6-show:not(:checked) ~ .misc-skill-10-show:not(:checked) ~ .misc-skill-3,
-.charsheet .misc-skill-6-show:not(:checked) ~ .misc-skill-10-show:not(:checked) ~ .misc-skill-6,
-.charsheet .misc-skill-10-show:not(:checked) ~ .misc-skill-10,
-/* skills fill-in .sections */
-.charsheet .custom-skill-1-show:not(:checked) ~ .artistry-show:not(:checked) ~ .artistry,
-.charsheet .custom-skill-1-show:not(:checked) ~ .craft-show:not(:checked) ~ .craft,
-.charsheet .custom-skill-1-show:not(:checked) ~ .misc-show:not(:checked) ~ .misc,
-.charsheet .knowledge-show:not(:checked) ~ .knowledge,
-.charsheet .custom-skill-1-show:not(:checked) ~ .lore-show:not(:checked) ~ .lore,
-.charsheet .custom-skill-1-show:not(:checked) ~ .perform-show:not(:checked) ~ .perform,
-.charsheet .custom-skill-1-show:not(:checked) ~ .profession-show:not(:checked) ~ .profession,
-/* skill total top row */
-.charsheet .skill-totals .unchained-show:not(:checked) ~ * .bg,
-.charsheet .skill-totals .bg-show:not(:checked) ~ * .bg,
-/* unchained off turn off consolidated and bg only tabs and skills */
-.charsheet .unchained-show:not(:checked) ~ .consolidated,
-.charsheet .unchained-show:not(:checked) ~ .bg-only,
-.charsheet .unchained-show:not(:checked) ~ .skills .consolidated,
-.charsheet .unchained-show:not(:checked) ~ .skills .bg-only,
-/* unchained turn off core tab */
-.charsheet .unchained-show:checked ~ .core-only,
-/* unchained plus consolidated turn off core tab and skills (adventure, bg, and bg only) */
-.charsheet .unchained-show:checked ~ .consolidated-show:checked ~ .bg-only,
-.charsheet .unchained-show:checked ~ .consolidated-show:checked ~ .skills .adventure,
-.charsheet .unchained-show:checked ~ .consolidated-show:checked ~ .skills .bg,
-.charsheet .unchained-show:checked ~ .consolidated-show:checked ~ .skills .bg-only,
-/* unchained plus background turn off consolidated tab and skills*/
-.charsheet .unchained-show:checked ~ .bg-show:checked ~ .consolidated,
-.charsheet .unchained-show:checked ~ .bg-show:checked ~ .skills .consolidated,
-/* bg adventure tab turn off bg and bg only skills */
-.charsheet .unchained-show:checked ~ .bg-show:checked ~ .tab1:checked ~ .skills .bg:not(.adventure),
-.charsheet .unchained-show:checked ~ .bg-show:checked ~ .tab1:checked ~ .skills .bg-only,
-/* bg background tab turn off adventure skills */
-.charsheet .unchained-show:checked ~ .bg-show:checked ~ .tab2:checked ~ .skills .adventure:not(.bg),
+.charsheet .craft-row-1-show:not(:checked) ~ .craft-num-1,
+.charsheet .craft-row-2-show:not(:checked) ~ .craft-num-2,
+.charsheet .craft-row-3-show:not(:checked) ~ .craft-num-3,
+.charsheet .craft-row-4-show:not(:checked) ~ .craft-num-4,
+.charsheet .craft-row-5-show:not(:checked) ~ .craft-num-5,
+.charsheet .craft-row-6-show:not(:checked) ~ .craft-num-6,
+.charsheet .craft-row-7-show:not(:checked) ~ .craft-num-7,
+.charsheet .craft-row-8-show:not(:checked) ~ .craft-num-8,
+.charsheet .craft-row-9-show:not(:checked) ~ .craft-num-9,
+.charsheet .craft-row-10-show:not(:checked) ~ .craft-num-10,
+.charsheet .perform-row-1-show:not(:checked) ~ .perform-num-1,
+.charsheet .perform-row-2-show:not(:checked) ~ .perform-num-2,
+.charsheet .perform-row-3-show:not(:checked) ~ .perform-num-3,
+.charsheet .perform-row-4-show:not(:checked) ~ .perform-num-4,
+.charsheet .perform-row-5-show:not(:checked) ~ .perform-num-5,
+.charsheet .perform-row-6-show:not(:checked) ~ .perform-num-6,
+.charsheet .perform-row-7-show:not(:checked) ~ .perform-num-7,
+.charsheet .perform-row-8-show:not(:checked) ~ .perform-num-8,
+.charsheet .perform-row-9-show:not(:checked) ~ .perform-num-9,
+.charsheet .perform-row-10-show:not(:checked) ~ .perform-num-10,
+.charsheet .profession-row-1-show:not(:checked) ~ .profession-num-1,
+.charsheet .profession-row-2-show:not(:checked) ~ .profession-num-2,
+.charsheet .profession-row-3-show:not(:checked) ~ .profession-num-3,
+.charsheet .profession-row-4-show:not(:checked) ~ .profession-num-4,
+.charsheet .profession-row-5-show:not(:checked) ~ .profession-num-5,
+.charsheet .profession-row-6-show:not(:checked) ~ .profession-num-6,
+.charsheet .profession-row-7-show:not(:checked) ~ .profession-num-7,
+.charsheet .profession-row-8-show:not(:checked) ~ .profession-num-8,
+.charsheet .profession-row-9-show:not(:checked) ~ .profession-num-9,
+.charsheet .profession-row-10-show:not(:checked) ~ .profession-num-10,
+.charsheet .misc-row-1-show:not(:checked) ~ .misc-num-1,
+.charsheet .misc-row-2-show:not(:checked) ~ .misc-num-2,
+.charsheet .misc-row-3-show:not(:checked) ~ .misc-num-3,
+.charsheet .misc-row-4-show:not(:checked) ~ .misc-num-4,
+.charsheet .misc-row-5-show:not(:checked) ~ .misc-num-5,
+.charsheet .misc-row-6-show:not(:checked) ~ .misc-num-6,
+.charsheet .misc-row-7-show:not(:checked) ~ .misc-num-7,
+.charsheet .misc-row-8-show:not(:checked) ~ .misc-num-8,
+.charsheet .misc-row-9-show:not(:checked) ~ .misc-num-9,
+.charsheet .misc-row-10-show:not(:checked) ~ .misc-num-10,
 /* hide show more option*/
 .charsheet .pf-wrapper.is-readonly .main .selectedlabel-check:not(.show-readonly),
 .charsheet .pf-wrapper.is-readonly .main .selectedlabel-check + b:not(.show-readonly) {
     display: none;
-}
-
-.charsheet .condition-exists.sect-either-show-n:checked ~ label {
-    display: inline !important;
 }
 
 /* inventory subsections */
@@ -4910,17 +4523,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 
 .charsheet .equipmentnav ~ .tab99:not(:checked) ~ .tab9:not(:checked) ~ .tab10:not(:checked) ~ .tab11:not(:checked) ~ label:has(.equipment-onetime-show:not(:checked)) ~ .repeating-fields .nontable-repeating .items-toggle-except-on-all {
     display: none;
-}
-
-/* skill columns */
-.charsheet .skill-conds-header {
-    width: 5em;
-    font-stretch: extra-condensed;
-}
-
-.charsheet input[type="text"].skill-conds {
-    width: 4.5em;
-    text-align: center;
 }
 
 .charsheet .skilllist .skill-onetime-show:not(:checked) ~ .skills .table-row .table-header:nth-child(8),
@@ -5482,7 +5084,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 .sheet-rolltemplate-pf_generic .sheet-roll-accessible > label:nth-child(odd),
 .sheet-rolltemplate-pf_ability .sheet-roll-accessible > label:nth-child(odd),
 .sheet-rolltemplate-pf_defense .sheet-roll-accessible > label:nth-child(odd),
-.sheet-rolltemplate-pf_attack .sheet-roll-accessible > label:not(.atksbkg):nth-child(odd),
 .sheet-rolltemplate-pf_spell .sheet-roll-accessible > label:nth-child(odd),
 .sheet-rolltemplate-pf_block .sheet-roll-accessible > label:nth-child(odd) {
     background-color: WhiteSmoke;
@@ -5498,7 +5099,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 .sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_generic .sheet-roll-accessible > label:nth-child(odd),
 .sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_ability .sheet-roll-accessible > label:nth-child(odd),
 .sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_defense .sheet-roll-accessible > label:nth-child(odd),
-.sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_attack .sheet-roll-accessible > label:not(.atksbkg):nth-child(odd),
 .sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_spell .sheet-roll-accessible > label:nth-child(odd),
 .sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_block .sheet-roll-accessible > label:nth-child(odd) {
     background-color: #222;
@@ -6135,17 +5735,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
     background-color: #4A57ED;
 }
 
-/* prevents background-color from interfering with inserted images*/
-.sheet-rolltemplate-pf_generic .sheet-roll-row.sheet-roll-description a[href$=".png"],
-.sheet-rolltemplate-pf_ability .sheet-roll-row.sheet-roll-description a[href$=".png"],
-.sheet-rolltemplate-pf_defense .sheet-roll-row.sheet-roll-description a[href$=".png"],
-.sheet-rolltemplate-pf_attack .sheet-roll-row.sheet-roll-description a[href$=".png"],
-.sheet-rolltemplate-pf_spell .sheet-roll-row.sheet-roll-description a[href$=".png"],
-.sheet-rolltemplate-pf_block .sheet-roll-row.sheet-roll-description a[href$=".png"] {
-    background-color: transparent;
-    color: transparent;
-}
-
 /* prevents background-color from interfering with hyperlinks*/
 .sheet-rolltemplate-pf_generic .sheet-roll-row.sheet-roll-description a,
 .sheet-rolltemplate-pf_ability .sheet-roll-row.sheet-roll-description a,
@@ -6289,9 +5878,6 @@ span[data-i18n-title="display-settings-config"]:has(input.cssbutton:not(:checked
 .charsheet .pf-wrapper.is-readonly .main .hide-readonly ~ .npc-header.showsect::after {
     display: none !important;
 }
-
-.charsheet .hide-unused-section-readonly:checked + .showarrow.h2arrow + .showsect + .h2-section,
-.charsheet .hide-unused-section-readonly:checked + .showarrow.h3arrow + .showsect + .h3-section,
 .charsheet .pf-wrapper.is-readonly .tab99:checked ~ .section h1 {
     display: none;
 }
@@ -6522,26 +6108,7 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     flex-grow: 2;
 }
 
-.charsheet .pf-wrapper.is-readonly .section-core .wounds-show:not(:checked) ~ .h2-section.hit-points {
-    margin: 0.2rem;
-    min-height: auto;
-}
-
-.charsheet .wound-threshold .table-row {
-    clear: right;
-    float: right;
-    margin-right: 1em;
-    white-space: nowrap;
-}
-
-.charsheet .wound-threshold .table-cell label {
-    align-items: center;
-    display: inline-flex;
-}
-
-.charsheet .pf-wrapper.is-readonly .section-core .h2-section.initiative,
-.charsheet .pf-wrapper.is-readonly .section-core .wounds-show:checked ~ .h2-section.initiative,
-.charsheet .pf-wrapper.is-readonly .section-core .wounds-show:not(:checked) ~ .h2-section.initiative {
+.charsheet .pf-wrapper.is-readonly .section-core .h2-section.initiative{
     max-width: calc(50% - 6px);
     margin: 0.2rem;
     width: auto;
@@ -6591,20 +6158,6 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 .charsheet .pf-wrapper.is-readonly .tab99:checked ~ .section-defenses .h2arrow:not(:checked) ~ .h2-section.special-defenses {
     min-height: 6.125em;
     clear: both;
-}
-
-.charsheet .pf-wrapper.is-editmode .saves-notes-table .table-cell:first-child {
-    width: 25%;
-    text-align: left;
-}
-
-.charsheet .pf-wrapper.is-readonly .saves-notes-table .table-cell {
-    display: block;
-    width: 100%;
-}
-
-.charsheet .pf-wrapper.is-readonly .section .saves-notes-table .table-cell textarea {
-    min-height: 4em;
 }
 
 .charsheet .pf-wrapper.is-readonly .section-defenses .h2-section.defense-grid {
@@ -6801,10 +6354,6 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 
 .charsheet .spellclass-spellnotes .table-header {
     white-space: nowrap;
-}
-
-.charsheet .spellpoints .table-header {
-    white-space: normal;
 }
 
 .charsheet .spellclass-spellnotes .notes-cell {
@@ -7057,12 +6606,6 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     display: none;
 }
 
-.charsheet .pf-wrapper.is-readonly .section > .nontable-nameshow-readonly {
-    width: 49%;
-    float: left;
-    display: block;
-}
-
 /* npc / spells overrides all above,no config in readonly if not checked */
 .charsheet .show-spell-tab:not(:checked) ~ .main .spelltab,
 .charsheet .show-spell-tab:not(:checked) ~ .main .section-spells {
@@ -7223,12 +6766,7 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 .charsheet .config-show:checked ~ .pfsheet,
 .charsheet .config-show:checked ~ .footnotes,
 .charsheet .config-show:not(:checked) ~ .section-config,
-/* config page toggles override all others: */
-.charsheet .kineticist-show:not(:checked) ~ .kineticist,
-.charsheet .horror-show:not(:checked) ~ .horror-sect,
 .charsheet .dual-wield-show:not(:checked) ~ .dual-wield-sect,
-.charsheet .spellpoints-show:not(:checked) ~ .section-spellclass .spellpoints-sect,
-.charsheet label:has(.advanced-spell-option-show:not(:checked)) ~ .spellcasting-classes .section-spellclass .manual-column-show:not(:checked) ~ div .spell-userdef-column,
 .charsheet label:has(.advanced-spell-option-show:not(:checked)) ~ .spellcasting-classes .section-spellclass .advanced-spell-option,
 .charsheet label:has(.advanced-spell-option-show:not(:checked)) ~ .spells .advanced-spell-option,
 .charsheet label:has(.advanced-spell-option-show:not(:checked)) ~ .npc-spells .advanced-spell-option,
@@ -7245,32 +6783,17 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 .charsheet .all-macro-text-show:not(:checked) ~ .main .section-defenses .saves .saves-table .table-group .table-row .table-cell:last-child,
 .charsheet .all-macro-text-show:not(:checked) ~ .main .ability-scores .table .table-group-head .table-header:last-child,
 .charsheet .all-macro-text-show:not(:checked) ~ .main .ability-scores .table .table-group .table-cell:last-child,
-.charsheet .all-macro-text-show:not(:checked) ~ .main .section-attacks .table .table-group-head .table-headersuper:last-child,
 .charsheet .all-macro-text-show:not(:checked) ~ .main .section-attacks .table .table-group .table-cell:last-child,
 .charsheet .bonustype-show:not(:checked) ~ .newbuff,
 .charsheet .bonustype-show:checked ~ .oldbuff,
-.charsheet .wounds-show:not(:checked) ~ .wound-threshold,
 .charsheet .advanced-macro-show:not(:checked) ~ .main .advanced-macros,
 .charsheet .advanced-macro-show:not(:checked) ~ .main .advmacro-text-showlabel,
 .charsheet .racial-traits-show:not(:checked) ~ .section-racial-traits,
 .charsheet .racial-traits-show:not(:checked) ~ div .section-racial-traits,
-.charsheet .traits-show:not(:checked) ~ .section-traits,
-.charsheet .traits-show:not(:checked) ~ div .section-traits,
-.charsheet .featlist-show:not(:checked) ~ .section-featlist,
-.charsheet .featlist-show:not(:checked) ~ div .section-featlist,
 .charsheet .classfeatures-show:not(:checked) ~ .section-classfeatureslist,
 .charsheet .classfeatures-show:not(:checked) ~ div .section-classfeatureslist,
 .charsheet .oldslas-show:not(:checked) ~ .section-oldslas,
-.charsheet .oldslas-show:not(:checked) ~ div .section-oldslas,
-.charsheet .mythic-show:not(:checked) ~ .section-mythic,
-.charsheet .mythic-show:not(:checked) ~ .repeating-fields .section-mythic,
-.charsheet .mythic-show:not(:checked) ~ .repeating-sect .repeating-fields .section-mythic,
-.charsheet .mythic-show:not(:checked) ~ div .section-mythic,
-.charsheet .mythic-show:checked ~ .section-mythic-hidden,
-.charsheet .mythic-show:not(:checked) ~ label .section-mythic,
-.charsheet .mythic-show:checked ~ label .section-mythic-hidden,
-.charsheet .psionic-show:not(:checked) ~ .section-psionic,
-.charsheet .psionic-show:not(:checked) ~ div .section-psionic {
+.charsheet .oldslas-show:not(:checked) ~ div .section-oldslas{
     display: none !important;
 }
 

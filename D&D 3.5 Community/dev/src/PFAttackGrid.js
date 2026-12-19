@@ -72,37 +72,37 @@ export var attackGridFields = {
         "babdd": "ranged2_bab",
         "bab": "ranged2_bab-mod"
     },
-    "CMB": {
-        "size": "CMD-size",
-        "atk": "CMB",
-        "buff": "buff_CMB-total",
+    "Grapple": {
+        "size": "Grapple-DC-size",
+        "atk": "Grapple",
+        "buff": "buff_Grapple-total",
         "buff2":"",
         "pen": "",
-        "abilityMod": "CMB-ability-mod",
-        "miscmacro": "attk-CMB-misc",
-        "misc": "attk-CMB-misc-mod",
-        "crit": "attk_cmb_crit_conf",
+        "abilityMod": "Grapple-ability-mod",
+        "miscmacro": "attk-Grapple-misc",
+        "misc": "attk-Grapple-misc-mod",
+        "crit": "attk_grapple_crit_conf",
         "critconfirm": "buff_crit_conf-total",
-        "attackmacro": "@{toggle_global_cmb_macro_insert}",
-        "damagemacro": "@{toggle_global_cmb_damage_macro_insert}",
-        "babdd": "cmb_bab",
-        "bab": "cmb_bab-mod"
+        "attackmacro": "@{toggle_global_grapple_macro_insert}",
+        "damagemacro": "@{toggle_global_grapple_damage_macro_insert}",
+        "babdd": "grapple_bab",
+        "bab": "grapple_bab-mod"
     },
-    "CMB2": {
-        "size": "CMD-size",
-        "atk": "CMB2",
-        "buff": "buff_CMB-total",
-        "buff2": "buff_cmb2-total",
+    "Grapple2": {
+        "size": "Grapple-DC-size",
+        "atk": "Grapple2",
+        "buff": "buff_Grapple-total",
+        "buff2": "buff_grapple2-total",
         "pen": "",
-        "abilityMod": "CMB2-ability-mod",
-        "miscmacro": "attk-CMB2-misc",
-        "misc": "attk-CMB2-misc-mod",
-        "crit": "attk_cmb2_crit_conf",
+        "abilityMod": "Grapple2-ability-mod",
+        "miscmacro": "attk-Grapple2-misc",
+        "misc": "attk-Grapple2-misc-mod",
+        "crit": "attk_grapple2_crit_conf",
         "critconfirm": "buff_crit_conf-total",
-        "attackmacro": "@{toggle_global_cmb_macro_insert}",
-        "damagemacro": "@{toggle_global_cmb_damage_macro_insert}",
-        "babdd": "cmb2_bab",
-        "bab": "cmb2_bab-mod"
+        "attackmacro": "@{toggle_global_grapple_macro_insert}",
+        "damagemacro": "@{toggle_global_grapple_damage_macro_insert}",
+        "babdd": "grapple2_bab",
+        "bab": "grapple2_bab-mod"
     }
 };
 
@@ -111,7 +111,7 @@ attkpenaltySubtractFromFields = ["condition-Dazzled", "condition-Entangled", "co
 attkpenaltySumRow = ["attk-penalty"].concat(attkpenaltyAddToFields),
 groupMapForMenu = {'0':'none','@{attk-melee}':'melee','@{attk-melee2}':'melee',
         '@{attk-ranged}':'ranged','@{attk-ranged2}':'ranged2',
-        '@{CMB}':'combat-maneuver-bonus-abbrv','@{CMB2}':'combat-maneuver-bonus-abbrv'};
+        '@{Grapple}':'combat-maneuver-bonus-abbrv','@{Grapple2}':'combat-maneuver-bonus-abbrv'};
 
 /** updates the attk-penalty for attacks based on conditions including wearing armor you are not proficient in
  *@param {function} callback optional call when done
@@ -144,7 +144,7 @@ export function applyConditions  (callback, silently, eventInfo) {
         }
         if(parseInt(v['condition-Grappled'],10)){
             attackNote+='**'+SWUtils.getTranslated('grappled')+'**: ';
-            attackNote+=SWUtils.getTranslated('condition-grappled-cmb-note')+'\r\n';
+            attackNote+=SWUtils.getTranslated('condition-grappled-grapple-note')+'\r\n';
         }
         if(attackNote!==v.condition_attack_notes){
             setter['condition_attack_notes'] = attackNote;
@@ -316,8 +316,8 @@ export function updateAttackGrid(buffType,eventInfo,silently){
         case 'ranged':
             updateAttacks(null, silently, ['ranged','ranged2']);
             break;
-        case 'cmb':
-            updateAttacks(null, silently, ['CMB','CMB2']);
+        case 'grapple':
+            updateAttacks(null, silently, ['Grapple','Grapple2']);
             break;
         case 'melee2':
             updateAttackAsync('melee2',null, silently);
@@ -325,13 +325,13 @@ export function updateAttackGrid(buffType,eventInfo,silently){
         case 'ranged2':
             updateAttackAsync('ranged2',null, silently);
             break;
-        case 'cmb2':
-            updateAttackAsync('CMB2',null, silently);
+        case 'grapple2':
+            updateAttackAsync('Grapple2',null, silently);
             break;
     }
 }
 export function recalculateMelee(dummy1,silently,eventInfo){
-    updateAttacks(null, silently, ['melee','melee2','CMB','CMB2']);
+    updateAttacks(null, silently, ['melee','melee2','Grapple','Grapple2']);
 }
 
 
@@ -360,12 +360,12 @@ function updateAttackBABDropdownDiffs(callback,silently,eventInfo){
         return m;
     },fields);
     getAttrs(fields,function(v){
-        var newVal=0,setter={},silentSetter={},ranged2=0,cmb2=0;
+        var newVal=0,setter={},silentSetter={},ranged2=0,grapple2=0;
         //TAS.debug("updateAttackBABDropdownDiffs values", v);
 
         newVal=parseInt(v[fieldUpdated],10)||0;
         ranged2=1;
-        cmb2= 1;
+        grapple2= 1;
         Object.keys(attackGridFields).filter(function(a){
             //TAS.debug("a is "+a +", dropdown is "+attackGridFields[a].babdd+", val is "+ v[attackGridFields[a].babdd]);
             return ( (v[attackGridFields[a].babdd]||'').toLowerCase()===fieldUpdated.toLowerCase());

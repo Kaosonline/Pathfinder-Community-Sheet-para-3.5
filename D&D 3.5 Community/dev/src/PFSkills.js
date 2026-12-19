@@ -172,9 +172,15 @@ function updateMaxSkills (eventInfo, callback) {
 	fields=["INT-base", "INT-racial", "INT-asi", "INT-inherent", "INT-misc", "INT-perm-mod",
 	"level", "Max-Skill-Ranks-mod", "Max-Skill-Ranks", "first-class", "is_human",
 	"npc-skill","npc-hd-num",
+	"craft_num_show", "perform_num_show", "profession_num_show", "misc_num_show",
 	"class-0-skill","class-1-skill","class-2-skill","class-3-skill","class-4-skill","class-5-skill",
 	"class-0-level","class-1-level","class-2-level","class-3-level","class-4-level","class-5-level"
 	];
+	_.each(['craft', 'perform', 'profession', 'misc'], function (g) {
+		for (var r = 1; r <= 10; r++) {
+			fields.push(g + '-row-' + r + '-show');
+		}
+	});
 	getAttrs(fields, function (v) {
 		var intPerm = (parseInt(v["INT-base"], 10) || 0) + (parseInt(v["INT-racial"], 10) || 0) +
 			(parseInt(v["INT-asi"], 10) || 0) + (parseInt(v["INT-inherent"], 10) || 0) +
@@ -194,6 +200,26 @@ function updateMaxSkills (eventInfo, callback) {
 		pool = 0,
 		setter = {};
 		try {
+			// contadores de linhas opcionais: default 0 quando vazios (escolha do usuario preservada)
+			// e espelhos por linha (1 atributo booleano por linha, sincronizam na carga)
+			_.each(['craft', 'perform', 'profession', 'misc'], function (g) {
+				var val = v[g + '_num_show'],
+					n = parseInt(val, 10);
+				if (val === undefined || val === null || val === '') {
+					n = 0;
+					setter[g + '_num_show'] = 0;
+				}
+				if (isNaN(n)) {
+					n = 0;
+				}
+				for (var r = 1; r <= 10; r++) {
+					var attr = g + '-row-' + r + '-show',
+						want = r <= n ? 1 : 0;
+					if (v[attr] === undefined || (parseInt(v[attr], 10) || 0) !== want) {
+						setter[attr] = want;
+					}
+				}
+			});
 			for(i=0;i<6;i++){
 				thislvl=parseInt(v['class-'+i+'-level'],10)||0;
 				base=parseInt(v['class-'+i+'-skill'],10)||0;
@@ -720,77 +746,41 @@ function getSkillButtonMacro (name, skillArray, showBonus, isNPC) {
 		return baseToSend + "{{ " + tempstr + "}}";
 	}
 }
-function resetOneCommandMacro (callback, eventInfo, isNPC,showBonus,unchained,background,consolidated,rt){
+function resetOneCommandMacro (callback, eventInfo, isNPC, showBonus, rt) {
 	var done = _.once(function () {
 		if (typeof callback === "function") {
 			callback();
 		}
 	}),
 	skillPrefix = isNPC ? "NPC-" : "";
-	getAttrs([skillPrefix+"skills-macro", skillPrefix+"background_skills-macro", skillPrefix+"adventure_skills-macro",
+	getAttrs([skillPrefix+"skills-macro",
 			skillPrefix+"artistry_skills-macro", skillPrefix+"lore_skills-macro", skillPrefix+"craft_skills-macro", skillPrefix+"knowledge_skills-macro",
 			skillPrefix+"perform_skills-macro", skillPrefix+"profession_skills-macro", skillPrefix+"misc-skill_skills-macro",
 			skillPrefix+"CS-misc-skill_skills-macro"], function (v) {
-		var i = 0,
-		setter = {},
-		tempSkillArray = [],
-		tempMacro = "",
-		allskillstitle = "skills",
-		coreArray;
-		if (!consolidated) {
-			updateSubSkillMacroBook(background, rt, eventInfo, v, isNPC, showBonus);
-			getAttrs(SWUtils.cartesianAppend(regularCoreSkills, checkRTArray), function (v) {
-				var canshowarray = [],
-				tempRTMacro = "",
-				temparray = [];
-				try {
-					if (background) {
-						canshowarray = assembleSkillButtonArray(regularBackgroundSkills, rt, v) || [];
-						temparray = temparray.concat(canshowarray);
-						canshowarray = canshowarray.concat(skillsWithSubSkills).sort();
-						tempRTMacro = baseGenMacro + getSkillButtonMacro("background-skills", canshowarray, showBonus, isNPC);
-						if (v[skillPrefix + "background_skills-macro"] !== tempRTMacro) {
-							setter[skillPrefix + "background_skills-macro"] = tempRTMacro;
-						}
-						canshowarray = assembleSkillButtonArray(regularAdventureSkills, rt, v) || [];
-						temparray = temparray.concat(canshowarray);
-						canshowarray = canshowarray.concat(["Knowledge","Misc-Skill"]).sort();
-						tempRTMacro = baseGenMacro + getSkillButtonMacro("adventure-skills", canshowarray, showBonus, isNPC);
-						if (v[skillPrefix + "adventure_skills-macro"] !== tempRTMacro) {
-							setter[skillPrefix + "adventure_skills-macro"] = tempRTMacro;
-						}
-						temparray = temparray.concat(skillsWithSubSkills).sort();
-					} else {
-						canshowarray = assembleSkillButtonArray(regularCoreSkills, rt, v) || [];
-						temparray = temparray.concat(canshowarray).concat(coreSkillsWithSubSkills).sort();
-					}
-					tempRTMacro = baseGenMacro + getSkillButtonMacro("skills", temparray, showBonus, isNPC);
-					if (v[skillPrefix + "skills-macro"] !== tempRTMacro) {
-						setter[skillPrefix + "skills-macro"] = tempRTMacro;
-					}
-				} catch (errRT){
-					TAS.error("PFSkills.resetOneCommandMacro errRT",errRT);
-				} finally {
-					if (_.size(setter) > 0) {
-						SWUtils.setWrapper(setter, PFConst.silentParams, done);
-					} else {
-						done();
-					}
+		var setter = {},
+		tempRTMacro = "",
+		temparray = [];
+		updateSubSkillMacroBook(0, rt, eventInfo, v, isNPC, showBonus);
+		getAttrs(SWUtils.cartesianAppend(regularCoreSkills, checkRTArray), function (v) {
+			var canshowarray = [],
+			temparray = [];
+			try {
+				canshowarray = assembleSkillButtonArray(regularCoreSkills, rt, v) || [];
+				temparray = temparray.concat(canshowarray).concat(coreSkillsWithSubSkills).sort();
+				tempRTMacro = baseGenMacro + getSkillButtonMacro("skills", temparray, showBonus, isNPC);
+				if (v[skillPrefix + "skills-macro"] !== tempRTMacro) {
+					setter[skillPrefix + "skills-macro"] = tempRTMacro;
 				}
-			});
-		} else {
-			//consolidated
-			tempSkillArray = consolidatedSkills;//.concat(consolidatedMiscSkills);
-			getAttrs(SWUtils.cartesianAppend(tempSkillArray, ["-ReqTrain", "-ranks"]), function (sv) {
-				var canshowarray, setter = {}, tempMacro ;
-				canshowarray = assembleSkillButtonArray(tempSkillArray, rt, sv);
-				canshowarray.push("CS-Misc-Skill");
-				tempMacro = getSkillButtonMacro("consolidated-skills", canshowarray, showBonus, isNPC);
-				setter[skillPrefix + "consolidated_skills-macro"] = baseGenMacro + tempMacro;
-				SWUtils.setWrapper(setter,PFConst.silentParams, done);
-			});
-
-		}
+			} catch (errRT){
+				TAS.error("PFSkills.resetOneCommandMacro errRT",errRT);
+			} finally {
+				if (_.size(setter) > 0) {
+					SWUtils.setWrapper(setter, PFConst.silentParams, done);
+				} else {
+					done();
+				}
+			}
+		});
 	});
 }
 export function resetCommandMacro (eventInfo, callback) {
@@ -799,17 +789,13 @@ export function resetCommandMacro (eventInfo, callback) {
 			callback();
 		}
 	});
-	getAttrs(["BG-Skill-Use", "unchained_skills-show", "enforce_requires_training", "is_npc", "include_skill_totals"],function(vout){
+	getAttrs(["enforce_requires_training", "is_npc", "include_skill_totals"],function(vout){
 		var isNPC = parseInt(vout["is_npc"], 10) || 0,
-		skillPrefix = isNPC ? "NPC-" : "",
 		showBonus = parseInt(vout.include_skill_totals, 10) || 0,
-		unchained = parseInt(vout["unchained_skills-show"], 10) || 0,
-		background = unchained && (parseInt(vout["BG-Skill-Use"], 10) || 0),
-		consolidated = unchained && (!background),
 		rt = parseInt(vout["enforce_requires_training"], 10) || 0;
-		resetOneCommandMacro(done,eventInfo,isNPC,showBonus,unchained,background,consolidated,rt);
+		resetOneCommandMacro(done,eventInfo,isNPC,showBonus,rt);
 		if (isNPC){
-			resetOneCommandMacro(done,eventInfo,false,showBonus,unchained,background,consolidated,rt);
+			resetOneCommandMacro(done,eventInfo,false,showBonus,rt);
 		}
 	});
 }
@@ -942,11 +928,11 @@ function registerEventHandlers () {
 		}
 	}));
 	//SKILLS************************************************************************
-	on("change:INT-base change:INT-racial change:INT-asi change:INT-inherent change:INT-misc change:level change:max-skill-ranks-mod change:first-class change:is_human change:npc-skill change:npc-hd-num " +
+	on("change:INT-base change:INT-racial change:INT-asi change:INT-inherent change:INT-misc change:level change:max-skill-ranks-mod change:first-class change:is_human change:npc-skill change:npc-hd-num change:craft_num_show change:perform_num_show change:profession_num_show change:misc_num_show " +
 		_.map(_.range(6), function (i) { return "change:class-" + i + "-skill change:class-" + i + "-level"; }).join(" "),
 		TAS.callback(function eventUpdateMaxSkills(eventInfo) {
 		TAS.debug("caught " + eventInfo.sourceAttribute + " event: " + eventInfo.sourceType);
-		if (eventInfo.sourceType === "sheetworker" || eventInfo.sourceType === "api") {
+		if (eventInfo.sourceType === "sheetworker" || eventInfo.sourceType === "api" || eventInfo.sourceType === "player") {
 			updateMaxSkills(eventInfo, updateSkillPointsSpent);
 		}
 	}));
@@ -954,6 +940,13 @@ function registerEventHandlers () {
 		TAS.debug("caught " + eventInfo.sourceAttribute + " event for " + eventInfo.sourceType);
 		if (eventInfo.sourceType === "sheetworker" || eventInfo.sourceType === "api") {
 			recalculateAbilityBasedSkills('physical',eventInfo);
+		}
+	}));
+	// max ranks por pericia dependem do nivel total: recalcula todas quando ele muda
+	on("change:level", TAS.callback(function eventLevelChangeMaxRanks(eventInfo) {
+		TAS.debug("caught " + eventInfo.sourceAttribute + " event: " + eventInfo.sourceType);
+		if (eventInfo.sourceType === "sheetworker" || eventInfo.sourceType === "api") {
+			recalculateSkills(null, null, true);
 		}
 	}));
 	//each skill has a dropdown handler and a skill update handler

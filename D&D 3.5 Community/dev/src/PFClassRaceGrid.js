@@ -36,6 +36,30 @@ export function setMulticlassed (){
         }
     });
 }
+/** updateClassDisplay - texto do cabecalho com nome e nivel de todas as classes ativas. */
+function updateClassDisplay () {
+    var fields = ['class-display'],
+        i;
+    for (i = 0; i < 6; i++) {
+        fields.push('class-' + i + '-name', 'class-' + i + '-level');
+    }
+    getAttrs(fields, function (v) {
+        var parts = [],
+            curr = v['class-display'] || '';
+        for (i = 0; i < 6; i++) {
+            var lvl = parseInt(v['class-' + i + '-level'], 10) || 0,
+                nm = (v['class-' + i + '-name'] || '').trim();
+            if (lvl > 0) {
+                parts.push((nm || ('Class ' + (i + 1))) + ' ' + lvl);
+            }
+        }
+        var str = parts.join(' / ');
+        if (str !== curr) {
+            SWUtils.setWrapper({'class-display': str}, PFConst.silentParams);
+        }
+    });
+}
+
 /** PFClassRaceGrid.updateClassInformation Updates totals at bottom of Class Information grid
  *@param {string} col end of name of attribute that references column, must be in classColumns or raceColumns
  *@param {function} callback optional call when finished updating
@@ -139,7 +163,7 @@ export function setHitPoints (callback,silently,eventInfo){
         //TAS.debug("leaving updateClassHpGrid");
         callback();}
     }),
-    fields=["auto_calc_hp", "autohp_percent","maxhp_lvl1","is_npc","set_pfs",
+    fields=["auto_calc_hp", "autohp_percent","maxhp_lvl1","is_npc",
         "total-hp", "NPC-HP", "npc-hd-num","npc-hd",
         "class-0-hp","class-0-level","class-0-hd",
         "class-1-hp","class-1-level","class-1-hd",
@@ -149,7 +173,7 @@ export function setHitPoints (callback,silently,eventInfo){
         "class-5-hp","class-5-level","class-5-hd"
         ];
     getAttrs(fields,function(v){
-        var auto=0,maxFirst =0, mult=1, isPFS=0, setter={}, isNPC=0, loudSetter={}, currrowhp=0, rowhp=0, level=0, hd=0, totalhp=0, rowUpdated = -1, matches;
+        var auto=0,maxFirst =0, mult=1, setter={}, isNPC=0, loudSetter={}, currrowhp=0, rowhp=0, level=0, hd=0, totalhp=0, rowUpdated = -1, matches;
         try {
             //TAS.debug("at autocalc hp",v);
             auto =parseInt(v.auto_calc_hp,10)||0;
@@ -162,7 +186,6 @@ export function setHitPoints (callback,silently,eventInfo){
                 }
             }
             if(auto){
-                isPFS = parseInt(v.set_pfs,10)||0;
                 isNPC = parseInt(v.is_npc,10)||0;
                 mult= PFUtils.getAutoHPPercentMultiplier(v.autohp_percent);
                 maxFirst=parseInt(v.maxhp_lvl1,10)||0;
@@ -181,7 +204,7 @@ export function setHitPoints (callback,silently,eventInfo){
             } else if (level > 0 && hd > 0 ) {
                 if ( rowUpdated===6 || rowUpdated===-1){
                     //first do NPC.
-                    rowhp = PFUtils.getAvgHP(level,hd,mult,maxFirst,false); //monster type hd uses regular rules even for PFS animal companions
+                    rowhp = PFUtils.getAvgHP(level,hd,mult,maxFirst); //monster type hd uses regular rules
                     totalhp += rowhp;
                     //TAS.debug("adding: "+rowhp);
                     if (rowhp !== currrowhp){
@@ -208,7 +231,7 @@ export function setHitPoints (callback,silently,eventInfo){
                     totalhp += currrowhp;
                 } else if(level > 0 && hd > 0){
                     if (rowUpdated===-1 || rowUpdated===row){
-                        rowhp = PFUtils.getAvgHP(level,hd,mult,maxFirst,isPFS) ;
+                        rowhp = PFUtils.getAvgHP(level,hd,mult,maxFirst) ;
                         totalhp += rowhp;
                         if (rowhp !== currrowhp){
                             setter["class-"+rowindex+"-hp"]=rowhp;
@@ -260,6 +283,7 @@ export var recalculate = TAS.callback(function PFClassRaceGridRecalculate(callba
         updateClassInformation(col, columnDone, silently);
     });
     setMulticlassed();
+    updateClassDisplay();
 });
 /** updateXPPenalty - regra 3.5: -20% de XP se alguma classe nao-favorecida estiver
  * mais de 1 nivel atras da classe de maior nivel. Favored class vem do campo texto
@@ -383,6 +407,10 @@ on("change:class-favored change:class-0-level change:class-1-level change:class-
         if (eventInfo.sourceType === "player" || eventInfo.sourceType === "api") {
             updateXPPenalty();
         }
+    }));
+on("change:class-0-name change:class-1-name change:class-2-name change:class-3-name change:class-4-name change:class-5-name change:class-0-level change:class-1-level change:class-2-level change:class-3-level change:class-4-level change:class-5-level",
+    TAS.callback(function eventUpdateClassDisplay(eventInfo) {
+        updateClassDisplay();
     }));
 registerEventHandlers();
 //PFConsole.log('   PFClassRaceGrid module loaded  ' );

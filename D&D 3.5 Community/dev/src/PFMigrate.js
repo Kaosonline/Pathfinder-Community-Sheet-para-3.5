@@ -282,7 +282,7 @@ export function migrateRollTemplateImages() {
       'header_image-pf_spell',
       'header_image-pf_attack-melee',
       'header_image-pf_attack-ranged',
-      'header_image-pf_attack-cmb',
+      'header_image-pf_attack-grapple',
       'header_image-pf_defense',
     ],
     function (v) {
@@ -313,7 +313,7 @@ export function migrateRollTemplateImages() {
                       newval = '[default](http://imgur.com/58j2e8P.png)';
                     }
                     break;
-                  case 'header_image-pf_attack-cmb':
+                  case 'header_image-pf_attack-grapple':
                     if (val !== '[default](http://imgur.com/RUJfMGe.png)') {
                       newval = '[default](http://imgur.com/RUJfMGe.png)';
                     }
@@ -469,7 +469,7 @@ export function migrateNPC(callback, oldversion) {
       }
     }),
     migrateNPCConfig = function (callback) {
-      SWUtils.setWrapper({normal_macro_show: 1, use_traits: 0, use_racial_traits: 0, 'npc-compimport-show': 0}, PFConst.silentParams, callback);
+      SWUtils.setWrapper({normal_macro_show: 1, use_racial_traits: 0, 'npc-compimport-show': 0}, PFConst.silentParams, callback);
     },
     /* updates hp and hp|max, resets npc-hp as avg of hit dice only (npc-hd and npc-hd-num) ,
      * sets class-0-hd and class-0-level to values of  npc-hd2 and npc-hd-num2
@@ -775,10 +775,10 @@ export function migrateAbilityListFlags(callback) {
         callback();
       }
     }),
-    setFlag = _.after(5, function () {
+    setFlag = _.after(4, function () {
       SWUtils.setWrapper({migrated_abilityflags109: 1}, PFConst.silentParams, done);
     });
-  getAttrs(['migrated_abilityflags109', 'uses_feats', 'uses_traits', 'use_racial_traits', 'use_class_features', 'use_npc-spell-like-abilities'], function (vm) {
+  getAttrs(['migrated_abilityflags109', 'uses_feats', 'use_racial_traits', 'use_class_features', 'use_npc-spell-like-abilities'], function (vm) {
     if (!parseInt(vm['migrated_abilityflags109'], 10)) {
       getSectionIDs('repeating_npc-spell-like-abilities', function (ids) {
         if (ids && _.size(ids) > 0) {
@@ -801,13 +801,6 @@ export function migrateAbilityListFlags(callback) {
           SWUtils.setWrapper({use_class_features: 0}, PFConst.silentParams, setFlag);
         }
       });
-      getSectionIDs('repeating_trait', function (ids) {
-        if (ids && _.size(ids) > 0) {
-          SWUtils.setWrapper({use_traits: 1}, PFConst.silentParams, setFlag);
-        } else {
-          SWUtils.setWrapper({use_traits: 0}, PFConst.silentParams, setFlag);
-        }
-      });
       getSectionIDs('repeating_racial-trait', function (ids) {
         if (ids && _.size(ids) > 0) {
           SWUtils.setWrapper({use_racial_traits: 1}, PFConst.silentParams, setFlag);
@@ -819,50 +812,6 @@ export function migrateAbilityListFlags(callback) {
       done();
     }
   });
-}
-
-export function migrateSpellPointFlag(callback, oldversion) {
-  var done = _.once(function () {
-    if (typeof callback === 'function') {
-      callback();
-    }
-  });
-  //TAS.debug("AT PFMigrate.migrateSpellPointFlag: oldversion:"+oldversion);
-  if (oldversion > 1.18) {
-    done();
-  }
-  getAttrs(
-    [
-      'spellclass-0-spell-points-class',
-      'spellclass-0-spell-points-bonus',
-      'spellclass-0-spell-points-misc',
-      'spellclass-1-spell-points-class',
-      'spellclass-1-spell-points-bonus',
-      'spellclass-1-spell-points-misc',
-      'spellclass-2-spell-points-class',
-      'spellclass-2-spell-points-bonus',
-      'spellclass-2-spell-points-misc',
-      'use_spell_points',
-    ],
-    function (v) {
-      var usesPoints =
-        parseInt('spellclass-0-spell-points-class', 10) ||
-        parseInt('spellclass-0-spell-points-bonus', 10) ||
-        parseInt('spellclass-0-spell-points-misc', 10) ||
-        parseInt('spellclass-1-spell-points-class', 10) ||
-        parseInt('spellclass-1-spell-points-bonus', 10) ||
-        parseInt('spellclass-1-spell-points-misc', 10) ||
-        parseInt('spellclass-2-spell-points-class', 10) ||
-        parseInt('spellclass-2-spell-points-bonus', 10) ||
-        parseInt('spellclass-2-spell-points-misc', 10);
-      //TAS.debug("PFMigrate.migrateSpellPointFlag found ",v);
-      if (usesPoints && !parseInt(v.use_spell_points, 10)) {
-        SWUtils.setWrapper({uses_spell_points: 1}, PFConst.silentParams, done);
-      } else {
-        done();
-      }
-    },
-  );
 }
 
 export function migrateWhisperDropdowns(callback) {
@@ -909,10 +858,10 @@ export function migrateAttackDropdowns(callback, oldversion) {
       setter['ranged_bab-mod'] = bab;
       setter.ranged2_bab = 'bab';
       setter['ranged2_bab-mod'] = bab;
-      setter.cmb_bab = 'bab';
-      setter['cmb_bab-mod'] = bab;
-      setter.cmb2_bab = 'bab';
-      setter['cmb2_bab-mod'] = bab;
+      setter.grapple_bab = 'bab';
+      setter['grapple_bab-mod'] = bab;
+      setter.grapple2_bab = 'bab';
+      setter['grapple2_bab-mod'] = bab;
       setter.migrated_attack_bab_dropdowns = 1;
       //TAS.debug("####################","migrate attack dropdowns should be silent!",setter);
       SWUtils.setWrapper(setter, PFConst.silentParams, callback);
@@ -934,7 +883,6 @@ export function migrateConfigFlags(callback, oldversion) {
   });
   migrateRollTemplateImages();
   migrateAbilityListFlags();
-  migrateSpellPointFlag(null, oldversion);
   migrateWhisperDropdowns();
 }
 

@@ -64,7 +64,7 @@ const header_images = {
   'header_image-pf_attack-melee': '',
   'header_image-pf_attack-dual': '',
   'header_image-pf_attack-ranged': '',
-  'header_image-pf_attack-cmb': '',
+  'header_image-pf_attack-grapple': '',
   'header_image-pf_defense': '',
   'header_image-pf_generic': '',
   'header_image-pf_ability': '',

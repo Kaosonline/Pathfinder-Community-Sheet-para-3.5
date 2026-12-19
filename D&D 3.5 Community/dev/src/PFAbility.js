@@ -542,8 +542,8 @@ export function setAttackEntryVals(spellPrefix, weaponPrefix, v, setter, noName)
     }
     if (attackType) {
       output[weaponPrefix + 'attack-type'] = v[spellPrefix + 'abil-attack-type'];
-      if (/CMB/i.test(attackType)) {
-        output[weaponPrefix + 'vs'] = 'cmd';
+      if (/Grapple/i.test(attackType)) {
+        output[weaponPrefix + 'vs'] = 'grapple-dc';
       } else if (/ranged/i.test(attackType)) {
         output[weaponPrefix + 'vs'] = 'touch';
         output[weaponPrefix + 'isranged'] = 1;
@@ -941,7 +941,7 @@ function resetOption(setter, id, v, eventInfo) {
         attackStrForDisplay = 'touch';
       } else if (atkstr.indexOf('range') >= 0) {
         attackStrForDisplay = 'ranged-touch-ray';
-      } else if (atkstr.indexOf('cmb') >= 0) {
+      } else if (atkstr.indexOf('grapple') >= 0) {
         attackStrForDisplay = 'combat-maneuver-bonus-abbrv';
       }
     }

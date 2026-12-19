@@ -18,6 +18,13 @@ do Roll20 fica em `repo/`, fora do versionamento).
 | 3c — Concentração | ✅ concluída | `fase3c-concentracao.md` |
 | 3d — Favored class / undead / buffs | ✅ concluída | `fase3d-classes-undead-buffs.md` |
 | 3e — Harness local de testes (`npm test`) | ✅ concluída (25/25) | `fase3e-harness.md` |
+| 3f — Rule Options do Pathfinder (PFS, hero points, unchained, spell points) | ✅ concluída | `fase3f-rule-options.md` |
+| 3g — Limpeza 3.5 (Traits, CMB/CMD, buffs PF, Concentration, contadores) | ✅ concluída | `fase3g-limpeza-3.5.md` |
+| 3h — Resíduos finais (datalist, changelog, CSS morto) | ✅ concluída | `fase3h-residuos.md` |
+| 3i — Correções na aba Skills (pool, Human, contadores, max ranks) | ✅ concluída (56 asserts) | `fase3i-correcoes-skills.md` |
+| 3j — Ajustes 3.5 (death threshold, feats, cabeçalho, opções de magia) | ✅ concluída (55 asserts) | `fase3j-ajustes-3.5.md` |
+| 3k — Menus de perícias quebrados no chat | ✅ concluída (55 asserts) | `fase3k-menus-quebrados.md` |
+| 3l — Avisos do console em inputs numéricos | ✅ concluída (55 asserts) | `fase3l-console-inputs.md` |
 | 4 — Tradução PT-BR | ⏳ pendente | — |
 | 5 — Teste em jogo no Roll20 | ⏳ pendente (precisa da sua mesa) | — |
 | 6 — Publicação / PR | ⏳ pendente (precisa da sua conta) | — |
@@ -25,13 +32,13 @@ do Roll20 fica em `repo/`, fora do versionamento).
 ## Validação final (`docs/final-check.py`)
 
 ```
-[div] index.html: 2091 abertos / 2091 fechados -> saldo 0
-[div] prod html: 2088 abertos / 2088 fechados -> saldo 0
+[div] index.html: 1957 abertos / 1957 fechados -> saldo 0
+[div] prod html: 1954 abertos / 1954 fechados -> saldo 0
 [lf] arquivos com CRLF: []
 [json] ok: translation.json
 [json] ok: sheet.json
-[attr] nao definidos: novo=747 original=783 | regressao=[]
-[i18n] chaves faltando: novo=27 original=28 | regressao=[]
+[attr] nao definidos: novo=63 original=80 | regressao=[]
+[i18n] chaves faltando: novo=26 original=28 | regressao=[]
 [grep js] mythic/psionic/sanity/kineticist/use_burn/horror: 0
 [sheet.json] html/css/preview existem
 TUDO CERTO: nenhuma inconsistencia encontrada.
@@ -41,9 +48,9 @@ TUDO CERTO: nenhuma inconsistencia encontrada.
 
 | Arquivo | Tamanho | SHA-256 (16) |
 |---|---|---|
-| `dnd35_community.html` | 2.178.022 B | 8BCF0AB0A633EF36 |
-| `dnd35_community.css` | 234.310 B | EB2CDE2925B16D16 |
-| `translation.json` | 118.007 B | E9283C6686A6B063 |
+| `dnd35_community.html` | 2.014.187 B | 0B233B928375AF25 |
+| `dnd35_community.css` | 218.757 B | A122DB8058513E76 |
+| `translation.json` | 111.995 B | B1B1538C9F6C005A |
 | `sheet.json` | 9.828 B | 598D613AD8A2DBC6 |
 
 Build reproduzível: `cd "dev"; npm install; npm run prod` (saída em `dev/prod/`).
@@ -61,8 +68,6 @@ Build reproduzível: `cd "dev"; npm install; npm run prod` (saída em `dev/prod/
 ## Resíduos conhecidos (limpeza de publicação)
 
 - CSS morto de seções removidas (`.mythic-show`, `.horror-sect`, …).
-- `set_pfs`/`use_prestige_fame`/`use_hero_points` (PFS), `CMB2`,
-  `Concentration-<idx>-mod` e dropdowns inertes.
 - Changelog interno da ficha ainda cita recursos antigos.
 - `@import` do Google Fonts no CSS (para ficha 100% standalone).
 - `preview.png` é um placeholder até a fase 5.

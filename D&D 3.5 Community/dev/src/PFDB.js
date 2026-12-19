@@ -7,8 +7,8 @@ export default {
 	spAttackAttacks : /blooddrain|touch|energydrain|bleed|burn|constrict|trample|engulf|heat|powerfulcharge|swallowwhole|constrict/i,
 	spAttackAttacksPreProcess : /rake|rend|web/i,
 	abilitySrch : /str|dex|con|int|wis|cha/i,
-	cmbMonsterSrch : /tongue|pull|drag|grab|push/i,
-	cmbPlusStrsrch: /swallowwhole|engulf|constrict|swallow/i,
+	monsterSpecialAttackSrch : /tongue|pull|drag|grab|push/i,
+	monsterSpecialAttackPlusSrch: /swallowwhole|engulf|constrict|swallow/i,
 	masterworkWords: [
 		"adamantine",
 		"angelskin",
