@@ -22,7 +22,6 @@ optionDefaults = {
     }
 },
 //not used since melee options field actually look at the text..
-//optionAttrs = ["melee-attack-notes", "ranged-attack-notes", "Grapple-notes", "attack-notes", "header_image-pf_attack-melee", "header_image-pf_attack-ranged", "header_image-pf_attack-grapple"],
 optionToggles = ["toggle_attack_melee_notes", "toggle_attack_ranged_notes", "toggle_attack_Grapple_notes", "toggle_attack_attack_notes"],
 optionMacros = ["toggle_global_attack_macro_insert","toggle_global_grapple_macro_insert","toggle_global_ranged_macro_insert","toggle_global_melee_macro_insert",
     "toggle_global_damage_macro_insert","toggle_global_grapple_damage_macro_insert","toggle_global_damage_ranged_macro_insert","toggle_global_melee_damage_macro_insert",

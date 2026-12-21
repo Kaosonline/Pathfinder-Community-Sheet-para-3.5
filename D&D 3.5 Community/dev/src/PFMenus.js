@@ -23,7 +23,6 @@ var menuMap={
  * it also extends to add old lists using "extendbysections"
  *  name:string,-- ex:'abilities',
   * template:string,-- ex:'pf_generic',
-  * header:string,-- ex:'header_image-pf_generic',
  * section:string the name after 'repeating_' e.g. weapon,item, spells, etc
  *  bonusField:string bonus attr to add at the end of the name attr of each row, put into parenthesis, such as Burning Hands (Sp),
  *  usesField:string used or attr name with |max if instead to print uses/max,
