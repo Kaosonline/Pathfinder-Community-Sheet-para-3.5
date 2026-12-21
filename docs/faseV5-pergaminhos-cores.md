@@ -38,3 +38,12 @@ templates:
 
 O dropdown e todas as opções continuam funcionando; o padrão (sem cor)
 segue couro + dourado.
+
+## 3) Abas ativas de todas as categorias em dourado
+
+Na navegação de buffs (e demais navs), só a aba "All" (tab99) tinha sido
+retematizada; as outras abas selecionadas (ex.: "Disabled", tab11)
+continuavam **pretas** pela regra original. A regra de aba ativa foi
+unificada: todas as tab0–tab11 e tab99 selecionadas usam agora fundo
+dourado `#c9a227`, texto couro escuro e negrito, com sombra/contorno da
+paleta.

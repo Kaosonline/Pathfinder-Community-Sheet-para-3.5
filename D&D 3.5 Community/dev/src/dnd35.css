@@ -1959,6 +1959,7 @@ also need 1 more level in selector or base css will override border */
 
 /* make checked tab different color*/
 
+.charsheet .tabinput.tab99:checked ~ .tab.tab99,
 .charsheet .tabinput.tab0:checked + .tab.tab0,
 .charsheet .tabinput.tab1:checked + .tab.tab1,
 .charsheet .tabinput.tab2:checked + .tab.tab2,
@@ -1970,11 +1971,11 @@ also need 1 more level in selector or base css will override border */
 .charsheet .tabinput.tab8:checked + .tab.tab8,
 .charsheet .tabinput.tab9:checked + .tab.tab9,
 .charsheet .tabinput.tab10:checked + .tab.tab10,
-.charsheet .tabinput.tab11:checked + .tab.tab11,
-.charsheet .tabinput.tab99:checked ~ .tab.tab99 {
+.charsheet .tabinput.tab11:checked + .tab.tab11 {
     background: #c9a227;
     box-shadow: -3px 1px 3px #000;
     color: #2a1d11;
+    font-weight: bold;
     height: 1.65em;
     outline: 1px solid #2a1d11;
     z-index: -1;
