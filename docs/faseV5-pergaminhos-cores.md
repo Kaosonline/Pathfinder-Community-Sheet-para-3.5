@@ -39,7 +39,22 @@ templates:
 O dropdown e todas as opções continuam funcionando; o padrão (sem cor)
 segue couro + dourado.
 
-## 3) Abas ativas de todas as categorias em dourado
+## 3) Aba selecionada invisível com Parchment 1/2
+
+Sintoma: com Parchment 1 ou 2 em "Choose Background", a aba **selecionada**
+(ex.: "Enabled" entre All e Disabled; "Attacks" entre Defenses e Abilities)
+desaparecia, enquanto as demais apareciam normais.
+
+Causa: a regra de aba ativa aplica `z-index: -1` (para a aba parecer
+"conectada" ao conteúdo abaixo) e o wrapper do pergaminho ganha um
+`background-image` que passa a cobrir a aba com z-index negativo. O
+`color` do wrapper do pergaminho também cascateava para os rótulos das abas.
+
+Correção (regras ao fim do CSS, específicas para `parchment-1/2:checked`):
+abas não selecionadas de volta a couro + creme; aba selecionada (tab0–tab11
+e tab99) em dourado + texto couro, negrito e **`z-index: 0`**.
+
+## 4) Abas ativas de todas as categorias em dourado
 
 Na navegação de buffs (e demais navs), só a aba "All" (tab99) tinha sido
 retematizada; as outras abas selecionadas (ex.: "Disabled", tab11)

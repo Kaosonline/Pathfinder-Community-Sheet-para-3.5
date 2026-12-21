@@ -7249,3 +7249,42 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 .sheet-rolltemplate-pf_block .sheet-color-cyan {
     --sheet-pf-text: Black;
 }
+
+/* V6: com Parchment 1/2 ativo, abas mantem contraste e a selecionada nao fica atras da barra */
+.charsheet .parchment-1:checked ~ .pf-wrapper .tab,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tab {
+    background-color: #3c2a1a;
+    color: #ead9ab;
+}
+
+.charsheet .parchment-1:checked ~ .pf-wrapper .tabinput.tab0:checked + .tab.tab0,
+.charsheet .parchment-1:checked ~ .pf-wrapper .tabinput.tab1:checked + .tab.tab1,
+.charsheet .parchment-1:checked ~ .pf-wrapper .tabinput.tab2:checked + .tab.tab2,
+.charsheet .parchment-1:checked ~ .pf-wrapper .tabinput.tab3:checked + .tab.tab3,
+.charsheet .parchment-1:checked ~ .pf-wrapper .tabinput.tab4:checked + .tab.tab4,
+.charsheet .parchment-1:checked ~ .pf-wrapper .tabinput.tab5:checked + .tab.tab5,
+.charsheet .parchment-1:checked ~ .pf-wrapper .tabinput.tab6:checked + .tab.tab6,
+.charsheet .parchment-1:checked ~ .pf-wrapper .tabinput.tab7:checked + .tab.tab7,
+.charsheet .parchment-1:checked ~ .pf-wrapper .tabinput.tab8:checked + .tab.tab8,
+.charsheet .parchment-1:checked ~ .pf-wrapper .tabinput.tab9:checked + .tab.tab9,
+.charsheet .parchment-1:checked ~ .pf-wrapper .tabinput.tab10:checked + .tab.tab10,
+.charsheet .parchment-1:checked ~ .pf-wrapper .tabinput.tab11:checked + .tab.tab11,
+.charsheet .parchment-1:checked ~ .pf-wrapper .tabinput.tab99:checked ~ .tab.tab99,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tabinput.tab0:checked + .tab.tab0,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tabinput.tab1:checked + .tab.tab1,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tabinput.tab2:checked + .tab.tab2,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tabinput.tab3:checked + .tab.tab3,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tabinput.tab4:checked + .tab.tab4,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tabinput.tab5:checked + .tab.tab5,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tabinput.tab6:checked + .tab.tab6,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tabinput.tab7:checked + .tab.tab7,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tabinput.tab8:checked + .tab.tab8,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tabinput.tab9:checked + .tab.tab9,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tabinput.tab10:checked + .tab.tab10,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tabinput.tab11:checked + .tab.tab11,
+.charsheet .parchment-2:checked ~ .pf-wrapper .tabinput.tab99:checked ~ .tab.tab99 {
+    background-color: #c9a227;
+    color: #2a1d11;
+    font-weight: bold;
+    z-index: 0;
+}
