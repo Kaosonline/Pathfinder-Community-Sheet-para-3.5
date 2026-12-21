@@ -34,7 +34,7 @@ def check_lf():
     bad = []
     for p in NEW.rglob("*"):
         if p.is_file() and p.suffix in {".js", ".html", ".css", ".json", ".md"}:
-            if any(x in {"node_modules", "prod", "dist"} for x in p.parts):
+            if any(x in {"node_modules", "prod", "dist", "out"} for x in p.parts):
                 continue
             if b"\r\n" in p.read_bytes():
                 bad.append(str(p.relative_to(NEW)))
