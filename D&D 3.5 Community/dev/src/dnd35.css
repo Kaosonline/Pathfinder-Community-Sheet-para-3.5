@@ -6817,9 +6817,10 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     border-radius: 6px;
     box-shadow: inset 0 0 0 2px #1f150c, 0 1px 3px rgba(0, 0, 0, 0.4);
     display: flex;
+    flex-direction: column;
     flex-wrap: wrap;
-    gap: .25em .75em;
-    justify-content: space-between;
+    gap: .2em;
+    justify-content: center;
     margin: .25em 0 .4em 0;
     padding: .3em .6em;
 }
@@ -6856,6 +6857,8 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     display: inline-flex;
     flex-wrap: wrap;
     gap: .2em;
+    justify-content: center;
+    width: 100%;
 }
 
 .charsheet .dnd-stat {
