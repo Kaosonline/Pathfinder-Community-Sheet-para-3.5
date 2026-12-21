@@ -89,7 +89,24 @@
         <label class="small-label2 npc-only narrow-numbers"><input class="number" title="@{npc-cr}" type="text" name="attr_npc-cr" value="0" /><span data-i18n="challenge-rating-abbrv">CR</span></label>
         <label class="small-label2 npc-only narrow-numbers"><input title="@{npc-hd-num}" type="number" name="attr_npc-hd-num" value="0" /><span data-i18n="hit-dice-abbrv">HD</span></label>
         <label class="small-label2 pc-only narrow-numbers"><input title="@{level}" type="number" name="attr_level" value="0" class="calc center" readonly data-i18n-placeholder="level" /><span data-i18n="level">Level</span></label>
-        <div class="pf-logo" role="presentation"><span class="small-label2">D&amp;D 3.5 Community</span></div>
+    </div>
+    <div class="dnd-banner" role="presentation">
+        <div class="dnd-banner-title">
+            <span class="dnd-banner-dnd">Dungeons &amp; Dragons</span>
+            <b>3.5</b>
+            <span class="dnd-banner-sub">Community Sheet</span>
+        </div>
+        <div class="dnd-quickstats" role="group" aria-label="Quick stats" data-i18n-aria-label="quick-stats">
+            <span class="dnd-stat"><i data-i18n="hit-points-abbrv">HP</i><span name="attr_HP"></span><span class="dnd-stat-sep">/</span><span name="attr_HP_max"></span></span>
+            <span class="dnd-stat"><i data-i18n="armor-class-abbrv">AC</i><span name="attr_AC"></span></span>
+            <span class="dnd-stat"><i data-i18n="touch">Touch</i><span name="attr_Touch"></span></span>
+            <span class="dnd-stat"><i data-i18n="flat-footed">FF</i><span name="attr_Flat-Footed"></span></span>
+            <span class="dnd-stat"><i data-i18n="fortitude-abbrv">Fort</i><span name="attr_Fort"></span></span>
+            <span class="dnd-stat"><i data-i18n="reflex-abbrv">Ref</i><span name="attr_Ref"></span></span>
+            <span class="dnd-stat"><i data-i18n="willpower-abbrv">Will</i><span name="attr_Will"></span></span>
+            <span class="dnd-stat"><i data-i18n="initiative-abbrv">Init</i><span name="attr_init"></span></span>
+            <span class="dnd-stat"><i data-i18n="combat-maneuver-bonus-abbrv">Grapple</i><span name="attr_Grapple"></span></span>
+        </div>
     </div>
     <div class="pfsheet">
         <input type="checkbox" name="attr_readonly_show" value="1" class="readonly-show noshow" role="presentation" checked />
