@@ -132,15 +132,19 @@
 }
 
 .charsheet h1 {
+    font-family: Georgia, 'Times New Roman', 'Book Antiqua', serif;
     font-size: 1.5rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
     line-height: 1em;
     clear: both;
     text-align: center;
     display: block;
     width: 100%;
     min-height: 1.1em;
-    background-color: Black;
-    color: White;
+    background-color: #2a1d11;
+    color: #e8cf7a;
+    border-bottom: 2px solid #c9a227;
     padding: .25em 0 .125em 0;
     margin-bottom: .15em;
 }
@@ -874,7 +878,7 @@ pf-wrapper,
 
 /* Parchment 1 */
 .charsheet .parchment-1:checked ~ .pf-wrapper {
-    background-image: linear-gradient(#f7ebc9, #e6d1a4);
+    background-image: linear-gradient(#f7f0dd, #e8d9b3);
     background-position: center top;
     background-size: cover;
     color: initial;
@@ -925,7 +929,7 @@ pf-wrapper,
 
 /* Parchment 2 */
 .charsheet .parchment-2:checked ~ .pf-wrapper {
-    background-image: linear-gradient(#efe0bd, #dcc28f);
+    background-image: linear-gradient(#f0e6cb, #ddc99d);
     background-position: center top;
     background-size: cover;
     color: initial;
@@ -1180,8 +1184,9 @@ also need 1 more level in selector or base css will override border */
     display: table-caption;
     text-align: center;
     font-weight: bold;
-    color: White;
-    background-color: #4a6486;
+    color: #ead9ab;
+    background-color: #3c2a1a;
+    border-bottom: 1px solid #c9a227;
     width: 100%;
     padding-top: .25em;
 }
@@ -1257,8 +1262,9 @@ also need 1 more level in selector or base css will override border */
 
 .charsheet .nontable-name.secondary-table-name,
 .charsheet .table-name.secondary-table-name {
-    background-color: #4a6486;
-    color: #fff;
+    background-color: #3c2a1a;
+    border-bottom: 1px solid #c9a227;
+    color: #ead9ab;
     cursor: default;
     justify-content: center;
     padding: 2px 5px 1px 5px;
@@ -1266,7 +1272,9 @@ also need 1 more level in selector or base css will override border */
 
 .charsheet .section-spellclass .table-name,
 .charsheet .section-spellclass .nontable-name {
-    background-color: #4a6486;
+    background-color: #3c2a1a;
+    border-bottom: 1px solid #c9a227;
+    color: #ead9ab;
 }
 
 .charsheet .linked-custom,
@@ -1507,9 +1515,9 @@ also need 1 more level in selector or base css will override border */
 .charsheet .calc,
 .charsheet input.calc,
 .charsheet input:disabled {
-    background-color: rgba(74, 100, 134, 0.28);
+    background-color: #ece0c2;
     border-width: 0;
-    color: #222;
+    color: #3a2e1e;
     padding-left: 0.4rem;
 }
 
@@ -1774,9 +1782,9 @@ also need 1 more level in selector or base css will override border */
 
 .tab-content .charsheet .tab,
 .tab-content .charsheet label[role="menuitem"].tab {
-    background: #4a6486;
+    background: #3c2a1a;
     border-radius: 0.7rem 0.7rem 0 0;
-    color: White;
+    color: #ead9ab;
     font-size: 1.2rem;
     font-weight: normal;
     height: 1.5em;
@@ -2028,11 +2036,11 @@ also need 1 more level in selector or base css will override border */
 .charsheet .tabinput.tab10:checked + .tab.tab10,
 .charsheet .tabinput.tab11:checked + .tab.tab11,
 .charsheet .tabinput.tab99:checked ~ .tab.tab99 {
-    background: Black;
+    background: #c9a227;
     box-shadow: -3px 1px 3px #000;
-    color: White;
+    color: #2a1d11;
     height: 1.65em;
-    outline: 1px solid #000;
+    outline: 1px solid #2a1d11;
     z-index: -1;
 }
 
@@ -3473,14 +3481,14 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 }
 
 .charsheet .table-header {
-    color: #333;
+    color: #f2e6c8;
     display: table-cell;
     padding: 0 2px 0 2px;
     text-align: center;
     font-style: italic;
     font-weight: bold;
     vertical-align: middle;
-    background-color: LightGray;
+    background-color: #3c2a1a;
     min-height: 1.25em;
     overflow: hidden;
 }
@@ -6850,4 +6858,128 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 /*hides compact-mode note*/
 .charsheet span:has(.readonly-show:checked) ~ .mode .compact-mode {
     display: none;
+}
+
+/********************************************* D&D 3.5 THEME: tomo escuro e ouro *********************************************/
+
+.charsheet .pf-wrapper {
+    --dnd-leather: #3c2a1a;
+    --dnd-leather-dark: #2a1d11;
+    --dnd-gold: #c9a227;
+    --dnd-gold-light: #e8cf7a;
+    --dnd-parchment: #f5eedb;
+    --dnd-ink: #2a2118;
+    --dnd-line: #b9a67a;
+    --dnd-field: #fffdf4;
+    --dnd-calc: #ece0c2;
+    --dnd-serif: Georgia, 'Times New Roman', 'Book Antiqua', serif;
+    color: var(--dnd-ink);
+}
+
+/* campos: editaveis claros, calculados em tom de papel velho */
+.charsheet input[type="text"],
+.charsheet input[type="number"],
+.charsheet select,
+.charsheet textarea {
+    background-color: var(--dnd-field);
+    border-color: var(--dnd-line);
+    color: var(--dnd-ink);
+}
+
+.charsheet input.calc,
+.charsheet input:disabled,
+.charsheet .calc {
+    background-color: var(--dnd-calc);
+}
+
+.charsheet input:focus-visible,
+.charsheet select:focus-visible,
+.charsheet textarea:focus-visible {
+    outline: 2px solid var(--dnd-gold);
+    outline-offset: -1px;
+}
+
+.charsheet input[type="checkbox"] {
+    accent-color: var(--dnd-gold);
+}
+
+/* cabecalhos de secao (h2 clicaveis) com barra dourada */
+.charsheet h2.clickheader,
+.charsheet .clickheader.showsect {
+    font-family: var(--dnd-serif);
+    letter-spacing: .03em;
+    border-bottom: 1px solid var(--dnd-gold);
+    color: var(--dnd-leather-dark);
+}
+
+/* densidade confortavel */
+.charsheet .table-cell {
+    padding: .15em .2em .2em .2em;
+}
+
+.charsheet .table-row {
+    line-height: 1.35em;
+}
+
+.charsheet .table-header {
+    padding: .1em .25em;
+    line-height: 1.2em;
+}
+
+.charsheet input,
+.charsheet select {
+    min-height: 1.45em;
+}
+
+.charsheet .skills .table-row {
+    min-height: 1.6em;
+}
+
+/* pericias: class skill destacada em ouro; trained-only marcada */
+.charsheet .skills .table-row:has(input[name$="-cs"]:checked) {
+    background-color: rgba(201, 162, 39, 0.16);
+    box-shadow: inset 3px 0 0 var(--dnd-gold);
+}
+
+.charsheet .skills .table-row:nth-child(even) {
+    background-color: rgba(60, 42, 26, 0.06);
+}
+
+.charsheet .skills .table-row:has(input[name$="-cs"]:checked):nth-child(even) {
+    background-color: rgba(201, 162, 39, 0.2);
+}
+
+/* dark mode do Roll20: mesma paleta do tomo, em tinta escura */
+.sheet-darkmode .tab-content .charsheet .pf-wrapper {
+    background-color: #1d1712;
+    color: #e8dcc0;
+}
+
+.sheet-darkmode .tab-content .charsheet .pf-wrapper h2.clickheader,
+.sheet-darkmode .tab-content .charsheet .pf-wrapper .clickheader.showsect {
+    color: var(--dnd-gold-light);
+}
+
+.sheet-darkmode .tab-content .charsheet .pf-wrapper input[type="text"],
+.sheet-darkmode .tab-content .charsheet .pf-wrapper input[type="number"],
+.sheet-darkmode .tab-content .charsheet .pf-wrapper select,
+.sheet-darkmode .tab-content .charsheet .pf-wrapper textarea {
+    background-color: #2a221a;
+    color: #efe6d2;
+    border-color: #6b5836;
+}
+
+.sheet-darkmode .tab-content .charsheet .pf-wrapper input.calc,
+.sheet-darkmode .tab-content .charsheet .pf-wrapper input:disabled,
+.sheet-darkmode .tab-content .charsheet .pf-wrapper .calc {
+    background-color: #3a2f22;
+    color: #e6d9bd;
+}
+
+.sheet-darkmode .tab-content .charsheet .pf-wrapper .table-header {
+    background-color: var(--dnd-leather);
+}
+
+.sheet-darkmode .tab-content .charsheet .pf-wrapper .skills .table-row:has(input[name$="-cs"]:checked) {
+    background-color: rgba(201, 162, 39, 0.22);
 }

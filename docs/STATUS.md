@@ -25,6 +25,9 @@ do Roll20 fica em `repo/`, fora do versionamento).
 | 3j — Ajustes 3.5 (death threshold, feats, cabeçalho, opções de magia) | ✅ concluída (55 asserts) | `fase3j-ajustes-3.5.md` |
 | 3k — Menus de perícias quebrados no chat | ✅ concluída (55 asserts) | `fase3k-menus-quebrados.md` |
 | 3l — Avisos do console em inputs numéricos | ✅ concluída (55 asserts) | `fase3l-console-inputs.md` |
+| V1 — Tema visual (tomo escuro e ouro) | ✅ concluída | `faseV1-tema.md` |
+| V2 — Cabeçalho/banner | ⏳ pendente | — |
+| V3 — Templates de rolagem | ⏳ pendente | — |
 | 4 — Tradução PT-BR | ⏳ pendente | — |
 | 5 — Teste em jogo no Roll20 | ⏳ pendente (precisa da sua mesa) | — |
 | 6 — Publicação / PR | ⏳ pendente (precisa da sua conta) | — |
