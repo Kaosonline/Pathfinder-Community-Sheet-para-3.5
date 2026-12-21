@@ -221,17 +221,12 @@ export function updateRepeatingWeaponAttackAsync(id, eventInfo) {
     try {
       attkMacroMod = parseInt(v[attkMacroModField], 10) || 0;
       currTotalAttack = parseInt(v[totalAttackField], 10) || 0;
-      attackType = v[attackTypeField];
-      if (attackType === 'dual') {
-        newTotalAttack = attkMacroMod;
-      } else {
-        enhance = parseInt(v[enhanceField], 10) || 0;
-        masterwork = parseInt(v[mwkField], 10) || 0;
-        attkTypeMod = parseInt(v[attkTypeModField], 10) || 0;
-        prof = parseInt(v[profField], 10) || 0;
-        attkMacroMod = parseInt(v[attkMacroModField], 10) || 0;
-        newTotalAttack = Math.max(enhance, masterwork) + attkTypeMod + prof + attkMacroMod;
-      }
+      enhance = parseInt(v[enhanceField], 10) || 0;
+      masterwork = parseInt(v[mwkField], 10) || 0;
+      attkTypeMod = parseInt(v[attkTypeModField], 10) || 0;
+      prof = parseInt(v[profField], 10) || 0;
+      attkMacroMod = parseInt(v[attkMacroModField], 10) || 0;
+      newTotalAttack = Math.max(enhance, masterwork) + attkTypeMod + prof + attkMacroMod;
       if (newTotalAttack !== currTotalAttack || isNaN(currTotalAttack)) {
         setter[totalAttackField] = newTotalAttack;
         SWUtils.setWrapper(setter, PFConst.silentParams, resetOptionsWhenDone);
@@ -346,7 +341,6 @@ function updateRepeatingWeaponDamage(id, eventInfo) {
       miscDmg = parseInt(v[miscDmgField], 10) || 0;
       enhance = parseInt(v[enhanceField], 10) || 0;
       //TAS.debug('PFAttacks type is :'+v[attacktypeField]+ ', update damage values are :',v);
-      //if(v[attacktypeField] !== '0' && v[attacktypeField] !=='dual'){
       if (rangedAttack) {
         damageBuffs = parseInt(v['buff_dmg_ranged-total'], 10) || 0;
         damagePowerAttack = 0;
@@ -414,7 +408,7 @@ function updateRepeatingWeaponCrit(id, v, setter, wasChecked) {
   const output = setter || {};
   try {
     critConfirmBonus = v[critConfirmField] || 0;
-    if (wasChecked || (v[attkTypeField] !== '0' && v[attkTypeField] !== 'dual')) {
+    if (wasChecked || v[attkTypeField] !== '0') {
       attkTypeForGrid = v[attkTypeField].replace('attk-', '');
       if (wasChecked || PFAttackGrid.attackGridFields[attkTypeForGrid]) attackTypeBonusField = PFAttackGrid.attackGridFields[attkTypeForGrid].crit;
       if (wasChecked || attackTypeBonusField) {
@@ -575,11 +569,6 @@ function getRecalculatedDamageOnly(id, v) {
     newTotalDamage = 0,
     localsetter = {};
   try {
-    if (damagetype === 'dual') {
-      if (currTotalDmg !== 0) {
-        localsetter[prefix + 'total-damage'] = 0;
-      }
-    } else {
       isRanged = parseInt(v[prefix + 'isranged'], 10) || 0;
       enhance = parseInt(v[prefix + 'enhance'], 10) || 0;
       abilitydmg = parseInt(v[prefix + 'damage-ability-mod'], 10) || 0;
@@ -588,7 +577,6 @@ function getRecalculatedDamageOnly(id, v) {
       if (v[prefix + 'attack-type'].indexOf('2') >= 0) {
         rangedBuff += parseInt(v['buff_dmg_ranged2-total'], 10) || 0;
         meleeBuffs += parseInt(v['buff_dmg_melee2-total'], 10) || 0;
-      }
       if (isRanged) {
         damagePowerAttack = 0;
         damageBuffs += rangedBuff;
@@ -785,7 +773,7 @@ function getRecalculatedAttack(id, v, setter) {
     localsetter;
   try {
     localsetter = setter || {};
-    if (attkType && attkType !== 'dual' && attkType !== '0') {
+    if (attkType && attkType !== '0') {
       if (/range/i.test(attkType)) {
         if (!isRanged) {
           isRanged = 1;
@@ -858,7 +846,7 @@ function getRecalculatedAttack(id, v, setter) {
     if (newTotalDamage !== currTotalDmg || isNaN(currTotalDmg)) {
       localsetter[prefix + 'total-damage'] = newTotalDamage;
     }
-    if (attkType && attkType !== 'dual' && attkType !== '0') {
+    if (attkType && attkType !== '0') {
       attkTypeForGrid = attkType.replace('attk-', '');
       //TAS.debug("at update nonmacro attack id "+id+" attkTypeForGrid="+attkTypeForGrid+", comparing to:",PFAttackGrid.attackGridFields);
       if (attkTypeForGrid) {
@@ -1139,395 +1127,8 @@ function resetWeaponSizeAndDamage(id, currCharSize, v, setter, useSizeMod) {
   return setter;
 }
 
-/** call when bab changes, or when name changes but how to know? must keep them in linked fields.
- * @param {{'mainhand_name':string,'mainhand_id':string,'mainhand_penalty':int,	'offhand_name':string,'offhand_id':string,'offhand_penalty':int,'offhand_improved':boolean,'bab':int, 'offhand_mult':number }  } params
- * @param {Map<string,any>} setter already built setter if applicable.
- * @param {String} id the id of the row
- * @param {Boolean} updMode if true then do not update names of attacks
- * @returns {Map<string,any>} setter
- */
-export function setDualWieldVals(params, setter, id, updMode) {
-  var fields,
-    numAttacks = 1,
-    currAttack = 1,
-    totAttacks = 2,
-    macroText = '',
-    macroIter =
-      '{{attackREPLACEITER=[[ 1d20cs>[[ @{repeating_weapon_REPLACEHAND_crit-target} ]] + [[ @{repeating_weapon_REPLACEHAND_attack_macro} ]] + @{iterative_attackREPLACEITER_value} ]]}} {{damageREPLACEITER=[[ @{repeating_weapon_REPLACEHAND_damage-dice-num}d@{repeating_weapon_REPLACEHAND_damage-die} + @{repeating_weapon_REPLACEHAND_damage_macro} ]]}} {{typeREPLACEITER=@{typeREPLACEITER}}} {{crit_confirmREPLACEITER=[[ 1d20 + [[ @{repeating_weapon_REPLACEHAND_attack_macro}  ]] + @{iterative_attackREPLACEITER_value} + @{repeating_weapon_REPLACEHAND_crit_conf_mod} ]]}} {{crit_damageREPLACEITER=[[ [[ @{repeating_weapon_REPLACEHAND_damage-dice-num} * [[ @{repeating_weapon_REPLACEHAND_crit-multiplier} - 1 ]] ]]d@{repeating_weapon_REPLACEHAND_damage-die} + ((@{repeating_weapon_REPLACEHAND_damage_macro}) * [[ @{repeating_weapon_REPLACEHAND_crit-multiplier} - 1 ]]) ]]}} {{precision_dmgREPLACEITER1=@{repeating_weapon_REPLACEHAND_precision_dmg_macro}}} {{critical_dmgREPLACEITER1=@{repeating_weapon_REPLACEHAND_critical_dmg_macro}}} {{precision_dmgREPLACEITER2=@{global_precision_dmg_macro}}} {{critical_dmgREPLACEITER2=@{global_critical_dmg_macro}}} {{attackREPLACEITERname=@{iterative_attackREPLACEITER_name}}} ',
-    macroIterOffhand =
-      '{{attackREPLACEITER=[[ 1d20cs>[[ @{repeating_weapon_REPLACEHAND_crit-target} ]] + [[ @{repeating_weapon_REPLACEHAND_attack_macro} ]] + @{iterative_attackREPLACEITER_value} ]]}} {{damageREPLACEITER=[[ @{repeating_weapon_REPLACEHAND_damage-dice-num}d@{repeating_weapon_REPLACEHAND_damage-die} + @{repeating_weapon_REPLACEHAND_damage_macro} REPLACEMULT ]]}} {{typeREPLACEITER=@{typeREPLACEITER}}} {{crit_confirmREPLACEITER=[[ 1d20 + [[ @{repeating_weapon_REPLACEHAND_attack_macro} ]] + @{iterative_attackREPLACEITER_value}  + @{repeating_weapon_REPLACEHAND_crit_conf_mod} ]]}} {{crit_damageREPLACEITER=[[ [[ @{repeating_weapon_REPLACEHAND_damage-dice-num} * [[ @{repeating_weapon_REPLACEHAND_crit-multiplier} - 1 ]] ]]d@{repeating_weapon_REPLACEHAND_damage-die} + ((@{repeating_weapon_REPLACEHAND_damage_macro} REPLACEMULT ) * [[ @{repeating_weapon_REPLACEHAND_crit-multiplier} - 1 ]]) ]]}} {{precision_dmgREPLACEITER1=@{repeating_weapon_REPLACEHAND_precision_dmg_macro}}} {{critical_dmgREPLACEITER1=@{repeating_weapon_REPLACEHAND_critical_dmg_macro}}} {{precision_dmgREPLACEITER2=@{global_precision_dmg_macro}}} {{critical_dmgREPLACEITER2=@{global_critical_dmg_macro}}} {{attackREPLACEITERname=@{iterative_attackREPLACEITER_name}}} ',
-    replaceMultStr = '- [[ ceil(@{repeating_weapon_REPLACEHAND_damage-ability-mod}/2) ]] ',
-    tempInt = 0,
-    currMacro = '',
-    tempMacroArray = [],
-    mainPen = 0,
-    origMainPen = 0,
-    offhandCountdown = 0,
-    offPen = 0,
-    prefix = '',
-    tempStr = '',
-    tempStr2 = '';
-  let rowID = '';
-  const output = setter || {};
-  try {
-    TAS.debug('PFAttacks.setDualWieldVals', params);
-    if (!id) {
-      rowID = generateRowID();
-      //TAS.debug("the new id is "+rowID);
-    } else {
-      rowID = id;
-    }
-    prefix = 'repeating_weapon_' + rowID + '_';
-    //TAS.debug("prefix is "+prefix);
-    if (updMode) {
-      currMacro = params['macro-text'];
-      TAS.debug('currMacro is ', currMacro);
-      if (currMacro) {
-        TAS.debug('about to call gettracking');
-        tempMacroArray = PFMacros.getTracking(currMacro);
-        if (_.size(tempMacroArray) === 0) {
-          currMacro = params['NPC-macro-text'];
-          if (currMacro) {
-            tempMacroArray = PFMacros.getTracking(currMacro);
-          }
-        }
-      }
-    }
-    offhandCountdown = params.offhand_improved;
-    tempStr = SWUtils.getTranslated('dual-wield');
-    if (!tempStr) {
-      tempStr = 'Dual Wield';
-    }
-    output[prefix + 'dualwield'] = 1;
-    output[prefix + 'source-main'] = params.mainhand_id;
-    output[prefix + 'source-off'] = params.offhand_id;
-    //for update of existing just for this version:
-    output[prefix + 'group'] = tempStr;
-    if (!updMode) {
-      output[prefix + 'group'] = tempStr;
-      output[prefix + 'source-main-name'] = params.mainhand_name || '';
-      output[prefix + 'source-off-name'] = params.offhand_name || '';
-      output[prefix + 'name'] = tempStr + ' ' + (params.mainhand_name || '') + '/' + (params.offhand_name || '');
-      output[prefix + 'iterative_attack1_name'] = params.mainhand_name + ' [[@{repeating_weapon_' + params.mainhand_id + '_total-attack} + ' + params.mainhand_penalty + ']]';
-    }
-    output[prefix + 'link_type'] = linkedAttackType.weapon;
-    output[prefix + 'size_affects'] = 0;
-    //by filling it in we make sure template rolls
-    output[prefix + 'attack-type'] = 'dual';
-    output[prefix + 'attack-type-mod'] = 0;
-    output[prefix + 'damage-ability'] = 'dual';
-    output[prefix + 'damage-ability-mod'] = 0;
-    output[prefix + 'damage'] = '0';
-    output[prefix + 'damage-mod'] = 0;
-    currAttack = 1;
-    output[prefix + 'damage'] = '0';
-    output[prefix + 'damage-mod'] = 0;
-    //macroText
-    //mainhand attack:
-    macroText =
-      '&{template:pf_attack} @{toggle_attack_accessible} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=@{name}}} ' +
-      '{{attack=[[ 1d20cs>[[ @{repeating_weapon_' +
-      params.mainhand_id +
-      '_crit-target} ]] + [[@{repeating_weapon_' +
-      params.mainhand_id +
-      '_attack_macro} ]] + @{attack-mod} ]]}} ' +
-      '{{damage=[[@{repeating_weapon_' +
-      params.mainhand_id +
-      '_damage-dice-num}d@{repeating_weapon_' +
-      params.mainhand_id +
-      '_damage-die} + @{repeating_weapon_' +
-      params.mainhand_id +
-      '_damage_macro} ]]}} ' +
-      //  	'{{type=@{repeating_weapon_' + params.mainhand_id + '_type}}} ' +
-      '{{type=@{type}}} ' +
-      '{{crit_confirm=[[ 1d20 + [[ @{repeating_weapon_' +
-      params.mainhand_id +
-      '_attack_macro} ]] + @{attack-mod} ]]}} ' +
-      '{{crit_damage=[[ [[ @{repeating_weapon_' +
-      params.mainhand_id +
-      '_damage-dice-num} * (@{repeating_weapon_' +
-      params.mainhand_id +
-      '_crit-multiplier} - 1) ]]d@{repeating_weapon_' +
-      params.mainhand_id +
-      '_damage-die} + ((@{repeating_weapon_' +
-      params.mainhand_id +
-      '_damage_macro} ) * [[ @{repeating_weapon_' +
-      params.mainhand_id +
-      '_crit-multiplier} - 1 ]]) ]]}} ' +
-      '{{precision_dmg1=@{repeating_weapon_' +
-      params.mainhand_id +
-      '_precision_dmg_macro}}} {{precision_dmg1_type=@{repeating_weapon_' +
-      params.mainhand_id +
-      '_precision_dmg_type}}} ' +
-      '{{critical_dmg1=@{repeating_weapon_' +
-      params.mainhand_id +
-      '_critical_dmg_macro}}} {{critical_dmg1_type=@{repeating_weapon_' +
-      params.mainhand_id +
-      '_critical_dmg_type}}} ' +
-      '{{weapon_notes=@{repeating_weapon_' +
-      params.mainhand_id +
-      '_notes}@{repeating_weapon_' +
-      params.offhand_id +
-      '_notes}}} ' +
-      '{{vs=@{repeating_weapon_' +
-      params.mainhand_id +
-      '_vs}}} {{vs@{repeating_weapon_' +
-      params.mainhand_id +
-      '_vs}=@{repeating_weapon_' +
-      params.mainhand_id +
-      '_vs}}} ' +
-      '{{precision_dmg2=@{global_precision_dmg_macro}}} {{precision_dmg2_type=@{global_precision_dmg_type}}} {{critical_dmg2=@{global_critical_dmg_macro}}} {{critical_dmg2_type=@{global_critical_dmg_type}}} ' +
-      '{{dual_precision_dmg=@{precision_dmg_macro}}} {{dual_precision_dmg_type=@{precision_dmg_type}}} ' +
-      '@{iterative_attacks} @{macro_options} {{attack1name=@{iterative_attack1_name}}}';
 
-    if (_.size(tempMacroArray)) {
-      currMacro = ' ' + tempMacroArray.join(' ');
-      macroText += currMacro;
-    }
-    output[prefix + 'macro-text'] = macroText;
-    output[prefix + 'NPC-macro-text'] = macroText;
-    output[prefix + 'attack'] = params.mainhand_penalty;
-    output[prefix + 'attack-mod'] = params.mainhand_penalty;
-    output[prefix + 'total-attack'] = params.mainhand_penalty;
-    //rest of attacks
-    numAttacks = Math.floor(params.bab / 5) + 1;
-    totAttacks = numAttacks + params.offhand_improved;
-    currAttack = 2;
-    origMainPen = mainPen;
-    while (currAttack <= totAttacks) {
-      tempStr = '';
-      //if odd attack or no more offhand then mainhand
-      if (offhandCountdown === 0 || currAttack % 2 === 1) {
-        //mainhand
-        mainPen -= 5;
-        tempStr = macroIter.replace(/REPLACEHAND/g, params.mainhand_id);
-        tempInt = mainPen + params.mainhand_penalty;
-        output[prefix + 'iterative_attack' + currAttack + '_name'] =
-          params.mainhand_name + ' [[ @{repeating_weapon_' + params.mainhand_id + '_total-attack} - ' + Math.abs(mainPen) + ' - ' + Math.abs(params.mainhand_penalty) + ' ]]';
-      } else {
-        //offhand
-        tempStr = macroIterOffhand.replace(/REPLACEHAND/g, params.offhand_id);
-        if (params.offhand_mult === 0.5) {
-          tempStr2 = replaceMultStr.replace(/REPLACEHAND/g, params.offhand_id);
-          tempStr = tempStr.replace(/REPLACEMULT/g, tempStr2);
-        } else {
-          tempStr = tempStr.replace(/REPLACEMULT/g, '');
-        }
-        tempInt = offPen + params.offhand_penalty;
-        output[prefix + 'iterative_attack' + currAttack + '_name'] =
-          params.offhand_name + ' [[@{repeating_weapon_' + params.offhand_id + '_total-attack} - ' + Math.abs(offPen) + ' - ' + Math.abs(params.offhand_penalty) + ']]';
-        offPen -= 5;
-        offhandCountdown--;
-      }
-      tempStr = tempStr.replace(/REPLACEITER/g, currAttack);
 
-      output[prefix + 'iterative_attack' + currAttack + '_value'] = tempInt;
-      output[prefix + 'var_iterative_attack' + currAttack + '_macro'] = tempStr;
-      output[prefix + 'toggle_iterative_attack' + currAttack] = '@{var_iterative_attack' + currAttack + '_macro}';
-      currAttack++;
-    }
-    if (currAttack <= 8) {
-      //add one more in case of Haste
-      tempStr = macroIter.replace(/REPLACEHAND/g, params.mainhand_id);
-      tempStr = tempStr.replace(/REPLACEITER/g, currAttack);
-      tempInt = origMainPen + params.mainhand_penalty;
-      output[prefix + 'iterative_attack' + currAttack + '_name'] = 'Extra full BAB MH attack';
-      output[prefix + 'iterative_attack' + currAttack + '_value'] = tempInt;
-      output[prefix + 'var_iterative_attack' + currAttack + '_macro'] = tempStr;
-      //this one is off by default
-      //output[prefix+'toggle_iterative_attack'+currAttack]="@{var_iterative_attack"+currAttack+"_macro}";
-    }
-  } catch (err) {
-    TAS.error('PFAttacks.setDualWieldVals outererr', err);
-  } finally {
-    //TAS.debug("PFAttacks.setDualWieldVals returning:",output);
-    return output;
-  }
-}
-/** Updates all existing dual wield attacks.
- *
- * @param {function} callback
- * @param {Map<string,string>} eventInfo
- */
-export function updateDualWieldAttacks(callback, eventInfo) {
-  var done = _.once(function () {
-      if (typeof callback === 'function') {
-        callback();
-      }
-    }),
-    finished = _.once(function () {
-      done();
-    });
-
-  getAttrs(['mainhand_penalty', 'offhand_penalty', 'offhand_improved', 'bab', 'offhand_str_mult'], function (vout) {
-    getSectionIDs('repeating_weapon', function (ids) {
-      var fields,
-        mhpen = 0,
-        ohpen = 0,
-        ohatks = 0,
-        babt = 0,
-        mult = 0;
-      if (!ids || _.size(ids) === 0) {
-        finished();
-        return;
-      }
-      mhpen = parseInt(vout.mainhand_penalty, 10) || 0;
-      ohpen = parseInt(vout.offhand_penalty, 10) || 0;
-      ohatks = parseInt(vout.offhand_improved, 10) || 0;
-      babt = parseInt(vout.bab, 10) || 0;
-      mult = parseFloat(vout.offhand_str_mult) || 0.5;
-      fields = SWUtils.cartesianAppend(['repeating_weapon_'], ids, [
-        '_source-main',
-        '_source-off',
-        '_link_type',
-        '_source-main-name',
-        '_source-off-name',
-        '_macro-text',
-        '_NPC-macro-text',
-      ]);
-      //TAS.debug("PFAttacks.migrateLinkedAttacks FIELDS are ",fields);
-      getAttrs(fields, function (v) {
-        var setter = {};
-        if (ids && _.size(ids)) {
-          ids.forEach(function (id) {
-            var prefix = 'repeating_weapon_' + id + '_',
-              linktype = parseInt(v[prefix + 'link_type'], 10),
-              params = {};
-            try {
-              if (linktype === linkedAttackType.weapon) {
-                params.mainhand_id = v[prefix + 'source-main'];
-                params.offhand_id = v[prefix + 'source-off'];
-                params.mainhand_penalty = mhpen;
-                params.offhand_penalty = ohpen;
-                params.offhand_improved = ohatks;
-                params.bab = babt;
-                params.mainhand_name = v[prefix + 'source-main-name'];
-                params.offhand_name = v[prefix + 'source-off-name'];
-                params.offhand_mult = mult;
-                params['macro-text'] = v[prefix + 'macro-text'];
-                params['NPC-macro-text'] = v[prefix + 'NPC-macro-text'];
-                //TAS.debug("PFAttacks.createDualWield calling setDualWieldVals with ",params);
-                setDualWieldVals(params, setter, id, true);
-              }
-            } catch (erri) {}
-          });
-        }
-        if (_.size(setter)) {
-          //TAS.debug("after updating now set with ",setter);
-          SWUtils.setWrapper(setter, PFConst.silentParams, finished);
-        } else {
-          finished();
-        }
-      });
-    });
-  });
-}
-
-function createDualWield(v) {
-  var params = {},
-    setter = {};
-  try {
-    TAS.debug('at createDualWield:', v);
-    params.mainhand_id = v.mainhand_id;
-    params.offhand_id = v.offhand_id;
-    params.mainhand_penalty = parseInt(v.mainhand_penalty, 10) || 0;
-    params.offhand_penalty = parseInt(v.offhand_penalty, 10) || 0;
-    params.offhand_improved = parseInt(v.offhand_improved, 10) || 0;
-    params.bab = parseInt(v.bab, 10) || 0;
-    params.mainhand_name = v.mainhand_name;
-    params.offhand_name = v.offhand_name;
-    params.offhand_mult = parseFloat(v.offhand_str_mult) || 0.5;
-    //TAS.debug("PFAttacks.createDualWield calling setDualWieldVals with ",params);
-    setter = setDualWieldVals(params, setter);
-  } catch (outererr) {
-    TAS.error('PFAttacks.createDualWield outererr', outererr);
-  } finally {
-    return setter;
-  }
-}
-
-/** Creates new dual wield attack
- *
- * @param {function} callback
- */
-export function createDualWieldAsync(callback) {
-  var done = _.once(function () {
-      if (typeof callback === 'function') {
-        callback();
-      }
-    }),
-    setDualWield = function (setter) {
-      //TAS.debug("back at set Dual WIeld",setter);
-      if (setter && _.size(setter)) {
-        SWUtils.setWrapper(setter, PFConst.silentParams, function () {
-          PFAttackGrid.resetCommandMacro();
-          done();
-        });
-      } else {
-        done();
-      }
-    };
-
-  getAttrs(['mainhand_id', 'mainhand_penalty', 'offhand_id', 'offhand_penalty', 'offhand_improved', 'bab', 'offhand_str_mult'], function (v) {
-    try {
-      getSectionIDs('repeating_weapon', function (ids) {
-        var fields = [],
-          setter = {};
-        try {
-          if (!ids || _.size(ids) === 0) {
-            setDualWield();
-            return;
-          }
-          //TAS.debug("PFAttacks.createDualWield ids are ",ids);
-          if (_.contains(ids, v.mainhand_id) && _.contains(ids, v.offhand_id)) {
-            //TAS.debug("the ids contain the two variables");
-            getAttrs(['repeating_weapon_' + v.mainhand_id + '_name', 'repeating_weapon_' + v.offhand_id + '_name'], function (w) {
-              v.mainhand_name = w['repeating_weapon_' + v.mainhand_id + '_name'];
-              v.offhand_name = w['repeating_weapon_' + v.offhand_id + '_name'];
-              TAS.debug('they are there! calling with ', v, w);
-              setter = createDualWield(v);
-              setDualWield(setter);
-            });
-          } else {
-            //TAS.debug("ids do not contain variables, check the names");
-            fields = ids.map(function (id) {
-              return 'repeating_weapon_' + id + '_name';
-            });
-            //TAS.debug("getting ",fields);
-            getAttrs(fields, function (w) {
-              var mainhandid = '',
-                offhandid = '';
-              //TAS.debug("the names are ",w);
-              _.each(w, function (val, key) {
-                TAS.debug('comparing ' + v.mainhand_id + ' to ' + val + ' of row ' + key);
-                if (val === v.mainhand_id) {
-                  mainhandid = SWUtils.getRowId(key);
-                  v.mainhand_name = val;
-                  v.mainhand_id = mainhandid;
-                } else if (val === v.offhand_id) {
-                  offhandid = SWUtils.getRowId(key);
-                  v.offhand_name = val;
-                  v.offhand_id = offhandid;
-                }
-              });
-              if (mainhandid && offhandid) {
-                TAS.debug('calling createDualWield with :', v);
-                setter = createDualWield(v);
-              }
-              setDualWield(setter);
-            });
-          }
-        } catch (ierr) {
-          TAS.error('PFAttacks.createDualWieldAsync ierr', ierr);
-          setDualWield();
-        }
-      });
-    } catch (err) {
-      TAS.error('PFAttack.createDualWieldAsync outererror', err);
-      setDualWield();
-    }
-  });
-}
 
 /** Recalculates all other non macro fields on the repeating attacks
  * calls getRecalculatedAttack and resetWeaponSizeAndDamage
@@ -1575,11 +1176,9 @@ function recalcRepeatingNonMacroFields(ids, callback) {
           if (modifyDiceGlobal && values['repeating_weapon_' + id + '_size_affects']) {
             useSize = 1;
           }
-          if (values['repeating_weapon_' + id + '_attack-type'] !== 'dual') {
             xtra = getRecalculatedAttack(id, values);
             resetWeaponSizeAndDamage(id, currSize, values, xtra, useSize);
             _.extend(m, xtra);
-          }
         } catch (erri) {
           TAS.error('PFAttacks.recalcOtherFields erri', erri);
         } finally {
@@ -1682,16 +1281,14 @@ export function recalculateRepeatingWeapons(callback) {
         callback();
       }
     }),
-    doneWithNonDual = function () {
-      updateDualWieldAttacks(callback);
-    };
+    afterNonMacroFields = callback;
   getSectionIDs('repeating_weapon', function (ids) {
     if (!ids || _.size(ids) === 0) {
       done();
       return;
     }
     recalcRepeatingMacroFields(ids, function () {
-      recalcRepeatingNonMacroFields(ids, doneWithNonDual);
+      recalcRepeatingNonMacroFields(ids, afterNonMacroFields);
     });
   });
 }
@@ -2191,24 +1788,6 @@ function registerEventHandlers() {
       if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
         TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
         removeLinkedAttack(null, linkedAttackType.weapon, SWUtils.getRowId(eventInfo.sourceAttribute));
-      }
-    }),
-  );
-  on(
-    'clicked:create-twoweapon-attack',
-    TAS.callback(function eventCreateTwoWeaponAttack(eventInfo) {
-      TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType + ' trigger: ' + eventInfo.triggerName.split('_').pop());
-      if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api' || eventInfo.triggerName.split(':').pop() === 'create-twoweapon-attack') {
-        createDualWieldAsync();
-      }
-    }),
-  );
-  on(
-    'clicked:update-twoweapon-attack',
-    TAS.callback(function eventUpdateDualWield(eventInfo) {
-      TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType + ' trigger: ' + eventInfo.triggerName.split('_').pop());
-      if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api' || eventInfo.triggerName.split(':').pop() === 'update-twoweapon-attack') {
-        updateDualWieldAttacks(null, eventInfo);
       }
     }),
   );

@@ -2712,37 +2712,6 @@
                     </div>
                 </div>
                 <div class="cheat show-readonly"></div>
-                <input type="checkbox" name="attr_use_dual_wield" value="1" class="dual-wield-show noshow" />
-                <input class="showarrow h2arrow dual-wield-sect" type="checkbox" name="attr_two-weapon-show" data-i18n-aria-label="two-weapon" data-i18n-title="showsect-cmd" value="1" checked />
-                <h2 class="clickheader showsect dual-wield-sect"><label data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" data-i18n="dual-wield-beta">Dual Wield (BETA)</label></h2>
-                <div class="h2-section dual-wield-sect wide-readonly">
-                    <span data-i18n="dual-wield-instructions">To setup dual wield, copy and paste the <strong>Row ID For Macros</strong> of the mainhand weapon and offhand weapon (found in <strong>IDs</strong> section of each attack row) into the fields below. Set mainhand and offhand penalties and the additional number of attacks, then press <strong>Create</strong> at left.<br />If successful a new attack row appears and the two ID fields below will clear. If unsuccessful or attack IDs cannot be found they will not be cleared. <br />When penalties change, update here and press <strong>Update</strong> to update <strong>ALL</strong> existing dual wield entries.</span>
-                    <div class="cheat"></div>
-                    <br>
-                    <label class="small-label2">
-                        <!-- <input type="checkbox" name="attr_create_twoweapon_attack" value="1" class="cssbutton createattackbutton" title="@{create_twoweapon_attack}" data-i18n-aria-label="create-attack-entry"> -->
-                        <button type="action" name="act_create-twoweapon-attack" class="cssbutton createattackbutton" title="@{create_twoweapon_attack}" data-i18n-aria-label="create-attack-entry"></button><span></span>
-                        <span data-i18n-title="create-dual-wield" data-i18n-aria-label="create-dual-wield" data-i18n="create-attack">Create Attack</span>
-                    </label>
-                    <label class="small-label2">
-                        <!-- <input type="checkbox" name="attr_update_twoweapon_attack" value="1" class="cssbutton refreshbutton" style="min-height: 21px;" data-i18n-aria-label="recalculate-cmd" title="@{update_twoweapon_attack}" /> -->
-                        <button type="action" name="act_update-twoweapon-attack" class="cssbutton refreshbutton" data-i18n-aria-label="recalculate-cmd" title="@{update_twoweapon_attack}"></button><span></span>
-                        <span data-i18n-title="update-weapons" data-i18n="update">Update</span>
-                    </label>
-                    <div class="divider-db-lg"></div>
-                    <div class="small-label2"><input type="text" name="attr_mainhand_id" value="" title="@{mainhand_id}" class="entry-long selectable" /><span title="row-id-desc" data-i18n="mainhand-id"></span></div>
-                    <div class="small-label2"><input type="number" name="attr_mainhand_penalty" value="-6" title="@{mainhand_penalty}" /><span title="mainhand-penalty" data-i18n="mainhand-penalty-abbrv"></span></div>
-                    <div class="small-label2"><input type="text" name="attr_offhand_id" value="" title="@{offhand_id}" class="entry-long selectable" /><span title="row-id-desc" data-i18n="offhand-id"></span></div>
-                    <div class="small-label2"><input type="number" name="attr_offhand_penalty" title="@{offhand_penalty}" value="-10" /><span title="offhand-penalty" data-i18n="offhand-penalty-abbrv"></span></div>
-                    <div class="small-label2"><input type="number" name="attr_offhand_improved" title="@{offhand_improved}" value="1" /><span data-i18n-title="number-extra-attacks-title" data-i18n="number-extra-attacks"></span></div>
-                    <div class="small-label2">
-                        <select name="attr_offhand_str_mult" title="@{offhand_str_mult}">
-                            <option value=".5" selected>.5</option>
-                            <option value="1">1</option>
-                        </select>
-                        <span data-i18n-title="offhand-damage-multiplier" data-i18n="offhand-damage-multiplier-abbrv">OH dmg mult</span>
-                    </div>
-                </div>
                 <div class="cheat show-readonly"></div>
                 <input class="showarrow h2arrow" type="checkbox" name="attr_attacks-show" data-i18n-aria-label="attacks" data-i18n-title="showsect-cmd" value="1" checked />
                 <h2 class="clickheader showsect"><label data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" data-i18n="attacks">Attacks</label></h2>
@@ -2765,16 +2734,15 @@
                                 <input type="checkbox" class="counted sect-show" data-i18n-title="minimize-cmd" data-i18n-aria-label="minimize-cmd" title="Minimize Row" name="attr_row-show" value="1" checked /><span></span>
                                 <span class="repeating-rollbutton"><button type="roll" name="attr_attack-roll" title="%{selected|repeating_weapon_$X_attack-roll}" value="@{PC-whisper} @{macro-text}"></button></span>
                                 <span class="repeating-rollbutton noshow"><button type="roll" name="attr_attack-npc-roll" title="%{selected|repeating_weapon_$X_attack-npc-roll}" value="@{NPC-whisper} @{macro-text}"></button></span>
-                                <input type="checkbox" value="1" name="attr_dualwield" class="dualwield-hide noshow" role="presentation" />
-                                <label class="small-label2 narrow-numbers sect nondual-sect"><input type="number" name="attr_enhance" title="@{repeating_weapon_$X_enhance}" value="0" /><span data-i18n="enhancement-abbrv">Enh</span></label>
-                                <label class="small-label2 sect nondual-sect" style="width:2.5em;"><input type="checkbox" name="attr_masterwork" title="@{repeating_weapon_$X_masterwork}" value="1" style="margin-bottom:0.55em;" /><span data-i18n="masterwork-abbrv">Mwk</span></label>
+                                <label class="small-label2 narrow-numbers sect"><input type="number" name="attr_enhance" title="@{repeating_weapon_$X_enhance}" value="0" /><span data-i18n="enhancement-abbrv">Enh</span></label>
+                                <label class="small-label2 sect" style="width:2.5em;"><input type="checkbox" name="attr_masterwork" title="@{repeating_weapon_$X_masterwork}" value="1" style="margin-bottom:0.55em;" /><span data-i18n="masterwork-abbrv">Mwk</span></label>
                                 <label class="small-label2 entry-20p-shrink"><input type="text" name="attr_name" value="" title="@{repeating_weapon_$X_name}" data-i18n-placeholder="name" /><span data-i18n="name">Name</span></label>
-                                <div class="linked-fields sect nondual-sect">
+                                <div class="linked-fields sect">
                                     <input type="checkbox" name="attr_attack-mod_error" class="error-mshow" value="1" />
                                     <label class="small-label2 entry-short highlight"><input type="text" class="macro-text-inline" name="attr_attack" title="@{repeating_weapon_$X_attack}" placeholder="#/Equation" value="" data-i18n-placeholder="equation-macro-place" class="macro-text-inline" /><span class="super note-a" data-i18n="attack-modifiers-abbrv">Attack Mods</span></label>
                                     <label class="small-label2 narrow-numbers highlight space-right-collapse"><input type="number" name="attr_attack-mod" title="@{repeating_weapon_$X_attack-mod}" value="0" class="calc" readonly /><span data-i18n="value-abbrv">val</span></label>
                                 </div>
-                                <span class="divider-db sect nondual-sect">+</span>
+                                <span class="divider-db sect">+</span>
                                 <label class="small-label2 entry-short">
                                     <select class="select-small" title="@{repeating_weapon_$X_attack-type}" name="attr_attack-type">
                                         <option value="0" data-i18n="none-default" selected>&#8226;None</option>
@@ -2784,13 +2752,12 @@
                                         <option value="attk-melee2" data-i18n="melee2">Alt Melee</option>
                                         <option value="attk-ranged2" data-i18n="ranged2">Alt Ranged</option>
                                         <option value="Grapple2" data-i18n="combat-maneuver-bonus-abbrv2">Alt Grapple</option>
-                                        <option value="dual" data-i18n="dual-wield">Dual Wield</option>
                                     </select>
                                     <span data-i18n="attack-type">Attack Type</span>
                                 </label>
-                                <span class="divider-db sect nondual-sect">=</span>
+                                <span class="divider-db sect">=</span>
                                 <label class="small-label2 narrow-numbers space-right-collapse"><input type="number" name="attr_total-attack" title="@{repeating_weapon_$X_total-attack}" value="0" class="calc bigger-total" readonly /><span data-i18n="attack">Attack</span></label>
-                                <label class="small-label2 entry-short sect nondual-sect">
+                                <label class="small-label2 entry-short sect">
                                     <select class="select-small" name="attr_vs">
                                         <option value="ac" data-i18n="armor-class-abbrv-default" selected>&#8226;AC</option>
                                         <option value="touch" data-i18n="touch">Touch</option>
@@ -2801,12 +2768,12 @@
                                     </select>
                                     <span data-i18n="versus-abbrv">Vs.</span>
                                 </label>
-                                <div class="linked-fields nondual-sect">
+                                <div class="linked-fields">
                                     <label class="small-label2 narrow-numbers"><input type="number" name="attr_crit-target" title="@{repeating_weapon_$X_crit-target}" value="20" min="0" max="20" /><span data-i18n="critical-abbrv">Crit</span></label>
                                     <span class="divider-db-lg">/ x</span>
                                     <label class="small-label2 narrow-numbers"><input type="number" name="attr_crit-multiplier" title="@{repeating_weapon_$X_crit-multiplier}" value="2" min="0" /><span data-i18n="multiplier-abbrv">Mult</span></label>
                                 </div>
-                                <div class="linked-fields nondual-sect">
+                                <div class="linked-fields">
                                     <input type="checkbox" name="attr_crit_confirm_temp_error" class="error-mshow" value="1" />
                                     <label class="small-label2 entry-short highlight sect">
                                         <input type="text" class="macro-text-inline float-right" name="attr_crit_confirm" title="@{repeating_weapon_$X_crit_confirm}" placeholder="#/Equation" value="" data-i18n-placeholder="equation-macro-place" />
@@ -2820,34 +2787,34 @@
                                 </div>
                                 <input name="attr_size_affects" type="checkbox" value="1" class="sect3-show noshow" />
                                 <input name="attr_not_default_size" type="checkbox" value="1" class="sect3-show size-affects-show noshow" />
-                                <div class="linked-fields dont-use-size nondual-sect">
+                                <div class="linked-fields dont-use-size">
                                     <label class="small-label2 narrow-numbers"><input type="number" name="attr_damage-dice-num" title="@{repeating_weapon_$X_damage-dice-num}" value="0" /></label>
                                     <span class="divider-db-lg">d</span>
                                     <label class="small-label2 narrow-numbers"><input type="number" name="attr_damage-die" title="@{repeating_weapon_$X_damage-die}" value="0" /></label>
                                     <span class="divider-subtext">dmg dice</span>
                                 </div>
-                                <div class="linked-fields sect3 use-size nondual-sect">
+                                <div class="linked-fields sect3 use-size">
                                     <label class="small-label2 narrow-numbers"><input type="number" name="attr_damage-dice-num" title="@{repeating_weapon_$X_damage-dice-num}" value="0" class="calc" readonly /></label>
                                     <span class="divider-db-lg">d</span>
                                     <label class="small-label2 narrow-numbers"><input type="number" name="attr_damage-die" title="@{repeating_weapon_$X_damage-die}" value="0" class="calc" readonly /></label>
                                     <span class="divider-subtext">adj damage dice</span>
                                 </div>
-                                <div class="linked-fields use-size nondual-sect">
+                                <div class="linked-fields use-size">
                                     <label class="small-label2 narrow-numbers"><input type="number" name="attr_default_damage-dice-num" title="@{repeating_weapon_$X_default_damage-dice-num}" value="0" min="0" /></label>
                                     <span class="divider-db-lg">d</span>
                                     <label class="small-label2 narrow-numbers"><input type="number" name="attr_default_damage-die" title="@{repeating_weapon_$X_default_damage-die}" value="0" min="0" /></label>
                                     <span class="divider-subtext">dmg dice</span>
                                 </div>
-                                <span class="divider-db sect nondual-sect">+</span>
-                                <div class="linked-fields sect nondual-sect">
+                                <span class="divider-db sect">+</span>
+                                <div class="linked-fields sect">
                                     <input type="checkbox" name="attr_damage-mod_error" class="error-mshow" value="1" />
                                     <label class="small-label2 entry-short highlight"><input type="text" class="macro-text-inline" name="attr_damage" title="@{repeating_weapon_$X_damage}" placeholder="#/Equation" value="" data-i18n-placeholder="equation-macro-place" /><span class="super note-a" data-i18n="damage-modifier-abbrv">Dmg Mods</span></label>
                                     <label class="small-label2 narrow-numbers highlight space-right-collapse"><input type="number" name="attr_damage-mod" title="@{repeating_weapon_$X_damage-mod}" value="0" class="calc" readonly /><span data-i18n="value-abbrv">val</span></label>
                                 </div>
-                                <span class="divider-db nondual-sect">+</span>
-                                <label class="small-label2 narrow-numbers sect nondual-sect"><input type="number" step=".5" name="attr_damage_ability_mult" title="@{repeating_weapon_$X_damage_ability_mult}" value="1"><span data-i18n="multiplier-abbrv" data-i18n-title="damage-multiplier-title" data-i18n-aria-label="damage-multiplier-title" title="Damage ability multiplier: .5, 1.5, 2, etc. Penalties are not multiplied.">Mult</span></label>
-                                <span class="divider-db-lg sect nondual-sect">*</span>
-                                <label class="small-label2 entry-short sect nondual-sect">
+                                <span class="divider-db">+</span>
+                                <label class="small-label2 narrow-numbers sect"><input type="number" step=".5" name="attr_damage_ability_mult" title="@{repeating_weapon_$X_damage_ability_mult}" value="1"><span data-i18n="multiplier-abbrv" data-i18n-title="damage-multiplier-title" data-i18n-aria-label="damage-multiplier-title" title="Damage ability multiplier: .5, 1.5, 2, etc. Penalties are not multiplied.">Mult</span></label>
+                                <span class="divider-db-lg sect">*</span>
+                                <label class="small-label2 entry-short sect">
                                     <select class="select-small" title="@{repeating_weapon_$X_damage-ability}" name="attr_damage-ability">
                                         <option value="0" data-i18n="none-default" selected>&#8226;None</option>
                                         <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
@@ -2861,22 +2828,22 @@
                                 </label>
                                 <input type="hidden" name="attr_damage-ability-mod" value="0" />
                                 <input type="checkbox" class="noshow sect2-show sect-show-inverse" name="attr_isranged" value="1" role="presentation" title="@{repeating_weapon_$X_isranged}" />
-                                <span class="divider-db sect sect2 nondual-sect">(</span>
-                                <label class="small-label2 sect sect2 nondual-sect" style="width:1.75em;">
+                                <span class="divider-db sect sect2">(</span>
+                                <label class="small-label2 sect sect2" style="width:1.75em;">
                                     <input style="min-width:0.5em;" type="text" name="attr_damage-ability-max" title="@{repeating_weapon_$X_damage-ability-max}" value="" data-i18n-placeholder="not-applicable" />
                                     <span data-i18n-title="maximum-damage-ability-title" data-i18n-aria-label="maximum-damage-ability-title" title="Maximum damage ability applied (for strength score, etc.)" data-i18n="maximum-abbrv">Max</span>
                                 </label>
-                                <span class="divider-db sect sect2 nondual-sect">)</span>
-                                <span class="divider-db sect nondual-sect">=</span>
-                                <label class="small-label2 narrow-numbers space-right-collapse nondual-sect"><input type="number" name="attr_total-damage" title="@{repeating_weapon_$X_total-damage}" value="0" class="calc bigger-total" readonly /><span data-i18n="damage-abbrv">Dmg</span></label>
-                                <label class="small-label2 entry-8p-shrink sect nondual-sect"><input type="text" name="attr_type" value="p/b/s...?" title="@{repeating_weapon_$X_type} Damage Type" data-i18n-placeholder="pierce-blunt-slash-abbrv" /><span data-i18n="type">Type</span></label>
-                                <label class="small-label2 narrow-numbers nondual-sect">
+                                <span class="divider-db sect sect2">)</span>
+                                <span class="divider-db sect">=</span>
+                                <label class="small-label2 narrow-numbers space-right-collapse"><input type="number" name="attr_total-damage" title="@{repeating_weapon_$X_total-damage}" value="0" class="calc bigger-total" readonly /><span data-i18n="damage-abbrv">Dmg</span></label>
+                                <label class="small-label2 entry-8p-shrink sect"><input type="text" name="attr_type" value="p/b/s...?" title="@{repeating_weapon_$X_type} Damage Type" data-i18n-placeholder="pierce-blunt-slash-abbrv" /><span data-i18n="type">Type</span></label>
+                                <label class="small-label2 narrow-numbers">
                                     <input class="number" type="text" name="attr_range" title="@{repeating_weapon_$X_range}" value="0" style="padding: 0; margin: 4px 0 0 0;">
                                     <input type="checkbox" class="noshow sect2-show sect-show-inverse" name="attr_isranged" value="1" role="presentation" title="@{repeating_weapon_$X_isranged}" />
                                     <span class="sect2 distance-used" data-i18n="range">Range</span>
                                     <span class="sect-inverse distance-used" data-i18n="reach-small">Reach</span>
                                 </label>
-                                <label class="small-label2 sect2 narrow-numbers ammo nondual-sect">
+                                <label class="small-label2 sect2 narrow-numbers ammo">
                                     <input type="number" name="attr_ammo" title="@{repeating_weapon_$X_ammo}" value="0" />
                                     <span data-i18n="ammo">Ammo</span>
                                 </label>
@@ -2892,8 +2859,8 @@
                                     <label class="showsect extra-damage-showlabel" data-i18n="precision-abbrv">Extra Dmg</label>
                                     <input type="checkbox" class="showarrow iterations-show" data-i18n-title="iterative-attacks-title" data-i18n-aria-label="iterative-attacks-title" aria-label="Show Iterative Attacks" name="attr_iterative-attacks-show" value="1" />
                                     <label class="showsect iterations-showlabel" data-i18n="iterative-attacks-abbrv">Iterative Atks</label>
-                                    <input type="checkbox" class="showarrow advmacro-text-show nondual-sect" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" aria-label="Show Macro Text" name="attr_advmacro-text-show" value="1" />
-                                    <label class="showsect advmacro-text-showlabel nondual-sect" data-i18n="macro-text-advanced">Adv Rolltime Macros</label>
+                                    <input type="checkbox" class="showarrow advmacro-text-show" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" aria-label="Show Macro Text" name="attr_advmacro-text-show" value="1" />
+                                    <label class="showsect advmacro-text-showlabel" data-i18n="macro-text-advanced">Adv Rolltime Macros</label>
                                     <input type="checkbox" class="showarrow macro-text-show" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" aria-label="Show Macro Text" name="attr_macro-text-show" value="1" />
                                     <label class="showsect macro-text-showlabel" data-i18n="macro-text">Macro Text</label>
                                     <input type="checkbox" class="showarrow id-show" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" aria-label="Show Row ID" name="attr_ids-show" value="1" />
@@ -2905,16 +2872,16 @@
                                             <input type="text" name="attr_group" value="" title="@{repeating_weapon_$X_group}" data-i18n-placeholder="group-name" />
                                             <span data-i18n="group">Group name</span><span name="attr_group" class="autoexpand"></span>
                                         </label>
-                                        <label class="small-label2 nondual-sect">
+                                        <label class="small-label2">
                                             <select title="@{repeating_weapon_$X_proficiency}" name="attr_proficiency">
                                                 <option value="0" data-i18n="yes-default" selected>&#8226;Yes</option>
                                                 <option value="-4" data-i18n="no">No</option>
                                             </select>
                                             <span data-i18n-title="proficiency-title" data-i18n-aria-label="proficiency-title" data-i18n="proficiency">Prof</span>
                                         </label>
-                                        <label class="small-label2 use-size-only nondual-sect" style="width:4.5em;"><input type="checkbox" name="attr_size_affects" title="@{repeating_weapon_$X_size_affects}" value="1" checked /><span data-i18n-title="damage-dice-affected-by-size" data-i18n="use-size-abbrv">Use sze</span></label>
+                                        <label class="small-label2 use-size-only" style="width:4.5em;"><input type="checkbox" name="attr_size_affects" title="@{repeating_weapon_$X_size_affects}" value="1" checked /><span data-i18n-title="damage-dice-affected-by-size" data-i18n="use-size-abbrv">Use sze</span></label>
                                         <input type="checkbox" name="attr_size_affects" value="1" class="nextitem-show noshow" />
-                                        <label class="small-label2 nextitem use-size-only nondual-sect">
+                                        <label class="small-label2 nextitem use-size-only">
                                             <select title="@{repeating_weapon_$X_default_size}" name="attr_default_size">
                                                 <option value="-8" data-i18n="size-colossal">Colossal</option>
                                                 <option value="-4" data-i18n="size-gargantuan">Gargantuan</option>
@@ -2935,19 +2902,18 @@
                                     </div>
                                     <div class="extra-damage center">
                                         <label class="small-label2" style="width:23.85%;">
-                                            <span class="nondual-sect" data-i18n-title="precision-damage-type" data-i18n-aria-label="precision-damage-type" title="Extra Damage type" data-i18n="type">Type</span>
-                                            <span class="dual-sect" data-i18n-title="extra-damage-condition" data-i18n-aria-label="extra-damage-condition" title="Extra Damage type" data-i18n="rake-rend-etc">Condition</span>
+                                            <span data-i18n-title="precision-damage-type" data-i18n-aria-label="precision-damage-type" title="Extra Damage type" data-i18n="type">Type</span>
                                             <textarea class="macro-text-inline both" name="attr_precision_dmg_type" title="@{repeating_weapon_$X_precision_dmg_type}" data-i18n-placeholder="damage-type-or-description" placeholder="Dmg type / Description"></textarea>
                                         </label>
                                         <label class="small-label2" style="width:23.85%;">
                                             <span class="super note-b" data-i18n-title="precision-damage-title" data-i18n-aria-label="precision-damage-title" title="Extra or Precision Damage (not added to critical damage)" data-i18n="extra-damage">Extra Non-Crit Dmg</span>
                                             <textarea class="macro-text-inline both" type="text" name="attr_precision_dmg_macro" title="@{repeating_weapon_$X_precision_dmg_macro}" data-i18n-placeholder="full-macro-place"></textarea>
                                         </label>
-                                        <label class="small-label2 nondual-sect" style="width:23.85%;">
+                                        <label class="small-label2" style="width:23.85%;">
                                             <span data-i18n-title="precision-damage-type" data-i18n-aria-label="precision-damage-type" title="Extra Damage type" data-i18n="type">Type</span>
                                             <textarea class="macro-text-inline both" name="attr_critical_dmg_type" title="@{repeating_weapon_$X_critical_dmg_type}" data-i18n-placeholder="damage-type-or-description" placeholder="Dmg type / Description"></textarea>
                                         </label>
-                                        <label class="small-label2 nondual-sect" style="width:23.85%;">
+                                        <label class="small-label2" style="width:23.85%;">
                                             <span class="super note-b" data-i18n-title="extra-critical-damage-title" data-i18n-aria-label="extra-critical-damage-title" title="Extra Critical Damage" data-i18n="extra-critical-damage">Extra Crit Dmg</span>
                                             <textarea class="macro-text-inline both" type="text" name="attr_critical_dmg_macro" title="@{repeating_weapon_$X_critical_dmg_macro}" data-i18n-placeholder="full-macro-place"></textarea>
                                         </label>
@@ -3131,7 +3097,7 @@
                                             </span>
                                         </div>
                                     </div>
-                                    <div class="advanced-macros nondual-sect">
+                                    <div class="advanced-macros">
                                         <div class="center repeating-hidesect">
                                             <div class="insertmacrocell">
                                                 <input class="textarea-gray" type="checkbox" name="attr_toggle_attack_macro_insert" value="@{var_attack_macro_insert}" title="@{toggle_attack_macro_insert}" checked />
@@ -9649,16 +9615,15 @@
                                     <input type="checkbox" class="counted sect-show" data-i18n-title="minimize-cmd" data-i18n-aria-label="minimize-cmd" title="Minimize Row" name="attr_row-show" value="1" checked /><span></span>
                                     <span class="repeating-rollbutton noshow"><button type="roll" name="attr_attack-roll" title="%{selected|repeating_weapon_$X_attack-roll}" value="@{PC-whisper} @{macro-text}"></button></span>
                                     <span class="repeating-rollbutton"><button type="roll" name="attr_attack-npc-roll" title="%{selected|repeating_weapon_$X_attack-npc-roll}" value="@{NPC-whisper} @{macro-text}"></button></span>
-                                    <input type="checkbox" value="1" name="attr_dualwield" class="dualwield-hide noshow" role="presentation" />
-                                    <label class="small-label2 narrow-numbers sect nondual-sect"><input type="number" name="attr_enhance" title="@{repeating_weapon_$X_enhance}" value="0" /><span data-i18n="enhancement-abbrv">Enh</span></label>
-                                    <label class="small-label2 sect nondual-sect" style="width:2.5em;"><input type="checkbox" name="attr_masterwork" title="@{repeating_weapon_$X_masterwork}" value="1" style="margin-bottom:0.55em;" /><span data-i18n="masterwork-abbrv">Mwk</span></label>
+                                    <label class="small-label2 narrow-numbers sect"><input type="number" name="attr_enhance" title="@{repeating_weapon_$X_enhance}" value="0" /><span data-i18n="enhancement-abbrv">Enh</span></label>
+                                    <label class="small-label2 sect" style="width:2.5em;"><input type="checkbox" name="attr_masterwork" title="@{repeating_weapon_$X_masterwork}" value="1" style="margin-bottom:0.55em;" /><span data-i18n="masterwork-abbrv">Mwk</span></label>
                                     <label class="small-label2 entry-20p-shrink"><input type="text" name="attr_name" value="" title="@{repeating_weapon_$X_name}" data-i18n-placeholder="name" /><span data-i18n="name">Name</span></label>
-                                    <div class="linked-fields sect nondual-sect">
+                                    <div class="linked-fields sect">
                                         <input type="checkbox" name="attr_attack-mod_error" class="error-mshow" value="1" />
                                         <label class="small-label2 entry-short highlight"><input type="text" class="macro-text-inline" name="attr_attack" title="@{repeating_weapon_$X_attack}" placeholder="#/Equation" value="" data-i18n-placeholder="equation-macro-place" class="macro-text-inline" /><span class="super note-a" data-i18n="attack-modifiers-abbrv">Attack Mods</span></label>
                                         <label class="small-label2 narrow-numbers highlight space-right-collapse"><input type="number" name="attr_attack-mod" title="@{repeating_weapon_$X_attack-mod}" value="0" class="calc" readonly /><span data-i18n="value-abbrv">val</span></label>
                                     </div>
-                                    <span class="divider-db sect nondual-sect">+</span>
+                                    <span class="divider-db sect">+</span>
                                     <label class="small-label2 entry-short">
                                         <select class="select-small" title="@{repeating_weapon_$X_attack-type}" name="attr_attack-type">
                                             <option value="0" data-i18n="none-default" selected>&#8226;None</option>
@@ -9668,13 +9633,12 @@
                                             <option value="attk-melee2" data-i18n="melee2">Alt Melee</option>
                                             <option value="attk-ranged2" data-i18n="ranged2">Alt Ranged</option>
                                             <option value="Grapple2" data-i18n="combat-maneuver-bonus-abbrv2">Alt Grapple</option>
-                                            <option value="dual" data-i18n="dual-wield">Dual Wield</option>
                                         </select>
                                         <span data-i18n="attack-type">Attack Type</span>
                                     </label>
-                                    <span class="divider-db sect nondual-sect">=</span>
+                                    <span class="divider-db sect">=</span>
                                     <label class="small-label2 narrow-numbers space-right-collapse"><input type="number" name="attr_total-attack" title="@{repeating_weapon_$X_total-attack}" value="0" class="calc bigger-total" readonly /><span data-i18n="attack">Attack</span></label>
-                                    <label class="small-label2 entry-short sect nondual-sect">
+                                    <label class="small-label2 entry-short sect">
                                         <select class="select-small" name="attr_vs">
                                             <option value="ac" data-i18n="armor-class-abbrv-default" selected>&#8226;AC</option>
                                             <option value="touch" data-i18n="touch">Touch</option>
@@ -9685,12 +9649,12 @@
                                         </select>
                                         <span data-i18n="versus-abbrv">Vs.</span>
                                     </label>
-                                    <div class="linked-fields nondual-sect">
+                                    <div class="linked-fields">
                                         <label class="small-label2 narrow-numbers"><input type="number" name="attr_crit-target" title="@{repeating_weapon_$X_crit-target}" value="20" min="0" max="20" /><span data-i18n="critical-abbrv">Crit</span></label>
                                         <span class="divider-db-lg">/ x</span>
                                         <label class="small-label2 narrow-numbers"><input type="number" name="attr_crit-multiplier" title="@{repeating_weapon_$X_crit-multiplier}" value="2" min="0" /><span data-i18n="multiplier-abbrv">Mult</span></label>
                                     </div>
-                                    <div class="linked-fields nondual-sect">
+                                    <div class="linked-fields">
                                         <input type="checkbox" name="attr_crit_confirm_temp_error" class="error-mshow" value="1" />
                                         <label class="small-label2 entry-short highlight sect">
                                             <input type="text" class="macro-text-inline float-right" name="attr_crit_confirm" title="@{repeating_weapon_$X_crit_confirm}" placeholder="#/Equation" value="" data-i18n-placeholder="equation-macro-place" />
@@ -9704,34 +9668,34 @@
                                     </div>
                                     <input name="attr_size_affects" type="checkbox" value="1" class="sect3-show noshow" />
                                     <input name="attr_not_default_size" type="checkbox" value="1" class="sect3-show size-affects-show noshow" />
-                                    <div class="linked-fields dont-use-size nondual-sect">
+                                    <div class="linked-fields dont-use-size">
                                         <label class="small-label2 narrow-numbers"><input type="number" name="attr_damage-dice-num" title="@{repeating_weapon_$X_damage-dice-num}" value="0" /></label>
                                         <span class="divider-db-lg">d</span>
                                         <label class="small-label2 narrow-numbers"><input type="number" name="attr_damage-die" title="@{repeating_weapon_$X_damage-die}" value="0" /></label>
                                         <span class="divider-subtext">dmg dice</span>
                                     </div>
-                                    <div class="linked-fields sect3 use-size nondual-sect">
+                                    <div class="linked-fields sect3 use-size">
                                         <label class="small-label2 narrow-numbers"><input type="number" name="attr_damage-dice-num" title="@{repeating_weapon_$X_damage-dice-num}" value="0" class="calc" readonly /></label>
                                         <span class="divider-db-lg">d</span>
                                         <label class="small-label2 narrow-numbers"><input type="number" name="attr_damage-die" title="@{repeating_weapon_$X_damage-die}" value="0" class="calc" readonly /></label>
                                         <span class="divider-subtext">adj damage dice</span>
                                     </div>
-                                    <div class="linked-fields use-size nondual-sect">
+                                    <div class="linked-fields use-size">
                                         <label class="small-label2 narrow-numbers"><input type="number" name="attr_default_damage-dice-num" title="@{repeating_weapon_$X_default_damage-dice-num}" value="0" min="0" /></label>
                                         <span class="divider-db-lg">d</span>
                                         <label class="small-label2 narrow-numbers"><input type="number" name="attr_default_damage-die" title="@{repeating_weapon_$X_default_damage-die}" value="0" min="0" /></label>
                                         <span class="divider-subtext">dmg dice</span>
                                     </div>
-                                    <span class="divider-db sect nondual-sect">+</span>
-                                    <div class="linked-fields sect nondual-sect">
+                                    <span class="divider-db sect">+</span>
+                                    <div class="linked-fields sect">
                                         <input type="checkbox" name="attr_damage-mod_error" class="error-mshow" value="1" />
                                         <label class="small-label2 entry-short highlight"><input type="text" class="macro-text-inline" name="attr_damage" title="@{repeating_weapon_$X_damage}" placeholder="#/Equation" value="" data-i18n-placeholder="equation-macro-place" /><span class="super note-a" data-i18n="damage-modifier-abbrv">Dmg Mods</span></label>
                                         <label class="small-label2 narrow-numbers highlight space-right-collapse"><input type="number" name="attr_damage-mod" title="@{repeating_weapon_$X_damage-mod}" value="0" class="calc" readonly /><span data-i18n="value-abbrv">val</span></label>
                                     </div>
-                                    <span class="divider-db nondual-sect">+</span>
-                                    <label class="small-label2 narrow-numbers sect nondual-sect"><input type="number" step=".5" name="attr_damage_ability_mult" title="@{repeating_weapon_$X_damage_ability_mult}" value="1"><span data-i18n="multiplier-abbrv" data-i18n-title="damage-multiplier-title" data-i18n-aria-label="damage-multiplier-title" title="Damage ability modifier: .5, 1.5, 2, etc, can leave blank to represent 1.">Mult</span></label>
-                                    <span class="divider-db-lg sect nondual-sect">*</span>
-                                    <label class="small-label2 entry-short sect nondual-sect">
+                                    <span class="divider-db">+</span>
+                                    <label class="small-label2 narrow-numbers sect"><input type="number" step=".5" name="attr_damage_ability_mult" title="@{repeating_weapon_$X_damage_ability_mult}" value="1"><span data-i18n="multiplier-abbrv" data-i18n-title="damage-multiplier-title" data-i18n-aria-label="damage-multiplier-title" title="Damage ability modifier: .5, 1.5, 2, etc, can leave blank to represent 1.">Mult</span></label>
+                                    <span class="divider-db-lg sect">*</span>
+                                    <label class="small-label2 entry-short sect">
                                         <select class="select-small" title="@{repeating_weapon_$X_damage-ability}" name="attr_damage-ability">
                                             <option value="0" data-i18n="none-default" selected>&#8226;None</option>
                                             <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
@@ -9745,23 +9709,23 @@
                                     </label>
                                     <input type="hidden" name="attr_damage-ability-mod" value="0" />
                                     <input type="checkbox" class="noshow sect2-show sect-show-inverse" name="attr_isranged" value="1" role="presentation" title="@{repeating_weapon_$X_isranged}" />
-                                    <span class="divider-db sect sect2 nondual-sect">(</span>
-                                    <label class="small-label2 sect sect2 nondual-sect" style="width:1.75em;">
+                                    <span class="divider-db sect sect2">(</span>
+                                    <label class="small-label2 sect sect2" style="width:1.75em;">
                                         <input style="min-width:0.5em;" type="text" name="attr_damage-ability-max" title="@{repeating_weapon_$X_damage-ability-max}" value="" data-i18n-placeholder="not-applicable" />
                                         <span data-i18n-title="maximum-damage-ability-title" data-i18n-aria-label="maximum-damage-ability-title" title="Maximum damage ability applied (for strength score, etc.)" data-i18n="maximum-abbrv">Max</span>
                                     </label>
-                                    <span class="divider-db sect sect2 nondual-sect">)</span>
-                                    <span class="divider-db sect nondual-sect">=</span>
-                                    <label class="small-label2 narrow-numbers space-right-collapse nondual-sect"><input type="number" name="attr_total-damage" title="@{repeating_weapon_$X_total-damage}" value="0" class="calc bigger-total" readonly /><span data-i18n="damage-abbrv">Dmg</span></label>
-                                    <label class="small-label2 entry-8p-shrink sect nondual-sect"><input type="text" name="attr_type" value="p/b/s...?" title="@{repeating_weapon_$X_type} Damage Type" data-i18n-placeholder="pierce-blunt-slash-abbrv" /><span data-i18n="type">Type</span></label>
-                                    <label class="small-label2 narrow-numbers nondual-sect">
+                                    <span class="divider-db sect sect2">)</span>
+                                    <span class="divider-db sect">=</span>
+                                    <label class="small-label2 narrow-numbers space-right-collapse"><input type="number" name="attr_total-damage" title="@{repeating_weapon_$X_total-damage}" value="0" class="calc bigger-total" readonly /><span data-i18n="damage-abbrv">Dmg</span></label>
+                                    <label class="small-label2 entry-8p-shrink sect"><input type="text" name="attr_type" value="p/b/s...?" title="@{repeating_weapon_$X_type} Damage Type" data-i18n-placeholder="pierce-blunt-slash-abbrv" /><span data-i18n="type">Type</span></label>
+                                    <label class="small-label2 narrow-numbers">
                                         <input class="number" type="text" name="attr_range" title="@{repeating_weapon_$X_range}" value="0" style="padding: 0; margin: 4px 0 0 0;">
                                         <input type="checkbox" class="noshow sect2-show sect-show-inverse" name="attr_isranged" value="1" role="presentation" title="@{repeating_weapon_$X_isranged}" />
                                         <span class="sect2 distance-used" data-i18n="range">Range</span>
                                         <span class="sect-inverse distance-used" data-i18n="reach-small">Reach</span>
                                     </label>
                                     <input type="checkbox" class="nextitem-show noshow" name="attr_isranged" value="1" role="presentation" title="@{repeating_weapon_$X_isranged}" />
-                                    <label class="small-label2 sect2 narrow-numbers ammo nondual-sect">
+                                    <label class="small-label2 sect2 narrow-numbers ammo">
                                         <input type="number" name="attr_ammo" title="@{repeating_weapon_$X_ammo}" value="0" />
                                         <span data-i18n="ammo">Ammo</span>
                                     </label>
@@ -9777,8 +9741,8 @@
                                         <label class="showsect extra-damage-showlabel" data-i18n="precision-abbrv">Extra Dmg</label>
                                         <input type="checkbox" class="showarrow iterations-show" data-i18n-title="iterative-attacks-title" data-i18n-aria-label="iterative-attacks-title" aria-label="Show Iterative Attacks" name="attr_iterative-attacks-show" value="1" />
                                         <label class="showsect iterations-showlabel" data-i18n="iterative-attacks-abbrv">Iterative Atks</label>
-                                        <input type="checkbox" class="showarrow advmacro-text-show nondual-sect" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" aria-label="Show Macro Text" name="attr_advmacro-text-show" value="1" />
-                                        <label class="showsect advmacro-text-showlabel nondual-sect" data-i18n="macro-text-advanced">Adv Rolltime Macros</label>
+                                        <input type="checkbox" class="showarrow advmacro-text-show" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" aria-label="Show Macro Text" name="attr_advmacro-text-show" value="1" />
+                                        <label class="showsect advmacro-text-showlabel" data-i18n="macro-text-advanced">Adv Rolltime Macros</label>
                                         <input type="checkbox" class="showarrow macro-text-show" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" aria-label="Show Macro Text" name="attr_macro-text-show" value="1" />
                                         <label class="showsect macro-text-showlabel" data-i18n="macro-text">Macro Text</label>
                                         <input type="checkbox" class="showarrow id-show" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" aria-label="Show Row ID" name="attr_ids-show" value="1" />
@@ -9790,16 +9754,16 @@
                                                 <input type="text" name="attr_group" value="" title="@{repeating_weapon_$X_group}" data-i18n-placeholder="group-name" />
                                                 <span data-i18n="group">Group name</span><span name="attr_group" class="autoexpand"></span>
                                             </label>
-                                            <label class="small-label2 nondual-sect">
+                                            <label class="small-label2">
                                                 <select title="@{repeating_weapon_$X_proficiency}" name="attr_proficiency">
                                                     <option value="0" data-i18n="yes-default" selected>&#8226;Yes</option>
                                                     <option value="-4" data-i18n="no">No</option>
                                                 </select>
                                                 <span data-i18n-title="proficiency-title" data-i18n-aria-label="proficiency-title" data-i18n="proficiency">Prof</span>
                                             </label>
-                                            <label class="small-label2 use-size-only nondual-sect" style="width:4.5em;"><input type="checkbox" name="attr_size_affects" title="@{repeating_weapon_$X_size_affects}" value="1" checked /><span data-i18n-title="damage-dice-affected-by-size" data-i18n="use-size-abbrv">Use sze</span></label>
+                                            <label class="small-label2 use-size-only" style="width:4.5em;"><input type="checkbox" name="attr_size_affects" title="@{repeating_weapon_$X_size_affects}" value="1" checked /><span data-i18n-title="damage-dice-affected-by-size" data-i18n="use-size-abbrv">Use sze</span></label>
                                             <input type="checkbox" name="attr_size_affects" value="1" class="nextitem-show noshow" />
-                                            <label class="small-label2 nextitem use-size-only nondual-sect">
+                                            <label class="small-label2 nextitem use-size-only">
                                                 <select title="@{repeating_weapon_$X_default_size}" name="attr_default_size">
                                                     <option value="-8" data-i18n="size-colossal">Colossal</option>
                                                     <option value="-4" data-i18n="size-gargantuan">Gargantuan</option>
@@ -9820,19 +9784,18 @@
                                         </div>
                                         <div class="extra-damage center">
                                             <label class="small-label2" style="width:23.85%;">
-                                                <span class="nondual-sect" data-i18n-title="precision-damage-type" data-i18n-aria-label="precision-damage-type" title="Extra Damage type" data-i18n="type">Type</span>
-                                                <span class="dual-sect" data-i18n-title="extra-damage-condition" data-i18n-aria-label="extra-damage-condition" title="Extra Damage type" data-i18n="rake-rend-etc">Condition</span>
+                                                <span data-i18n-title="precision-damage-type" data-i18n-aria-label="precision-damage-type" title="Extra Damage type" data-i18n="type">Type</span>
                                                 <textarea class="macro-text-inline both" name="attr_precision_dmg_type" title="@{repeating_weapon_$X_precision_dmg_type}" data-i18n-placeholder="damage-type-or-description" placeholder="Dmg type / Description"></textarea>
                                             </label>
                                             <label class="small-label2" style="width:23.85%;">
                                                 <span class="super note-b" data-i18n-title="precision-damage-title" data-i18n-aria-label="precision-damage-title" title="Extra or Precision Damage (not added to critical damage)" data-i18n="extra-damage">Extra Non-Crit Dmg</span>
                                                 <textarea class="macro-text-inline both" type="text" name="attr_precision_dmg_macro" title="@{repeating_weapon_$X_precision_dmg_macro}" data-i18n-placeholder="full-macro-place"></textarea>
                                             </label>
-                                            <label class="small-label2 nondual-sect" style="width:23.85%;">
+                                            <label class="small-label2" style="width:23.85%;">
                                                 <span data-i18n-title="precision-damage-type" data-i18n-aria-label="precision-damage-type" title="Extra Damage type" data-i18n="type">Type</span>
                                                 <textarea class="macro-text-inline both" name="attr_critical_dmg_type" title="@{repeating_weapon_$X_critical_dmg_type}" data-i18n-placeholder="damage-type-or-description" placeholder="Dmg type / Description"></textarea>
                                             </label>
-                                            <label class="small-label2 nondual-sect" style="width:23.85%;">
+                                            <label class="small-label2" style="width:23.85%;">
                                                 <span class="super note-b" data-i18n-title="extra-critical-damage-title" data-i18n-aria-label="extra-critical-damage-title" title="Extra Critical Damage" data-i18n="extra-critical-damage">Extra Crit Dmg</span>
                                                 <textarea class="macro-text-inline both" type="text" name="attr_critical_dmg_macro" title="@{repeating_weapon_$X_critical_dmg_macro}" data-i18n-placeholder="full-macro-place"></textarea>
                                             </label>
@@ -10016,7 +9979,7 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <div class="advanced-macros nondual-sect">
+                                        <div class="advanced-macros">
                                             <div class="center repeating-hidesect">
                                                 <div class="insertmacrocell">
                                                     <input class="textarea-gray" type="checkbox" name="attr_toggle_attack_macro_insert" value="@{var_attack_macro_insert}" title="@{toggle_attack_macro_insert}" checked />
@@ -12170,8 +12133,6 @@
                         <span data-i18n="adjust-damage-by-size"> Adjust damage based on size</span>
                     </label>
                     <label class="table-cell">
-                        <input type="checkbox" title="@{use_dual_wield}" name="attr_use_dual_wield" value="1" class="selectedlabel-check" />
-                        <span data-i18n="use-dual-wield-beta"> Use Dual Wield (BETA)</span>
                     </label>
                     <span class="table-config-row-name">&nbsp;</span>
                     <label class="table-cell">
@@ -13609,27 +13570,18 @@
                                 {{/rollWasCrit() attack9}}
                             </div>
                         {{/no_attack_roll}}
-                        {{#dual_precision_dmg}}
-                            <div class="sheet-roll-iter-space"></div>
-                            <div class="sheet-roll-groupi">
-                                <div class="sheet-roll-row">
-                                    <div class="sheet-roll-cell sheet-atk" data-i18n-title="dual_precision-abbrv" data-i18n-aria-label="dual_precision-abbrv">{{#dual_precision_dmg_type}}**{{dual_precision_dmg_type}}**{{/dual_precision_dmg_type}}{{^dual_precision_dmg_type}}**<span data-i18n="dual_precision-abbrv">Extra Dmg</span>**{{/dual_precision_dmg_type}}</div>
-                                    <div class="sheet-roll-cell">{{dual_precision_dmg}}</div>
-                                </div>
-                            </div>
-                        {{/dual_precision_dmg}}
-                    </div>
+                        </div>
                     <div class="sheet-roll-table-inner">
                         <div class="sheet-roll-group2">
                             <!-- has been moved to show damage type on each attack
 						{{#type}}<div class="sheet-roll-row"><div class="sheet-roll-cell">**<span data-i18n="type">Type</span>**:</div><div class="sheet-roll-cell">- {{type}}</div></div>{{/type}}
 						-->
-                            {{#allprops() font color accessible rounded character_name character_id name_link subtitle attack damage crit_confirm crit_damage description attack2 damage2 crit_confirm2 crit_damage2 attack3 damage3 crit_confirm3 crit_damage3 attack4 damage4 crit_confirm4 crit_damage4 attack5 damage5 crit_confirm5 crit_damage5 attack6 damage6 crit_confirm6 crit_damage6 attack7 damage7 crit_confirm7 crit_damage7 attack8 attack9 damage8 damage9 crit_confirm8 crit_confirm9 crit_damage8 crit_damage9 melee_notes ranged_notes Grapple_notes attack_notes type type2 type3 type4 type5 type6 type7 type8 type9 weapon_notes generic_note buff_note condition_note precision_dmg1 precision_dmg1_type precision_dmg2 precision_dmg2_type critical_dmg1 critical_dmg1_type critical_dmg2 critical_dmg2_type precision_dmg21 critical_dmg21 precision_dmg22 critical_dmg22 precision_dmg31 critical_dmg31 precision_dmg32 critical_dmg32 precision_dmg41 critical_dmg41 precision_dmg42 critical_dmg42 precision_dmg51 critical_dmg51 precision_dmg52 critical_dmg52 precision_dmg61 critical_dmg61 precision_dmg62 critical_dmg62 precision_dmg71 critical_dmg71 precision_dmg72 critical_dmg72 precision_dmg81 critical_dmg81 precision_dmg82 critical_dmg82 precision_dmg91 critical_dmg91 precision_dmg92 critical_dmg92 attack1name attack2name attack3name attack4name attack5name attack6name attack7name attack8name attack9name vs vsac vstouch vsff vsfft vscmd vscmb vsother no_attack_roll no_damage dual_precision_dmg dual_precision_dmg_type spelltracking1 spelltracking2 spelltracking3 spelltracking4 spelltracking5 spelltracking6 spelldescription1 spelldescription2 spelldescription3 spelldescription4 spelldescription5 spelldescription6 abilitytracking1 abilitytracking2 abilitytracking3 abilitytracking4 abilitytracking5 abilitytracking6 abilitydescription1 abilitydescription2 abilitydescription3 abilitydescription4 abilitydescription5 abilitydescription6 itemtracking1 itemtracking2 itemtracking3 itemtracking4 itemtracking5 itemtracking6 itemdescription1 itemdescription2 itemdescription3 itemdescription4 itemdescription5 itemdescription6 misctracking1 misctracking2 misctracking3 misctracking4 misctracking5 misctracking6 miscdescription1 miscdescription2 miscdescription3 miscdescription4 miscdescription5 miscdescription6 scroll_desc}}
+                            {{#allprops() font color accessible rounded character_name character_id name_link subtitle attack damage crit_confirm crit_damage description attack2 damage2 crit_confirm2 crit_damage2 attack3 damage3 crit_confirm3 crit_damage3 attack4 damage4 crit_confirm4 crit_damage4 attack5 damage5 crit_confirm5 crit_damage5 attack6 damage6 crit_confirm6 crit_damage6 attack7 damage7 crit_confirm7 crit_damage7 attack8 attack9 damage8 damage9 crit_confirm8 crit_confirm9 crit_damage8 crit_damage9 melee_notes ranged_notes Grapple_notes attack_notes type type2 type3 type4 type5 type6 type7 type8 type9 weapon_notes generic_note buff_note condition_note precision_dmg1 precision_dmg1_type precision_dmg2 precision_dmg2_type critical_dmg1 critical_dmg1_type critical_dmg2 critical_dmg2_type precision_dmg21 critical_dmg21 precision_dmg22 critical_dmg22 precision_dmg31 critical_dmg31 precision_dmg32 critical_dmg32 precision_dmg41 critical_dmg41 precision_dmg42 critical_dmg42 precision_dmg51 critical_dmg51 precision_dmg52 critical_dmg52 precision_dmg61 critical_dmg61 precision_dmg62 critical_dmg62 precision_dmg71 critical_dmg71 precision_dmg72 critical_dmg72 precision_dmg81 critical_dmg81 precision_dmg82 critical_dmg82 precision_dmg91 critical_dmg91 precision_dmg92 critical_dmg92 attack1name attack2name attack3name attack4name attack5name attack6name attack7name attack8name attack9name vs vsac vstouch vsff vsfft vscmd vscmb vsother no_attack_roll no_damage spelltracking1 spelltracking2 spelltracking3 spelltracking4 spelltracking5 spelltracking6 spelldescription1 spelldescription2 spelldescription3 spelldescription4 spelldescription5 spelldescription6 abilitytracking1 abilitytracking2 abilitytracking3 abilitytracking4 abilitytracking5 abilitytracking6 abilitydescription1 abilitydescription2 abilitydescription3 abilitydescription4 abilitydescription5 abilitydescription6 itemtracking1 itemtracking2 itemtracking3 itemtracking4 itemtracking5 itemtracking6 itemdescription1 itemdescription2 itemdescription3 itemdescription4 itemdescription5 itemdescription6 misctracking1 misctracking2 misctracking3 misctracking4 misctracking5 misctracking6 miscdescription1 miscdescription2 miscdescription3 miscdescription4 miscdescription5 miscdescription6 scroll_desc}}
                                 <div class="sheet-roll-row">
                                     <div class="sheet-roll-cell">**{{key}}**:</div>
                                     <div class="sheet-roll-cell">{{value}}</div>
                                 </div>
-                            {{/allprops() font color accessible rounded character_name character_id name_link subtitle attack damage crit_confirm crit_damage description attack2 damage2 crit_confirm2 crit_damage2 attack3 damage3 crit_confirm3 crit_damage3 attack4 damage4 crit_confirm4 crit_damage4 attack5 damage5 crit_confirm5 crit_damage5 attack6 damage6 crit_confirm6 crit_damage6 attack7 damage7 crit_confirm7 crit_damage7 attack8 attack9 damage8 damage9 crit_confirm8 crit_confirm9 crit_damage8 crit_damage9 melee_notes ranged_notes Grapple_notes attack_notes type type2 type3 type4 type5 type6 type7 type8 type9 weapon_notes generic_note buff_note condition_note precision_dmg1 precision_dmg1_type precision_dmg2 precision_dmg2_type critical_dmg1 critical_dmg1_type critical_dmg2 critical_dmg2_type precision_dmg21 critical_dmg21 precision_dmg22 critical_dmg22 precision_dmg31 critical_dmg31 precision_dmg32 critical_dmg32 precision_dmg41 critical_dmg41 precision_dmg42 critical_dmg42 precision_dmg51 critical_dmg51 precision_dmg52 critical_dmg52 precision_dmg61 critical_dmg61 precision_dmg62 critical_dmg62 precision_dmg71 critical_dmg71 precision_dmg72 critical_dmg72 precision_dmg81 critical_dmg81 precision_dmg82 critical_dmg82 precision_dmg91 critical_dmg91 precision_dmg92 critical_dmg92 attack1name attack2name attack3name attack4name attack5name attack6name attack7name attack8name attack9name vs vsac vstouch vsff vsfft vscmd vscmb vsother no_attack_roll no_damage dual_precision_dmg dual_precision_dmg_type spelltracking1 spelltracking2 spelltracking3 spelltracking4 spelltracking5 spelltracking6 spelldescription1 spelldescription2 spelldescription3 spelldescription4 spelldescription5 spelldescription6 abilitytracking1 abilitytracking2 abilitytracking3 abilitytracking4 abilitytracking5 abilitytracking6 abilitydescription1 abilitydescription2 abilitydescription3 abilitydescription4 abilitydescription5 abilitydescription6 itemtracking1 itemtracking2 itemtracking3 itemtracking4 itemtracking5 itemtracking6 itemdescription1 itemdescription2 itemdescription3 itemdescription4 itemdescription5 itemdescription6 misctracking1 misctracking2 misctracking3 misctracking4 misctracking5 misctracking6 miscdescription1 miscdescription2 miscdescription3 miscdescription4 miscdescription5 miscdescription6 scroll_desc}}
+                            {{/allprops() font color accessible rounded character_name character_id name_link subtitle attack damage crit_confirm crit_damage description attack2 damage2 crit_confirm2 crit_damage2 attack3 damage3 crit_confirm3 crit_damage3 attack4 damage4 crit_confirm4 crit_damage4 attack5 damage5 crit_confirm5 crit_damage5 attack6 damage6 crit_confirm6 crit_damage6 attack7 damage7 crit_confirm7 crit_damage7 attack8 attack9 damage8 damage9 crit_confirm8 crit_confirm9 crit_damage8 crit_damage9 melee_notes ranged_notes Grapple_notes attack_notes type type2 type3 type4 type5 type6 type7 type8 type9 weapon_notes generic_note buff_note condition_note precision_dmg1 precision_dmg1_type precision_dmg2 precision_dmg2_type critical_dmg1 critical_dmg1_type critical_dmg2 critical_dmg2_type precision_dmg21 critical_dmg21 precision_dmg22 critical_dmg22 precision_dmg31 critical_dmg31 precision_dmg32 critical_dmg32 precision_dmg41 critical_dmg41 precision_dmg42 critical_dmg42 precision_dmg51 critical_dmg51 precision_dmg52 critical_dmg52 precision_dmg61 critical_dmg61 precision_dmg62 critical_dmg62 precision_dmg71 critical_dmg71 precision_dmg72 critical_dmg72 precision_dmg81 critical_dmg81 precision_dmg82 critical_dmg82 precision_dmg91 critical_dmg91 precision_dmg92 critical_dmg92 attack1name attack2name attack3name attack4name attack5name attack6name attack7name attack8name attack9name vs vsac vstouch vsff vsfft vscmd vscmb vsother no_attack_roll no_damage spelltracking1 spelltracking2 spelltracking3 spelltracking4 spelltracking5 spelltracking6 spelldescription1 spelldescription2 spelldescription3 spelldescription4 spelldescription5 spelldescription6 abilitytracking1 abilitytracking2 abilitytracking3 abilitytracking4 abilitytracking5 abilitytracking6 abilitydescription1 abilitydescription2 abilitydescription3 abilitydescription4 abilitydescription5 abilitydescription6 itemtracking1 itemtracking2 itemtracking3 itemtracking4 itemtracking5 itemtracking6 itemdescription1 itemdescription2 itemdescription3 itemdescription4 itemdescription5 itemdescription6 misctracking1 misctracking2 misctracking3 misctracking4 misctracking5 misctracking6 miscdescription1 miscdescription2 miscdescription3 miscdescription4 miscdescription5 miscdescription6 scroll_desc}}
                         </div>
                     </div>
                     <div class="sheet-roll-group">
@@ -13904,9 +13856,9 @@
                             {{#critical_dmg91}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg1_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg1_type}}</span>{{/critical_dmg1_type}}{{^critical_dmg1_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg1_type}}:<span class="sheet-right">+{{critical_dmg91}}</span></label>{{/critical_dmg91}}
                             {{#critical_dmg92}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg2_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg2_type}}</span>{{/critical_dmg2_type}}{{^critical_dmg2_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg2_type}}:<span class="sheet-right">+{{critical_dmg92}}</span></label>{{/critical_dmg92}}
                         {{/rollWasCrit() attack9}}{{/no_attack_roll}}
-                    {{#allprops() font color accessible rounded character_name character_id name_link subtitle attack damage crit_confirm crit_damage description attack2 damage2 crit_confirm2 crit_damage2 attack3 damage3 crit_confirm3 crit_damage3 attack4 damage4 crit_confirm4 crit_damage4 attack5 damage5 crit_confirm5 crit_damage5 attack6 damage6 crit_confirm6 crit_damage6 attack7 damage7 crit_confirm7 crit_damage7 attack8 attack9 damage8 damage9 crit_confirm8 crit_confirm9 crit_damage8 crit_damage9 melee_notes ranged_notes Grapple_notes attack_notes type type2 type3 type4 type5 type6 type7 type8 type9 weapon_notes generic_note buff_note condition_note precision_dmg1 precision_dmg1_type precision_dmg2 precision_dmg2_type critical_dmg1 critical_dmg1_type critical_dmg2 critical_dmg2_type precision_dmg21 critical_dmg21 precision_dmg22 critical_dmg22 precision_dmg31 critical_dmg31 precision_dmg32 critical_dmg32 precision_dmg41 critical_dmg41 precision_dmg42 critical_dmg42 precision_dmg51 critical_dmg51 precision_dmg52 critical_dmg52 precision_dmg61 critical_dmg61 precision_dmg62 critical_dmg62 precision_dmg71 critical_dmg71 precision_dmg72 critical_dmg72 precision_dmg81 critical_dmg81 precision_dmg82 critical_dmg82 precision_dmg91 critical_dmg91 precision_dmg92 critical_dmg92 attack1name attack2name attack3name attack4name attack5name attack6name attack7name attack8name attack9name vs vsac vstouch vsff vsfft vscmd vscmb vsother no_attack_roll no_damage dual_precision_dmg dual_precision_dmg_type spelltracking1 spelltracking2 spelltracking3 spelltracking4 spelltracking5 spelltracking6 spelldescription1 spelldescription2 spelldescription3 spelldescription4 spelldescription5 spelldescription6 abilitytracking1 abilitytracking2 abilitytracking3 abilitytracking4 abilitytracking5 abilitytracking6 abilitydescription1 abilitydescription2 abilitydescription3 abilitydescription4 abilitydescription5 abilitydescription6 itemtracking1 itemtracking2 itemtracking3 itemtracking4 itemtracking5 itemtracking6 itemdescription1 itemdescription2 itemdescription3 itemdescription4 itemdescription5 itemdescription6 misctracking1 misctracking2 misctracking3 misctracking4 misctracking5 misctracking6 miscdescription1 miscdescription2 miscdescription3 miscdescription4 miscdescription5 miscdescription6 scroll_desc}}
+                    {{#allprops() font color accessible rounded character_name character_id name_link subtitle attack damage crit_confirm crit_damage description attack2 damage2 crit_confirm2 crit_damage2 attack3 damage3 crit_confirm3 crit_damage3 attack4 damage4 crit_confirm4 crit_damage4 attack5 damage5 crit_confirm5 crit_damage5 attack6 damage6 crit_confirm6 crit_damage6 attack7 damage7 crit_confirm7 crit_damage7 attack8 attack9 damage8 damage9 crit_confirm8 crit_confirm9 crit_damage8 crit_damage9 melee_notes ranged_notes Grapple_notes attack_notes type type2 type3 type4 type5 type6 type7 type8 type9 weapon_notes generic_note buff_note condition_note precision_dmg1 precision_dmg1_type precision_dmg2 precision_dmg2_type critical_dmg1 critical_dmg1_type critical_dmg2 critical_dmg2_type precision_dmg21 critical_dmg21 precision_dmg22 critical_dmg22 precision_dmg31 critical_dmg31 precision_dmg32 critical_dmg32 precision_dmg41 critical_dmg41 precision_dmg42 critical_dmg42 precision_dmg51 critical_dmg51 precision_dmg52 critical_dmg52 precision_dmg61 critical_dmg61 precision_dmg62 critical_dmg62 precision_dmg71 critical_dmg71 precision_dmg72 critical_dmg72 precision_dmg81 critical_dmg81 precision_dmg82 critical_dmg82 precision_dmg91 critical_dmg91 precision_dmg92 critical_dmg92 attack1name attack2name attack3name attack4name attack5name attack6name attack7name attack8name attack9name vs vsac vstouch vsff vsfft vscmd vscmb vsother no_attack_roll no_damage spelltracking1 spelltracking2 spelltracking3 spelltracking4 spelltracking5 spelltracking6 spelldescription1 spelldescription2 spelldescription3 spelldescription4 spelldescription5 spelldescription6 abilitytracking1 abilitytracking2 abilitytracking3 abilitytracking4 abilitytracking5 abilitytracking6 abilitydescription1 abilitydescription2 abilitydescription3 abilitydescription4 abilitydescription5 abilitydescription6 itemtracking1 itemtracking2 itemtracking3 itemtracking4 itemtracking5 itemtracking6 itemdescription1 itemdescription2 itemdescription3 itemdescription4 itemdescription5 itemdescription6 misctracking1 misctracking2 misctracking3 misctracking4 misctracking5 misctracking6 miscdescription1 miscdescription2 miscdescription3 miscdescription4 miscdescription5 miscdescription6 scroll_desc}}
                         <label><span>{{key}}</span>:<span class="sheet-right">{{value}}</span></label>
-                    {{/allprops() font color accessible rounded character_name character_id name_link subtitle attack damage crit_confirm crit_damage description attack2 damage2 crit_confirm2 crit_damage2 attack3 damage3 crit_confirm3 crit_damage3 attack4 damage4 crit_confirm4 crit_damage4 attack5 damage5 crit_confirm5 crit_damage5 attack6 damage6 crit_confirm6 crit_damage6 attack7 damage7 crit_confirm7 crit_damage7 attack8 attack9 damage8 damage9 crit_confirm8 crit_confirm9 crit_damage8 crit_damage9 melee_notes ranged_notes Grapple_notes attack_notes type type2 type3 type4 type5 type6 type7 type8 type9 weapon_notes generic_note buff_note condition_note precision_dmg1 precision_dmg1_type precision_dmg2 precision_dmg2_type critical_dmg1 critical_dmg1_type critical_dmg2 critical_dmg2_type precision_dmg21 critical_dmg21 precision_dmg22 critical_dmg22 precision_dmg31 critical_dmg31 precision_dmg32 critical_dmg32 precision_dmg41 critical_dmg41 precision_dmg42 critical_dmg42 precision_dmg51 critical_dmg51 precision_dmg52 critical_dmg52 precision_dmg61 critical_dmg61 precision_dmg62 critical_dmg62 precision_dmg71 critical_dmg71 precision_dmg72 critical_dmg72 precision_dmg81 critical_dmg81 precision_dmg82 critical_dmg82 precision_dmg91 critical_dmg91 precision_dmg92 critical_dmg92 attack1name attack2name attack3name attack4name attack5name attack6name attack7name attack8name attack9name vs vsac vstouch vsff vsfft vscmd vscmb vsother no_attack_roll no_damage dual_precision_dmg dual_precision_dmg_type spelltracking1 spelltracking2 spelltracking3 spelltracking4 spelltracking5 spelltracking6 spelldescription1 spelldescription2 spelldescription3 spelldescription4 spelldescription5 spelldescription6 abilitytracking1 abilitytracking2 abilitytracking3 abilitytracking4 abilitytracking5 abilitytracking6 abilitydescription1 abilitydescription2 abilitydescription3 abilitydescription4 abilitydescription5 abilitydescription6 itemtracking1 itemtracking2 itemtracking3 itemtracking4 itemtracking5 itemtracking6 itemdescription1 itemdescription2 itemdescription3 itemdescription4 itemdescription5 itemdescription6 misctracking1 misctracking2 misctracking3 misctracking4 misctracking5 misctracking6 miscdescription1 miscdescription2 miscdescription3 miscdescription4 miscdescription5 miscdescription6 scroll_desc}}
+                    {{/allprops() font color accessible rounded character_name character_id name_link subtitle attack damage crit_confirm crit_damage description attack2 damage2 crit_confirm2 crit_damage2 attack3 damage3 crit_confirm3 crit_damage3 attack4 damage4 crit_confirm4 crit_damage4 attack5 damage5 crit_confirm5 crit_damage5 attack6 damage6 crit_confirm6 crit_damage6 attack7 damage7 crit_confirm7 crit_damage7 attack8 attack9 damage8 damage9 crit_confirm8 crit_confirm9 crit_damage8 crit_damage9 melee_notes ranged_notes Grapple_notes attack_notes type type2 type3 type4 type5 type6 type7 type8 type9 weapon_notes generic_note buff_note condition_note precision_dmg1 precision_dmg1_type precision_dmg2 precision_dmg2_type critical_dmg1 critical_dmg1_type critical_dmg2 critical_dmg2_type precision_dmg21 critical_dmg21 precision_dmg22 critical_dmg22 precision_dmg31 critical_dmg31 precision_dmg32 critical_dmg32 precision_dmg41 critical_dmg41 precision_dmg42 critical_dmg42 precision_dmg51 critical_dmg51 precision_dmg52 critical_dmg52 precision_dmg61 critical_dmg61 precision_dmg62 critical_dmg62 precision_dmg71 critical_dmg71 precision_dmg72 critical_dmg72 precision_dmg81 critical_dmg81 precision_dmg82 critical_dmg82 precision_dmg91 critical_dmg91 precision_dmg92 critical_dmg92 attack1name attack2name attack3name attack4name attack5name attack6name attack7name attack8name attack9name vs vsac vstouch vsff vsfft vscmd vscmb vsother no_attack_roll no_damage spelltracking1 spelltracking2 spelltracking3 spelltracking4 spelltracking5 spelltracking6 spelldescription1 spelldescription2 spelldescription3 spelldescription4 spelldescription5 spelldescription6 abilitytracking1 abilitytracking2 abilitytracking3 abilitytracking4 abilitytracking5 abilitytracking6 abilitydescription1 abilitydescription2 abilitydescription3 abilitydescription4 abilitydescription5 abilitydescription6 itemtracking1 itemtracking2 itemtracking3 itemtracking4 itemtracking5 itemtracking6 itemdescription1 itemdescription2 itemdescription3 itemdescription4 itemdescription5 itemdescription6 misctracking1 misctracking2 misctracking3 misctracking4 misctracking5 misctracking6 miscdescription1 miscdescription2 miscdescription3 miscdescription4 miscdescription5 miscdescription6 scroll_desc}}
 
                     <!-- has been moved to show damage type on each attack
 				{{#type}}<label><span data-i18n="type">Type</span>:<span class="sheet-right">- {{type}}</span></label>{{/type}}
@@ -13920,8 +13872,6 @@
                     {{#generic_note}}<span class="sheet-roll-description">{{generic_note}}</span>{{/generic_note}}
                     {{#buff_note}}<span class="sheet-roll-description">{{buff_note}}</span>{{/buff_note}}
                     {{#condition_note}}<span class="sheet-roll-description">{{condition_note}}</span>{{/condition_note}}
-                    {{#dual_precision_dmg}}<label class="sheet-atksbkg sheet-atk">{{#dual_precision_dmg_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{dual_precision_dmg_type}}</span>{{/dual_precision_dmg_type}}{{^dual_precision_dmg_type}}<span data-i18n="extra-damage">dual_precision Dmg</span>{{/dual_precision_dmg_type}}:<span class="sheet-right">{{dual_precision_dmg}}</span></label>{{/dual_precision_dmg}}
-
                     {{#spelltracking1}}<label class="sheet-pfctracking">{{#spelldescription1}}{{spelldescription1}}:<span class="sheet-pictos">{{spelltracking1}}</span>{{/spelldescription1}}{{^spelldescription1}}<span data-i18n="spell-tracking">Spell Tracking</span>:<span class="sheet-pictos">{{spelltracking1}}</span>{{/spelldescription1}}</label>{{/spelltracking1}}
                     {{#spelltracking2}}<label class="sheet-pfctracking">{{#spelldescription2}}{{spelldescription2}}:<span class="sheet-pictos">{{spelltracking2}}</span>{{/spelldescription2}}{{^spelldescription2}}<span data-i28n="spell-tracking">Spell Tracking</span>:<span class="sheet-pictos">{{spelltracking2}}</span>{{/spelldescription2}}</label>{{/spelltracking2}}
                     {{#spelltracking3}}<label class="sheet-pfctracking">{{#spelldescription3}}{{spelldescription3}}:<span class="sheet-pictos">{{spelltracking3}}</span>{{/spelldescription3}}{{^spelldescription3}}<span data-i38n="spell-tracking">Spell Tracking</span>:<span class="sheet-pictos">{{spelltracking3}}</span>{{/spelldescription3}}</label>{{/spelltracking3}}

@@ -415,7 +415,6 @@ function migrate(oldversion, callback, errorCallback) {
                   PFInventory.updateLocations();
                   PFAttackGrid.recalculate(function () {
                     PFAttacks.adjustAllDamageDiceAsync();
-                    PFAttacks.updateDualWieldAttacks();
                     PFAttacks.recalculateRepeatingWeapons();
                   });
                   PFInventory.migrate();
