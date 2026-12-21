@@ -194,7 +194,6 @@
                     <input type="checkbox" class="buff-exists" name="attr_buff_AC_exists" value="1" role="presentation" /><label class="small-label2" data-i18n-aria-label="buff-armor-class-title"><input title="@{buff_AC-total}" name="attr_buff_AC-total" type="number" value="0" class="calc" readonly /><span class="nowrap-over" data-i18n-title="buff-armor-class-title" data-i18n="armor-class-abbrv">AC</span></label>
                     <input type="checkbox" class="buff-exists" name="attr_buff_Touch_exists" value="1" role="presentation" /><label class="small-label2" data-i18n-aria-label="buff-touch-title"><input title="@{buff_Touch-total}" name="attr_buff_Touch-total" type="number" value="0" class="calc" readonly /><span class="nowrap-over" data-i18n-title="buff-touch-title" data-i18n="touch-armor-class-abbrv">Touch AC</span></label>
                     <input type="checkbox" class="buff-exists" name="attr_buff_Flat-Footed_exists" value="1" role="presentation" /><label class="small-label2" data-i18n-aria-label="buff-flat-footed-title"><input title="@{buff_flat-footed-total}" name="attr_buff_flat-footed-total" type="number" value="0" class="calc" readonly /><span class="nowrap-over" data-i18n-title="buff-flat-footed-title" data-i18n="flat-footed-abbrv">Flat-Footed AC</span></label>
-                    <input type="checkbox" class="buff-exists" name="attr_buff_GrappleDC_exists" value="1" role="presentation" /><label class="small-label2" data-i18n-aria-label="buff-grapple-dc-title"><input title="@{buff_Grapple-DC-total}" name="attr_buff_Grapple-DC-total" type="number" value="0" class="calc" readonly /><span class="nowrap-over" data-i18n-title="buff-grapple-dc-title" data-i18n="combat-maneuver-defense-abbrv">Grapple-DC</span></label>
                     <input type="checkbox" class="buff-exists" name="attr_buff_armor_exists" value="1" role="presentation" /><label class="small-label2" data-i18n-aria-label="buff-armor-title"><input title="@{buff_armor-total}" name="attr_buff_armor-total" type="number" value="0" class="calc" readonly /><span class="nowrap-over" data-i18n-title="buff-armor-title" data-i18n="armor">Armor</span></label>
                     <input type="checkbox" class="buff-exists" name="attr_buff_shield_exists" value="1" role="presentation" /><label class="small-label2" data-i18n-aria-label="buff-shield-title"><input title="@{buff_shield-total}" name="attr_buff_shield-total" type="number" value="0" class="calc" readonly /><span class="nowrap-over" data-i18n-title="buff-shield-title" data-i18n="shield">Shield</span></label>
                     <input type="checkbox" class="buff-exists" name="attr_buff_natural_exists" value="1" role="presentation" /><label class="small-label2" data-i18n-aria-label="buff-natural-title"><input title="@{buff_natural-total}" name="attr_buff_natural-total" type="number" value="0" class="calc" readonly /><span class="nowrap-over" data-i18n-title="buff-natural-title" data-i18n="natural-armor-abbrv">Nat Armor</span></label>
@@ -415,71 +414,6 @@
                                 <input class="nextitem-show" type="checkbox" name="attr_b1-show" value="1" />
                                 <div class="linked-fields nextitem">
                                     <label class="small-label2 entry-med">
-                                        <select class="select-small" name="attr_b1_bonus" title="repeating_buff2_$X_b1_bonus">
-                                            <option value="" data-i18n="select-one-default">select one</option>
-                                            <option value="attack" class="option-header" data-i18n="attack">attack</option>
-                                            <option value="melee" class="option-header" data-i18n="melee-attack">melee attack</option>
-                                            <option value="ranged" class="option-header" data-i18n="ranged-attack">ranged attack</option>
-                                            <option value="grapple" class="option-header" data-i18n="combat-maneuver-bonus-abbrv">grapple</option>
-                                            <option value="crit_conf" class="option-header" data-i18n="critical-confirm">crit confirm</option>
-                                            <option value="kineticblast" class="option-header" data-i18n="kinetic-blast">Kinetic Blast</option>
-                                            <option value="melee2" class="option-header" data-i18n="melee2-attack">alt melee attack</option>
-                                            <option value="ranged2" class="option-header" data-i18n="ranged2-attack">alt ranged attack</option>
-                                            <option value="grapple2" class="option-header" data-i18n="combat-maneuver-bonus-abbrv2">alt grapple</option>
-                                            <option value="dmg" data-i18n="damage">damage</option>
-                                            <option value="dmg_melee" data-i18n="melee-damage">melee damage</option>
-                                            <option value="dmg_ranged" data-i18n="ranged-damage">rng damage</option>
-                                            <option value="dmg_kineticblast" data-i18n="kinetic-blast-damage-abbrv">Kinetic Blast</option>
-                                            <option value="dmg_melee2" data-i18n="melee2-damage">melee damage</option>
-                                            <option value="dmg_ranged2" data-i18n="ranged2-damage">rng damage</option>
-                                            <option value="dmg_power_attack" data-i18n="power-attack-damage">Power Attack Dmg</option>
-                                            <option value="ac" class="option-header" data-i18n="armor-class-abbrv">ac</option>
-                                            <option value="armor" class="option-header" data-i18n="armor">armor</option>
-                                            <option value="shield" class="option-header" data-i18n="shield">shield</option>
-                                            <option value="natural" class="option-header" data-i18n="natural-armor">natural</option>
-                                            <option value="touch" class="option-header" data-i18n="touch">touch</option>
-                                            <option value="grapple-dc" class="option-header" data-i18n="combat-maneuver-defense-abbrv">grapple-dc</option>
-                                            <option value="flatfooted" class="option-header" data-i18n="flat-footed">flatfooted</option>
-                                            <option value="check" data-i18n="ability-skill-checks">ability &amp; skill checks</option>
-                                            <option value="check_ability" data-i18n="ability-checks">ability checks</option>
-                                            <option value="check_skills" data-i18n="skill-checks">skill checks</option>
-                                            <option value="initiative" data-i18n="initiative-abbrv">init</option>
-                                            <option value="casterlevel" data-i18n="caster-level">caster level</option>
-                                            <option value="spelldc_0" data-i18n="spell-dc-0">spell dc class 0</option>
-                                            <option value="spelldc_1" data-i18n="spell-dc-1">spell dc class 1</option>
-                                            <option value="spelldc_2" data-i18n="spell-dc-2">spell dc class 2</option>
-                                            <option value="size" class="option-header" data-i18n="size">size</option>
-                                            <option value="speed" class="option-header" data-i18n="speed">speed</option>
-                                            <option value="hptemp" class="option-header" data-i18n="temporary-hit-points-abbrv">hptemp</option>
-                                            <option value="saves" data-i18n="all-saves">saves</option>
-                                            <option value="fort" data-i18n="fortitude-abbrv">fort</option>
-                                            <option value="will" data-i18n="willpower-abbrv">will</option>
-                                            <option value="ref" data-i18n="reflex-abbrv">ref</option>
-                                            <option value="str" class="option-header" data-i18n="strength">str</option>
-                                            <option value="dex" class="option-header" data-i18n="dexterity">dex</option>
-                                            <option value="con" class="option-header" data-i18n="constitution">con</option>
-                                            <option value="int" class="option-header" data-i18n="intelligence">int</option>
-                                            <option value="wis" class="option-header" data-i18n="wisdom">wis</option>
-                                            <option value="cha" class="option-header" data-i18n="charisma">cha</option>
-                                            <option value="str_skills" data-i18n="strength-skills-abbrv">str_skills</option>
-                                            <option value="dex_skills" data-i18n="dexterity-skills-abbrv">dex_skills</option>
-                                            <option value="con_skills" data-i18n="constitution-skills-abbrv">con_skills</option>
-                                            <option value="int_skills" data-i18n="intelligence-skills-abbrv">int_skills</option>
-                                            <option value="wis_skills" data-i18n="wisdom-skills-abbrv">wis_skills</option>
-                                            <option value="cha_skills" data-i18n="charisma-skills-abbrv">cha_skills</option>
-                                            <option value="customa1" class="option-header">customa1</option>
-                                            <option value="customa2" class="option-header">customa2</option>
-                                            <option value="customa3" class="option-header">customa3</option>
-                                            <option value="customa10" class="option-header">customa10</option>
-                                            <option value="customa11" class="option-header">customa11</option>
-                                            <option value="customa12" class="option-header">customa12</option>
-                                            <option value="customa4">customa4|max</option>
-                                            <option value="customa5">customa5|max</option>
-                                            <option value="customa6">customa6|max</option>
-                                            <option value="customa7">customa7|max</option>
-                                            <option value="customa8">customa8|max</option>
-                                            <option value="customa9">customa9|max</option>
-                                        </select>
                                         <span data-i18n-title="bonus-or-penalty" data-i18n="bonus">Bonus</span>
                                     </label>
                                     <input type="checkbox" name="attr_b1_hide" class="nextitem2-hide noshow" value="1" />
@@ -512,71 +446,6 @@
                                 <input class="nextitem-show" type="checkbox" name="attr_b2-show" value="1" />
                                 <div class="linked-fields nextitem">
                                     <label class="small-label2 entry-med">
-                                        <select class="select-small" name="attr_b2_bonus" title="repeating_buff2_$X_b2_bonus">
-                                            <option value="" data-i18n="select-one-default">select one</option>
-                                            <option value="attack" class="option-header" data-i18n="attack">attack</option>
-                                            <option value="melee" class="option-header" data-i18n="melee-attack">melee attack</option>
-                                            <option value="ranged" class="option-header" data-i18n="ranged-attack">ranged attack</option>
-                                            <option value="grapple" class="option-header" data-i18n="combat-maneuver-bonus-abbrv">grapple</option>
-                                            <option value="crit_conf" class="option-header" data-i18n="critical-confirm">crit confirm</option>
-                                            <option value="kineticblast" class="option-header" data-i18n="kinetic-blast">Kinetic Blast</option>
-                                            <option value="melee2" class="option-header" data-i18n="melee2-attack">alt melee attack</option>
-                                            <option value="ranged2" class="option-header" data-i18n="ranged2-attack">alt ranged attack</option>
-                                            <option value="grapple2" class="option-header" data-i18n="combat-maneuver-bonus-abbrv2">alt grapple</option>
-                                            <option value="dmg" data-i18n="damage">damage</option>
-                                            <option value="dmg_melee" data-i18n="melee-damage">melee damage</option>
-                                            <option value="dmg_ranged" data-i18n="ranged-damage">rng damage</option>
-                                            <option value="dmg_kineticblast" data-i18n="kinetic-blast-damage-abbrv">Kinetic Blast</option>
-                                            <option value="dmg_melee2" data-i18n="melee2-damage">melee damage</option>
-                                            <option value="dmg_ranged2" data-i18n="ranged2-damage">rng damage</option>
-                                            <option value="dmg_power_attack" data-i18n="power-attack-damage">Power Attack Dmg</option>
-                                            <option value="ac" class="option-header" data-i18n="armor-class-abbrv">ac</option>
-                                            <option value="armor" class="option-header" data-i18n="armor">armor</option>
-                                            <option value="shield" class="option-header" data-i18n="shield">shield</option>
-                                            <option value="natural" class="option-header" data-i18n="natural-armor">natural</option>
-                                            <option value="touch" class="option-header" data-i18n="touch">touch</option>
-                                            <option value="grapple-dc" class="option-header" data-i18n="combat-maneuver-defense-abbrv">grapple-dc</option>
-                                            <option value="flatfooted" class="option-header" data-i18n="flat-footed">flatfooted</option>
-                                            <option value="check" data-i18n="ability-skill-checks">ability &amp; skill checks</option>
-                                            <option value="check_ability" data-i18n="ability-checks">ability checks</option>
-                                            <option value="check_skills" data-i18n="skill-checks">skill checks</option>
-                                            <option value="initiative" data-i18n="initiative-abbrv">init</option>
-                                            <option value="casterlevel" data-i18n="caster-level">caster level</option>
-                                            <option value="spelldc_0" data-i18n="spell-dc-0">spell dc class 0</option>
-                                            <option value="spelldc_1" data-i18n="spell-dc-1">spell dc class 1</option>
-                                            <option value="spelldc_2" data-i18n="spell-dc-2">spell dc class 2</option>
-                                            <option value="size" class="option-header" data-i18n="size">size</option>
-                                            <option value="speed" class="option-header" data-i18n="speed">speed</option>
-                                            <option value="hptemp" class="option-header" data-i18n="temporary-hit-points-abbrv">hptemp</option>
-                                            <option value="saves" data-i18n="all-saves">saves</option>
-                                            <option value="fort" data-i18n="fortitude-abbrv">fort</option>
-                                            <option value="will" data-i18n="willpower-abbrv">will</option>
-                                            <option value="ref" data-i18n="reflex-abbrv">ref</option>
-                                            <option value="str" class="option-header" data-i18n="strength">str</option>
-                                            <option value="dex" class="option-header" data-i18n="dexterity">dex</option>
-                                            <option value="con" class="option-header" data-i18n="constitution">con</option>
-                                            <option value="int" class="option-header" data-i18n="intelligence">int</option>
-                                            <option value="wis" class="option-header" data-i18n="wisdom">wis</option>
-                                            <option value="cha" class="option-header" data-i18n="charisma">cha</option>
-                                            <option value="str_skills" data-i18n="strength-skills-abbrv">str_skills</option>
-                                            <option value="dex_skills" data-i18n="dexterity-skills-abbrv">dex_skills</option>
-                                            <option value="con_skills" data-i18n="constitution-skills-abbrv">con_skills</option>
-                                            <option value="int_skills" data-i18n="intelligence-skills-abbrv">int_skills</option>
-                                            <option value="wis_skills" data-i18n="wisdom-skills-abbrv">wis_skills</option>
-                                            <option value="cha_skills" data-i18n="charisma-skills-abbrv">cha_skills</option>
-                                            <option value="customa1" class="option-header">customa1</option>
-                                            <option value="customa2" class="option-header">customa2</option>
-                                            <option value="customa3" class="option-header">customa3</option>
-                                            <option value="customa10" class="option-header">customa10</option>
-                                            <option value="customa11" class="option-header">customa11</option>
-                                            <option value="customa12" class="option-header">customa12</option>
-                                            <option value="customa4">customa4|max</option>
-                                            <option value="customa5">customa5|max</option>
-                                            <option value="customa6">customa6|max</option>
-                                            <option value="customa7">customa7|max</option>
-                                            <option value="customa8">customa8|max</option>
-                                            <option value="customa9">customa9|max</option>
-                                        </select>
                                         <span data-i18n-title="bonus-or-penalty" data-i18n="bonus">Bonus</span>
                                     </label>
                                     <input type="checkbox" name="attr_b2_hide" class="nextitem2-hide noshow" value="1" />
@@ -609,71 +478,6 @@
                                 <input class="nextitem-show" type="checkbox" name="attr_b3-show" value="1" />
                                 <div class="linked-fields nextitem">
                                     <label class="small-label2 entry-med">
-                                        <select class="select-small" name="attr_b3_bonus" title="repeating_buff2_$X_b3_bonus">
-                                            <option value="" data-i18n="select-one-default">select one</option>
-                                            <option value="attack" class="option-header" data-i18n="attack">attack</option>
-                                            <option value="melee" class="option-header" data-i18n="melee-attack">melee attack</option>
-                                            <option value="ranged" class="option-header" data-i18n="ranged-attack">ranged attack</option>
-                                            <option value="grapple" class="option-header" data-i18n="combat-maneuver-bonus-abbrv">grapple</option>
-                                            <option value="crit_conf" class="option-header" data-i18n="critical-confirm">crit confirm</option>
-                                            <option value="kineticblast" class="option-header" data-i18n="kinetic-blast">Kinetic Blast</option>
-                                            <option value="melee2" class="option-header" data-i18n="melee2-attack">alt melee attack</option>
-                                            <option value="ranged2" class="option-header" data-i18n="ranged2-attack">alt ranged attack</option>
-                                            <option value="grapple2" class="option-header" data-i18n="combat-maneuver-bonus-abbrv2">alt grapple</option>
-                                            <option value="dmg" data-i18n="damage">damage</option>
-                                            <option value="dmg_melee" data-i18n="melee-damage">melee damage</option>
-                                            <option value="dmg_ranged" data-i18n="ranged-damage">rng damage</option>
-                                            <option value="dmg_kineticblast" data-i18n="kinetic-blast-damage-abbrv">Kinetic Blast</option>
-                                            <option value="dmg_melee2" data-i18n="melee2-damage">melee damage</option>
-                                            <option value="dmg_ranged2" data-i18n="ranged2-damage">rng damage</option>
-                                            <option value="dmg_power_attack" data-i18n="power-attack-damage">Power Attack Dmg</option>
-                                            <option value="ac" class="option-header" data-i18n="armor-class-abbrv">ac</option>
-                                            <option value="armor" class="option-header" data-i18n="armor">armor</option>
-                                            <option value="shield" class="option-header" data-i18n="shield">shield</option>
-                                            <option value="natural" class="option-header" data-i18n="natural-armor">natural</option>
-                                            <option value="touch" class="option-header" data-i18n="touch">touch</option>
-                                            <option value="grapple-dc" class="option-header" data-i18n="combat-maneuver-defense-abbrv">grapple-dc</option>
-                                            <option value="flatfooted" class="option-header" data-i18n="flat-footed">flatfooted</option>
-                                            <option value="check" data-i18n="ability-skill-checks">ability &amp; skill checks</option>
-                                            <option value="check_ability" data-i18n="ability-checks">ability checks</option>
-                                            <option value="check_skills" data-i18n="skill-checks">skill checks</option>
-                                            <option value="initiative" data-i18n="initiative-abbrv">init</option>
-                                            <option value="casterlevel" data-i18n="caster-level">caster level</option>
-                                            <option value="spelldc_0" data-i18n="spell-dc-0">spell dc class 0</option>
-                                            <option value="spelldc_1" data-i18n="spell-dc-1">spell dc class 1</option>
-                                            <option value="spelldc_2" data-i18n="spell-dc-2">spell dc class 2</option>
-                                            <option value="size" class="option-header" data-i18n="size">size</option>
-                                            <option value="speed" class="option-header" data-i18n="speed">speed</option>
-                                            <option value="hptemp" class="option-header" data-i18n="temporary-hit-points-abbrv">hptemp</option>
-                                            <option value="saves" data-i18n="all-saves">saves</option>
-                                            <option value="fort" data-i18n="fortitude-abbrv">fort</option>
-                                            <option value="will" data-i18n="willpower-abbrv">will</option>
-                                            <option value="ref" data-i18n="reflex-abbrv">ref</option>
-                                            <option value="str" class="option-header" data-i18n="strength">str</option>
-                                            <option value="dex" class="option-header" data-i18n="dexterity">dex</option>
-                                            <option value="con" class="option-header" data-i18n="constitution">con</option>
-                                            <option value="int" class="option-header" data-i18n="intelligence">int</option>
-                                            <option value="wis" class="option-header" data-i18n="wisdom">wis</option>
-                                            <option value="cha" class="option-header" data-i18n="charisma">cha</option>
-                                            <option value="str_skills" data-i18n="strength-skills-abbrv">str_skills</option>
-                                            <option value="dex_skills" data-i18n="dexterity-skills-abbrv">dex_skills</option>
-                                            <option value="con_skills" data-i18n="constitution-skills-abbrv">con_skills</option>
-                                            <option value="int_skills" data-i18n="intelligence-skills-abbrv">int_skills</option>
-                                            <option value="wis_skills" data-i18n="wisdom-skills-abbrv">wis_skills</option>
-                                            <option value="cha_skills" data-i18n="charisma-skills-abbrv">cha_skills</option>
-                                            <option value="customa1" class="option-header">customa1</option>
-                                            <option value="customa2" class="option-header">customa2</option>
-                                            <option value="customa3" class="option-header">customa3</option>
-                                            <option value="customa10" class="option-header">customa10</option>
-                                            <option value="customa11" class="option-header">customa11</option>
-                                            <option value="customa12" class="option-header">customa12</option>
-                                            <option value="customa4">customa4|max</option>
-                                            <option value="customa5">customa5|max</option>
-                                            <option value="customa6">customa6|max</option>
-                                            <option value="customa7">customa7|max</option>
-                                            <option value="customa8">customa8|max</option>
-                                            <option value="customa9">customa9|max</option>
-                                        </select>
                                         <span data-i18n-title="bonus-or-penalty" data-i18n="bonus">Bonus</span>
                                     </label>
                                     <input type="checkbox" name="attr_b3_hide" class="nextitem2-hide noshow" value="1" />
@@ -706,71 +510,6 @@
                                 <input class="nextitem-show" type="checkbox" name="attr_b4-show" value="1" />
                                 <div class="linked-fields nextitem">
                                     <label class="small-label2 entry-med">
-                                        <select class="select-small" name="attr_b4_bonus" title="repeating_buff2_$X_b4_bonus">
-                                            <option value="" data-i18n="select-one-default">select one</option>
-                                            <option value="attack" class="option-header" data-i18n="attack">attack</option>
-                                            <option value="melee" class="option-header" data-i18n="melee-attack">melee attack</option>
-                                            <option value="ranged" class="option-header" data-i18n="ranged-attack">ranged attack</option>
-                                            <option value="grapple" class="option-header" data-i18n="combat-maneuver-bonus-abbrv">grapple</option>
-                                            <option value="crit_conf" class="option-header" data-i18n="critical-confirm">crit confirm</option>
-                                            <option value="kineticblast" class="option-header" data-i18n="kinetic-blast">Kinetic Blast</option>
-                                            <option value="melee2" class="option-header" data-i18n="melee2-attack">alt melee attack</option>
-                                            <option value="ranged2" class="option-header" data-i18n="ranged2-attack">alt ranged attack</option>
-                                            <option value="grapple2" class="option-header" data-i18n="combat-maneuver-bonus-abbrv2">alt grapple</option>
-                                            <option value="dmg" data-i18n="damage">damage</option>
-                                            <option value="dmg_melee" data-i18n="melee-damage">melee damage</option>
-                                            <option value="dmg_ranged" data-i18n="ranged-damage">rng damage</option>
-                                            <option value="dmg_kineticblast" data-i18n="kinetic-blast-damage-abbrv">Kinetic Blast</option>
-                                            <option value="dmg_melee2" data-i18n="melee2-damage">melee damage</option>
-                                            <option value="dmg_ranged2" data-i18n="ranged2-damage">rng damage</option>
-                                            <option value="dmg_power_attack" data-i18n="power-attack-damage">Power Attack Dmg</option>
-                                            <option value="ac" class="option-header" data-i18n="armor-class-abbrv">ac</option>
-                                            <option value="armor" class="option-header" data-i18n="armor">armor</option>
-                                            <option value="shield" class="option-header" data-i18n="shield">shield</option>
-                                            <option value="natural" class="option-header" data-i18n="natural-armor">natural</option>
-                                            <option value="touch" class="option-header" data-i18n="touch">touch</option>
-                                            <option value="grapple-dc" class="option-header" data-i18n="combat-maneuver-defense-abbrv">grapple-dc</option>
-                                            <option value="flatfooted" class="option-header" data-i18n="flat-footed">flatfooted</option>
-                                            <option value="check" data-i18n="ability-skill-checks">ability &amp; skill checks</option>
-                                            <option value="check_ability" data-i18n="ability-checks">ability checks</option>
-                                            <option value="check_skills" data-i18n="skill-checks">skill checks</option>
-                                            <option value="initiative" data-i18n="initiative-abbrv">init</option>
-                                            <option value="casterlevel" data-i18n="caster-level">caster level</option>
-                                            <option value="spelldc_0" data-i18n="spell-dc-0">spell dc class 0</option>
-                                            <option value="spelldc_1" data-i18n="spell-dc-1">spell dc class 1</option>
-                                            <option value="spelldc_2" data-i18n="spell-dc-2">spell dc class 2</option>
-                                            <option value="size" class="option-header" data-i18n="size">size</option>
-                                            <option value="speed" class="option-header" data-i18n="speed">speed</option>
-                                            <option value="hptemp" class="option-header" data-i18n="temporary-hit-points-abbrv">hptemp</option>
-                                            <option value="saves" data-i18n="all-saves">saves</option>
-                                            <option value="fort" data-i18n="fortitude-abbrv">fort</option>
-                                            <option value="will" data-i18n="willpower-abbrv">will</option>
-                                            <option value="ref" data-i18n="reflex-abbrv">ref</option>
-                                            <option value="str" class="option-header" data-i18n="strength">str</option>
-                                            <option value="dex" class="option-header" data-i18n="dexterity">dex</option>
-                                            <option value="con" class="option-header" data-i18n="constitution">con</option>
-                                            <option value="int" class="option-header" data-i18n="intelligence">int</option>
-                                            <option value="wis" class="option-header" data-i18n="wisdom">wis</option>
-                                            <option value="cha" class="option-header" data-i18n="charisma">cha</option>
-                                            <option value="str_skills" data-i18n="strength-skills-abbrv">str_skills</option>
-                                            <option value="dex_skills" data-i18n="dexterity-skills-abbrv">dex_skills</option>
-                                            <option value="con_skills" data-i18n="constitution-skills-abbrv">con_skills</option>
-                                            <option value="int_skills" data-i18n="intelligence-skills-abbrv">int_skills</option>
-                                            <option value="wis_skills" data-i18n="wisdom-skills-abbrv">wis_skills</option>
-                                            <option value="cha_skills" data-i18n="charisma-skills-abbrv">cha_skills</option>
-                                            <option value="customa1" class="option-header">customa1</option>
-                                            <option value="customa2" class="option-header">customa2</option>
-                                            <option value="customa3" class="option-header">customa3</option>
-                                            <option value="customa10" class="option-header">customa10</option>
-                                            <option value="customa11" class="option-header">customa11</option>
-                                            <option value="customa12" class="option-header">customa12</option>
-                                            <option value="customa4">customa4|max</option>
-                                            <option value="customa5">customa5|max</option>
-                                            <option value="customa6">customa6|max</option>
-                                            <option value="customa7">customa7|max</option>
-                                            <option value="customa8">customa8|max</option>
-                                            <option value="customa9">customa9|max</option>
-                                        </select>
                                         <span data-i18n-title="bonus-or-penalty" data-i18n="bonus">Bonus</span>
                                     </label>
                                     <input type="checkbox" name="attr_b4_hide" class="nextitem2-hide noshow" value="1" />
@@ -803,71 +542,6 @@
                                 <input class="nextitem-show" type="checkbox" name="attr_b5-show" value="1" />
                                 <div class="linked-fields nextitem">
                                     <label class="small-label2 entry-med">
-                                        <select class="select-small" name="attr_b5_bonus" title="repeating_buff2_$X_b5_bonus">
-                                            <option value="" data-i18n="select-one-default">select one</option>
-                                            <option value="attack" class="option-header" data-i18n="attack">attack</option>
-                                            <option value="melee" class="option-header" data-i18n="melee-attack">melee attack</option>
-                                            <option value="ranged" class="option-header" data-i18n="ranged-attack">ranged attack</option>
-                                            <option value="grapple" class="option-header" data-i18n="combat-maneuver-bonus-abbrv">grapple</option>
-                                            <option value="crit_conf" class="option-header" data-i18n="critical-confirm">crit confirm</option>
-                                            <option value="kineticblast" class="option-header" data-i18n="kinetic-blast">Kinetic Blast</option>
-                                            <option value="melee2" class="option-header" data-i18n="melee2-attack">alt melee attack</option>
-                                            <option value="ranged2" class="option-header" data-i18n="ranged2-attack">alt ranged attack</option>
-                                            <option value="grapple2" class="option-header" data-i18n="combat-maneuver-bonus-abbrv2">alt grapple</option>
-                                            <option value="dmg" data-i18n="damage">damage</option>
-                                            <option value="dmg_melee" data-i18n="melee-damage">melee damage</option>
-                                            <option value="dmg_ranged" data-i18n="ranged-damage">rng damage</option>
-                                            <option value="dmg_kineticblast" data-i18n="kinetic-blast-damage-abbrv">Kinetic Blast</option>
-                                            <option value="dmg_melee2" data-i18n="melee2-damage">melee damage</option>
-                                            <option value="dmg_ranged2" data-i18n="ranged2-damage">rng damage</option>
-                                            <option value="dmg_power_attack" data-i18n="power-attack-damage">Power Attack Dmg</option>
-                                            <option value="ac" class="option-header" data-i18n="armor-class-abbrv">ac</option>
-                                            <option value="armor" class="option-header" data-i18n="armor">armor</option>
-                                            <option value="shield" class="option-header" data-i18n="shield">shield</option>
-                                            <option value="natural" class="option-header" data-i18n="natural-armor">natural</option>
-                                            <option value="touch" class="option-header" data-i18n="touch">touch</option>
-                                            <option value="grapple-dc" class="option-header" data-i18n="combat-maneuver-defense-abbrv">grapple-dc</option>
-                                            <option value="flatfooted" class="option-header" data-i18n="flat-footed">flatfooted</option>
-                                            <option value="check" data-i18n="ability-skill-checks">ability &amp; skill checks</option>
-                                            <option value="check_ability" data-i18n="ability-checks">ability checks</option>
-                                            <option value="check_skills" data-i18n="skill-checks">skill checks</option>
-                                            <option value="initiative" data-i18n="initiative-abbrv">init</option>
-                                            <option value="casterlevel" data-i18n="caster-level">caster level</option>
-                                            <option value="spelldc_0" data-i18n="spell-dc-0">spell dc class 0</option>
-                                            <option value="spelldc_1" data-i18n="spell-dc-1">spell dc class 1</option>
-                                            <option value="spelldc_2" data-i18n="spell-dc-2">spell dc class 2</option>
-                                            <option value="size" class="option-header" data-i18n="size">size</option>
-                                            <option value="speed" class="option-header" data-i18n="speed">speed</option>
-                                            <option value="hptemp" class="option-header" data-i18n="temporary-hit-points-abbrv">hptemp</option>
-                                            <option value="saves" data-i18n="all-saves">saves</option>
-                                            <option value="fort" data-i18n="fortitude-abbrv">fort</option>
-                                            <option value="will" data-i18n="willpower-abbrv">will</option>
-                                            <option value="ref" data-i18n="reflex-abbrv">ref</option>
-                                            <option value="str" class="option-header" data-i18n="strength">str</option>
-                                            <option value="dex" class="option-header" data-i18n="dexterity">dex</option>
-                                            <option value="con" class="option-header" data-i18n="constitution">con</option>
-                                            <option value="int" class="option-header" data-i18n="intelligence">int</option>
-                                            <option value="wis" class="option-header" data-i18n="wisdom">wis</option>
-                                            <option value="cha" class="option-header" data-i18n="charisma">cha</option>
-                                            <option value="str_skills" data-i18n="strength-skills-abbrv">str_skills</option>
-                                            <option value="dex_skills" data-i18n="dexterity-skills-abbrv">dex_skills</option>
-                                            <option value="con_skills" data-i18n="constitution-skills-abbrv">con_skills</option>
-                                            <option value="int_skills" data-i18n="intelligence-skills-abbrv">int_skills</option>
-                                            <option value="wis_skills" data-i18n="wisdom-skills-abbrv">wis_skills</option>
-                                            <option value="cha_skills" data-i18n="charisma-skills-abbrv">cha_skills</option>
-                                            <option value="customa1" class="option-header">customa1</option>
-                                            <option value="customa2" class="option-header">customa2</option>
-                                            <option value="customa3" class="option-header">customa3</option>
-                                            <option value="customa10" class="option-header">customa10</option>
-                                            <option value="customa11" class="option-header">customa11</option>
-                                            <option value="customa12" class="option-header">customa12</option>
-                                            <option value="customa4">customa4|max</option>
-                                            <option value="customa5">customa5|max</option>
-                                            <option value="customa6">customa6|max</option>
-                                            <option value="customa7">customa7|max</option>
-                                            <option value="customa8">customa8|max</option>
-                                            <option value="customa9">customa9|max</option>
-                                        </select>
                                         <span data-i18n-title="bonus-or-penalty" data-i18n="bonus">Bonus</span>
                                     </label>
                                     <input type="checkbox" name="attr_b5_hide" class="nextitem2-hide noshow" value="1" />
@@ -899,71 +573,6 @@
                                 <input class="nextitem-show" type="checkbox" name="attr_b6-show" value="1" />
                                 <div class="linked-fields nextitem">
                                     <label class="small-label2 entry-med">
-                                        <select class="select-small" name="attr_b6_bonus" title="repeating_buff2_$X_b6_bonus">
-                                            <option value="" data-i18n="select-one-default">select one</option>
-                                            <option value="attack" class="option-header" data-i18n="attack">attack</option>
-                                            <option value="melee" class="option-header" data-i18n="melee-attack">melee attack</option>
-                                            <option value="ranged" class="option-header" data-i18n="ranged-attack">ranged attack</option>
-                                            <option value="grapple" class="option-header" data-i18n="combat-maneuver-bonus-abbrv">grapple</option>
-                                            <option value="crit_conf" class="option-header" data-i18n="critical-confirm">crit confirm</option>
-                                            <option value="kineticblast" class="option-header" data-i18n="kinetic-blast">Kinetic Blast</option>
-                                            <option value="melee2" class="option-header" data-i18n="melee2-attack">alt melee attack</option>
-                                            <option value="ranged2" class="option-header" data-i18n="ranged2-attack">alt ranged attack</option>
-                                            <option value="grapple2" class="option-header" data-i18n="combat-maneuver-bonus-abbrv2">alt grapple</option>
-                                            <option value="dmg" data-i18n="damage">damage</option>
-                                            <option value="dmg_melee" data-i18n="melee-damage">melee damage</option>
-                                            <option value="dmg_ranged" data-i18n="ranged-damage">rng damage</option>
-                                            <option value="dmg_kineticblast" data-i18n="kinetic-blast-damage-abbrv">Kinetic Blast</option>
-                                            <option value="dmg_melee2" data-i18n="melee2-damage">melee damage</option>
-                                            <option value="dmg_ranged2" data-i18n="ranged2-damage">rng damage</option>
-                                            <option value="dmg_power_attack" data-i18n="power-attack-damage">Power Attack Dmg</option>
-                                            <option value="ac" class="option-header" data-i18n="armor-class-abbrv">ac</option>
-                                            <option value="armor" class="option-header" data-i18n="armor">armor</option>
-                                            <option value="shield" class="option-header" data-i18n="shield">shield</option>
-                                            <option value="natural" class="option-header" data-i18n="natural-armor">natural</option>
-                                            <option value="touch" class="option-header" data-i18n="touch">touch</option>
-                                            <option value="grapple-dc" class="option-header" data-i18n="combat-maneuver-defense-abbrv">grapple-dc</option>
-                                            <option value="flatfooted" class="option-header" data-i18n="flat-footed">flatfooted</option>
-                                            <option value="check" data-i18n="ability-skill-checks">ability &amp; skill checks</option>
-                                            <option value="check_ability" data-i18n="ability-checks">ability checks</option>
-                                            <option value="check_skills" data-i18n="skill-checks">skill checks</option>
-                                            <option value="initiative" data-i18n="initiative-abbrv">init</option>
-                                            <option value="casterlevel" data-i18n="caster-level">caster level</option>
-                                            <option value="spelldc_0" data-i18n="spell-dc-0">spell dc class 0</option>
-                                            <option value="spelldc_1" data-i18n="spell-dc-1">spell dc class 1</option>
-                                            <option value="spelldc_2" data-i18n="spell-dc-2">spell dc class 2</option>
-                                            <option value="size" class="option-header" data-i18n="size">size</option>
-                                            <option value="speed" class="option-header" data-i18n="speed">speed</option>
-                                            <option value="hptemp" class="option-header" data-i18n="temporary-hit-points-abbrv">hptemp</option>
-                                            <option value="saves" data-i18n="all-saves">saves</option>
-                                            <option value="fort" data-i18n="fortitude-abbrv">fort</option>
-                                            <option value="will" data-i18n="willpower-abbrv">will</option>
-                                            <option value="ref" data-i18n="reflex-abbrv">ref</option>
-                                            <option value="str" class="option-header" data-i18n="strength">str</option>
-                                            <option value="dex" class="option-header" data-i18n="dexterity">dex</option>
-                                            <option value="con" class="option-header" data-i18n="constitution">con</option>
-                                            <option value="int" class="option-header" data-i18n="intelligence">int</option>
-                                            <option value="wis" class="option-header" data-i18n="wisdom">wis</option>
-                                            <option value="cha" class="option-header" data-i18n="charisma">cha</option>
-                                            <option value="str_skills" data-i18n="strength-skills-abbrv">str_skills</option>
-                                            <option value="dex_skills" data-i18n="dexterity-skills-abbrv">dex_skills</option>
-                                            <option value="con_skills" data-i18n="constitution-skills-abbrv">con_skills</option>
-                                            <option value="int_skills" data-i18n="intelligence-skills-abbrv">int_skills</option>
-                                            <option value="wis_skills" data-i18n="wisdom-skills-abbrv">wis_skills</option>
-                                            <option value="cha_skills" data-i18n="charisma-skills-abbrv">cha_skills</option>
-                                            <option value="customa1" class="option-header">customa1</option>
-                                            <option value="customa2" class="option-header">customa2</option>
-                                            <option value="customa3" class="option-header">customa3</option>
-                                            <option value="customa10" class="option-header">customa10</option>
-                                            <option value="customa11" class="option-header">customa11</option>
-                                            <option value="customa12" class="option-header">customa12</option>
-                                            <option value="customa4">customa4|max</option>
-                                            <option value="customa5">customa5|max</option>
-                                            <option value="customa6">customa6|max</option>
-                                            <option value="customa7">customa7|max</option>
-                                            <option value="customa8">customa8|max</option>
-                                            <option value="customa9">customa9|max</option>
-                                        </select>
                                         <span data-i18n-title="bonus-or-penalty" data-i18n="bonus">Bonus</span>
                                     </label>
                                     <input type="checkbox" name="attr_b6_hide" class="nextitem2-hide noshow" value="1" />
@@ -1155,11 +764,7 @@
                                 <label class="small-label2 entry-med highlight"><input class="macro-text-inline" type="text" name="attr_buff-flat-footed_macro-text" title="@{repeating_buff_$X_buff-flat-footed_macro-text}" placeholder="#/Equation" value="" data-i18n-placeholder="equation-macro-place" /><span class="super note-a" data-i18n="flat-footed-only-calculation-abbrv">Flat-Footed Calc</span></label>
                                 <label class="small-label2 number highlight"><input type="number" name="attr_buff-flat-footed" title="@{repeating_buff_$X_buff-flat-footed}" value="0" class="calc" readonly /><span class="nowrap-over" data-i18n="flat-footed-abbrv">Flat-Footed</span></label>
                             </div>
-                            <input class="nextitem-show" type="checkbox" name="attr_buff-Grapple-DC-show" value="1" />
                             <div class="linked-fields nextitem">
-                                <input type="checkbox" name="attr_buff-Grapple-DC_error" class="error-mshow" value="1" />
-                                <label class="small-label2 entry-med highlight"><input class="macro-text-inline" type="text" name="attr_buff-Grapple-DC_macro-text" title="@{repeating_buff_$X_buff-Grapple-DC_macro-text}" placeholder="#/Equation" value="" data-i18n-placeholder="equation-macro-place" /><span class="super note-a" data-i18n="combat-maneuver-defense-calculation-abbrv">Grapple-DC Calc</span></label>
-                                <label class="small-label2 number highlight"><input type="number" name="attr_buff-Grapple-DC" title="@{repeating_buff_$X_buff-Grapple-DC}" value="0" class="calc" readonly /><span class="nowrap-over" data-i18n="combat-maneuver-defense-abbrv">Grapple-DC</span></label>
                             </div>
 
                             <input class="nextitem-show" type="checkbox" name="attr_buff-Melee-show" value="1" />
@@ -1296,7 +901,6 @@
                                             <span data-i18n-title="buff-armor-class-title" data-i18n-aria-label="buff-armor-class-title"><span data-i18n="armor-class-abbrv">AC</span>:<input type="checkbox" title="@{repeating_buff_$X_buff-AC-show}" name="attr_buff-AC-show" value="1" /></span>
                                             <span data-i18n-title="buff-touch-title" data-i18n-aria-label="buff-touch-title"><span data-i18n="touch-armor-class-abbrv">Touch AC</span>:<input type="checkbox" title="@{repeating_buff_$X_buff-Touch-show}" name="attr_buff-Touch-show" value="1" /></span>
                                             <span data-i18n-title="buff-flat-footed-title" data-i18n-aria-label="buff-flat-footed-title"><span data-i18n="flat-footed-abbrv">AC</span>:<input type="checkbox" title="@{repeating_buff_$X_buff-flat-footed-show}" name="attr_buff-flat-footed-show" value="1" /></span>
-                                            <span data-i18n-title="buff-grapple-dc-title" data-i18n-aria-label="buff-grapple-dc-title"><span data-i18n="combat-maneuver-defense-abbrv">Grapple-DC</span>:<input type="checkbox" title="@{repeating_buff_$X_buff-Grapple-DC-show}" name="attr_buff-Grapple-DC-show" value="1" /></span>
                                             <span data-i18n-title="buff-deflection-title" data-i18n-aria-label="buff-deflection-title"><span data-i18n="deflection">Deflection</span>:<input type="checkbox" title="@{repeating_buff_$X_buff-deflection-show}" name="attr_buff-deflection-show" value="1" /></span>
                                             <span data-i18n-title="buff-dodge-title" data-i18n-aria-label="buff-dodge-title"><span data-i18n="dodge">Dodge</span>:<input type="checkbox" title="@{repeating_buff_$X_buff-dodge-show}" name="attr_buff-dodge-show" value="1" /></span>
                                         </div>
@@ -1356,7 +960,7 @@
                 <input type="hidden" name="attr_allcustom_macro" value="" />
                 <input type="hidden" name="attr_ability_checks_macro" value="&{template:pf_block} @{toggle_accessible_flag} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{header_image=@{header_image-pf_block-check}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{name=^{ability-checks}}} {{row01=^{ability-scores}}} {{row02=[^{strength-abbrv}](~@{character_id}|STR-Check) [^{dexterity-abbrv}](~@{character_id}|DEX-Check) [^{constitution-abbrv}](~@{character_id}|CON-Check) [^{intelligence-abbrv}](~@{character_id}|INT-Check) [^{wisdom-abbrv}](~@{character_id}|WIS-Check) [^{charisma-abbrv}](~@{character_id}|CHA-Check)}} {{row03=^{initiative}}} {{row04=[^{initiative-abbrv-caps}](~@{character_id}|Roll-for-initiative)}}" />
                 <input type="hidden" name="attr_defenses-macro" value="&{template:pf_block} @{toggle_accessible_flag} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{header_image=@{header_image-pf_defense}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{name=^{defenses}}} {{buttons=[^{fortitude-abbrv}](~@{character_id}|Fort-Save) [^{reflex-abbrv}](~@{character_id}|Ref-Save) [^{willpower-abbrv}](~@{character_id}|Will-Save) [^{all-saves}](~@{character_id}|All-Saves) [^{defense-statistics-abbrv}](~@{character_id}|defense-stats)}}" />
-                <input type="hidden" name="attr_defense-stats-macro-text" value="&{template:pf_defense} @{toggle_accessible_flag} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{header_image=@{header_image-pf_defense}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{name=^{defense-statistics}}} {{showdefenses=1}} {{showsaves=1}} {{showspecialdefenses=1}} {{ac=@{ac}}} {{touch=@{touch}}} {{flat_footed=@{flat-footed}}} @{var_armor_notes} {{grapple-dc=@{grapple-dc}}} @{var_grappleDC_notes} {{grappleDC_ff=@{ff-grapple-dc}}} {{fort=@{fort}}} {{ref=@{ref}}} {{will=@{will}}} {{spellfail=@{spell-fail}}} @{var_save_notes} {{buff_note=@{buff_save_notes}}} {{condition_note=@{condition_save_notes}}} {{condition_note=@{condition_save_notes}}} @{var_dr_notes} @{var_resistances_notes} @{var_immunities_notes} @{var_weaknesses_notes} @{var_sr0_notes} @{var_defensive-abilities_notes} @{var_armor_notes} @{var_defense_notes} {{buff_note=@{buff_defense_notes}}} {{condition_note=@{condition_defense_notes}}}" />
+                <input type="hidden" name="attr_defense-stats-macro-text" value="&{template:pf_defense} @{toggle_accessible_flag} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{header_image=@{header_image-pf_defense}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{name=^{defense-statistics}}} {{showdefenses=1}} {{showsaves=1}} {{showspecialdefenses=1}} {{ac=@{ac}}} {{touch=@{touch}}} {{flat_footed=@{flat-footed}}} @{var_armor_notes} } } {{fort=@{fort}}} {{ref=@{ref}}} {{will=@{will}}} {{spellfail=@{spell-fail}}} @{var_save_notes} {{buff_note=@{buff_save_notes}}} {{condition_note=@{condition_save_notes}}} {{condition_note=@{condition_save_notes}}} @{var_dr_notes} @{var_resistances_notes} @{var_immunities_notes} @{var_weaknesses_notes} @{var_sr0_notes} @{var_defensive-abilities_notes} @{var_armor_notes} @{var_defense_notes} {{buff_note=@{buff_defense_notes}}} {{condition_note=@{condition_defense_notes}}}" />
                 <input type="hidden" name="attr_attacks-macro" value="&{template:pf_block} @{toggle_attack_accessible} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{header_image=@{header_image-pf_attack-melee}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{attacks}}} @{attacks_header_macro} {{description=^{none-available} }}" />
                 <input type="hidden" name="attr_attacks_header_macro" value="{{row01= **^{base-attacks}** }} {{row02=[^{melee}](~@{character_id}|Melee-Attack-Roll) [^{ranged}](~@{character_id}|Ranged-Attack-Roll) [^{combat-maneuver-bonus-abbrv}](~@{character_id}|Grapple-Check) [^{melee2}](~@{character_id}|Melee2-Attack-Roll) [^{ranged2}](~@{character_id}|Ranged2-Attack-Roll) [^{combat-maneuver-bonus-abbrv2}](~@{character_id}|Grapple2-Check) }}" />
                 <input type="hidden" name="attr_skills-macro" value="&{template:pf_generic} @{toggle_accessible_flag} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{header_image=@{header_image-pf_generic-skill}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{skills} }} {{ [^{appraise}](~@{character_id}|Appraise-check) [^{balance}](~@{character_id}|Balance-check) [^{bluff}](~@{character_id}|Bluff-check) [^{climb}](~@{character_id}|Climb-check) [^{concentration}](~@{character_id}|Concentration-check) [^{decipher-script}](~@{character_id}|Decipher-Script-check) [^{diplomacy}](~@{character_id}|Diplomacy-check) [^{disable-device}](~@{character_id}|Disable-Device-check) [^{disguise}](~@{character_id}|Disguise-check) [^{escape-artist}](~@{character_id}|Escape-Artist-check) [^{forgery}](~@{character_id}|Forgery-check) [^{gather-information}](~@{character_id}|Gather-Information-check) [^{handle-animal}](~@{character_id}|Handle-Animal-check) [^{heal}](~@{character_id}|Heal-check) [^{hide}](~@{character_id}|Hide-check) [^{intimidate}](~@{character_id}|Intimidate-check) [^{jump}](~@{character_id}|Jump-check) [^{listen}](~@{character_id}|Listen-check) [^{move-silently}](~@{character_id}|Move-Silently-check) [^{open-lock}](~@{character_id}|Open-Lock-check) [^{ride}](~@{character_id}|Ride-check) [^{search}](~@{character_id}|Search-check) [^{sense-motive}](~@{character_id}|Sense-Motive-check) [^{sleight-of-hand}](~@{character_id}|Sleight-of-Hand-check) [^{speak-language}](~@{character_id}|Speak-Language-check) [^{spellcraft}](~@{character_id}|Spellcraft-check) [^{spot}](~@{character_id}|Spot-check) [^{survival}](~@{character_id}|Survival-check) [^{swim}](~@{character_id}|Swim-check) [^{tumble}](~@{character_id}|Tumble-check) [^{use-magic-device}](~@{character_id}|Use-Magic-Device-check) [^{use-rope}](~@{character_id}|Use-Rope-check) [^{craft}](~@{character_id}|craft_skills_buttons_macro) [^{knowledge}](~@{character_id}|knowledge_skills_buttons_macro) [^{misc-skill}](~@{character_id}|misc-skill_skills_buttons_macro) [^{perform}](~@{character_id}|perform_skills_buttons_macro) [^{profession}](~@{character_id}|profession_skills_buttons_macro) [^{knowledge-arcana}](~@{character_id}|Knowledge-Arcana-check) [^{knowledge-architecture-engineering}](~@{character_id}|Knowledge-Architecture-Engineering-check) [^{knowledge-dungeoneering}](~@{character_id}|Knowledge-Dungeoneering-check) [^{knowledge-geography}](~@{character_id}|Knowledge-Geography-check) [^{knowledge-history}](~@{character_id}|Knowledge-History-check) [^{knowledge-local}](~@{character_id}|Knowledge-Local-check) [^{knowledge-nature}](~@{character_id}|Knowledge-Nature-check) [^{knowledge-nobility-royalty}](~@{character_id}|Knowledge-Nobility-Royalty-check) [^{knowledge-planes}](~@{character_id}|Knowledge-Planes-check) [^{knowledge-religion}](~@{character_id}|Knowledge-Religion-check) }}" />
@@ -1504,7 +1108,6 @@
                     <label class="small-label2 autoexpand"><input title="@{occupation}" type="text" name="attr_occupation" data-i18n-placeholder="details-occupation" /><span data-i18n="occupation">Occupation</span><span name="attr_occupation" class="autoexpand"></span></label>
                     <label class="small-label2 autoexpand"><input data-i18n-title="vision-title" data-i18n-aria-label="vision-title" type="text" name="attr_vision" data-i18n-placeholder="vision-details" /><span data-i18n="vision-senses">Vision and Senses</span><span name="attr_vision" class="autoexpand"></span></label>
                     <label class="small-label2 autoexpand"><input title="@{languages}" type="text" name="attr_languages" value="" data-i18n-placeholder="details-languages" class="entry-wide" /><span data-i18n="languages">Languages</span><span name="attr_languages" class="autoexpand"></span></label>
-                    <input title="@{Grapple-DC-size}" type="hidden" name="attr_Grapple-DC-size" value="0">
                     <input title="@{size_skill_double}" type="hidden" name="attr_size_skill_double" value="0">
                     <span class="cheat"></span>
                     <label class="small-label2 wide-textareaparent"><textarea class="inline-textarea" title="@{character_description}" type="text" name="attr_character_description" data-i18n-placeholder="description"></textarea><span data-i18n="description">Description</span></label>
@@ -2387,7 +1990,6 @@
                     <input type="hidden" name="attr_var_armor_notes" value="{{armor_notes=@{Armor-notes}}}" disabled />
                     <input type="hidden" name="attr_var_save_notes" value="{{save_notes=@{Save-notes}}}" disabled />
                     <input type="hidden" name="attr_var_ability_notes" value="{{ability_notes=@{ability-notes}}}" disabled />
-                    <input type="hidden" name="attr_var_grappleDC_notes" value="{{grappleDC_notes=@{grapple-dc-notes}}}" disabled />
                     <input type="hidden" name="attr_var_defense_notes" value="{{defense_notes=@{defense-notes}}}" disabled />
                 </div>
                 <div class="cheat"></div>
@@ -2531,149 +2133,8 @@
                     </div>
                     <div class="table defense-table narrow-numbers">
                         <div class="table-group-head">
-                            <div class="table-row">
-                                <span class="table-header" style="width:10%;" data-i18n="combat-maneuver-defense-abbrv">Grapple-DC</span>
-                                <span class="table-header" data-i18n="total">Total</span>
-                                <span class="table-header" style="width:3.25em;min-width:3.25em;"></span>
-                                <span class="table-header">
-                                    <input name="attr_hd_not_bab" type="checkbox" value="1" class="sect-show sect-show-inverse noshow" role="presentation" data-i18n-aria-label="hd-not-bab-title" aria-label="if checked use total HD not Bab for Grapple-DC" />
-                                    <span class="sect-inverse" data-i18n="base-attack-bonus-abbrv">BAB</span>
-                                    <span class="sect" data-i18n="hit-dice-abbrv">HD</span>
-                                </span>
-                                <span class="table-header ability-column"><span data-i18n="ability">Ability</span> 1</span>
-                                <span class="table-header" data-i18n="modifier-abbrv">Mod</span>
-                                <span class="table-header ability-column"><span data-i18n="ability">Ability</span> 2</span>
-                                <span class="table-header" data-i18n="modifier-abbrv">Mod</span>
-                                <span class="table-header" data-i18n="size">Size</span>
-                                <span class="table-header" data-i18n="dodge">Dodge</span>
-                                <span class="table-header" style="width:4em;"></span>
-                                <span class="table-header" data-i18n="deflect">Deflect</span>
-                                <span class="table-header entry-10p-shrink extra-sect"><span class="super note-a" data-i18n="miscellaneous-abbrv">Misc</span></span>
-                                <span class="table-header" data-i18n="buff">Buff</span>
-                                <span class="table-header" data-i18n="condition-abbrv" style="padding-right:0.5em">Cond</span>
-                            </div>
                         </div>
                         <div class="table-group">
-                            <div class="table-row">
-                                <span class="table-row-name" data-i18n="combat-maneuver-defense-abbrv" data-i18n-title="combat-maneuver-defense-abbrv" data-i18n-aria-label="combat-maneuver-defense-abbrv">Grapple-DC</span>
-                                <span class="table-cell"><input title="@{Grapple-DC}" type="number" name="attr_Grapple-DC" value="10" class="calc bigger-total" readonly /></span>
-                                <span class="table-cell"><span style="font-weight:bold">=&nbsp;10&nbsp;+</span></span>
-                                <span class="table-cell">
-                                    <input name="attr_hd_not_bab" type="checkbox" value="1" class="sect-show sect-show-inverse noshow" role="presentation" data-i18n-aria-label="hd-not-bab-title" />
-                                    <input class="sect-inverse calc" title="@{bab}" type="number" name="attr_bab" value="0" readonly />
-                                    <input class="sect calc" title="@{level}" type="number" name="attr_level" value="0" readonly />
-                                </span>
-                                <span class="table-cell ability-column">
-                                    <select title="@{Grapple-DC-ability1}" name="attr_Grapple-DC-ability1" class="select-small">
-                                        <option value="STR-mod" data-i18n="strength-abbrv-default" selected>&#8226;STR</option>
-                                        <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
-                                        <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
-                                        <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
-                                        <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
-                                        <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
-                                    </select>
-                                </span>
-                                <span class="table-cell"><input title="@{Grapple-DC-STR}" type="number" name="attr_Grapple-DC-STR" value="0" class="calc" readonly /></span>
-                                <span class="table-cell ability-column">
-                                    <input type="checkbox" value="1" name="attr_unlock_def_ability" class="sect-show sect-show-inverse noshow" />
-                                    <select title="@{AC-ability}" name="attr_AC-ability" class="select-small sect-inverse">
-                                        <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
-                                        <option value="DEX-mod" data-i18n="dexterity-abbrv-default" selected>&#8226;DEX</option>
-                                        <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
-                                        <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
-                                        <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
-                                        <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
-                                    </select>
-                                    <select title="@{Grapple-DC-ability2}" name="attr_Grapple-DC-ability2" class="select-small sect" style="display:none;">
-                                        <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
-                                        <option value="DEX-mod" data-i18n="dexterity-abbrv-default" selected>&#8226;DEX</option>
-                                        <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
-                                        <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
-                                        <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
-                                        <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
-                                    </select>
-                                </span>
-                                <input type="hidden" name="attr_Grapple-DC-DEX" value="0">
-                                <input type="checkbox" name="attr_nodex-toggle" class="warn-mshow" value="1" />
-                                <input type="checkbox" name="attr_maxdex-toggle" class="warn-show" value="1" />
-                                <span class="table-cell">
-                                    <input type="checkbox" value="1" name="attr_unlock_def_ability" class="sect-show sect-show-inverse noshow" />
-                                    <input title="@{AC-ability-mod}" type="number" name="attr_AC-ability-display" value="0" class="calc sect" readonly />
-                                    <input title="@{Grapple-DC-DEX}" type="number" name="attr_Grapple-DC-DEX-display" value="0" class="calc sect-inverse" style="display:none;" readonly />
-                                </span>
-                                <span class="table-cell"><input title="@{Grapple-DC-size}" type="number" name="attr_Grapple-DC-size" value="0" class="calc" readonly /></span>
-                                <span class="table-cell highlight"><input title="@{AC-dodge}" type="number" name="attr_AC-dodge" value="0" class="calc" readonly /></span>
-                                <span class="table-cell"></span>
-                                <span class="table-cell"><input title="@{AC-deflect}" type="number" name="attr_AC-deflect" value="0" class="calc" readonly /></span>
-                                <span class="table-cell linked-tablecell extra-sect right">
-                                    <input type="checkbox" name="attr_Grapple-DC-misc-mod_error" value="1" class="error-mshow" />
-                                    <input class="macro-text-inline skill-macro-text linked-cellfield highlight float-right" title="@{Grapple-DC-misc}" type="text" name="attr_Grapple-DC-misc" data-i18n-placeholder="equation-macro-place" placeholder="#/Equation" />
-                                    <input title="@{Grapple-DC-misc-mod}" type="number" name="attr_Grapple-DC-misc-mod" value="0" class="narrow-numbers calc" readonly />
-                                </span>
-                                <span class="table-cell"><input title="@{buffsumGrappleDC}" type="number" name="attr_buffsumGrappleDC" value="0" class="calc" readonly /></span>
-                                <span class="table-cell"><input title="@{Grapple-DC-penalty}" type="number" name="attr_Grapple-DC-penalty" class="calc" readonly value="0" max="0"></span>
-                            </div>
-                            <div class="table-row" style="display:none;">
-                                <span class="table-row-name" title="Flat-Footed Combat Maneuver Defense" data-i18n="flat-footed-combat-maneuver-defense-abbrv">FF Grapple-DC</span>
-                                <span class="table-cell"><input title="@{FF-Grapple-DC}" type="number" name="attr_FF-Grapple-DC" value="10" class="calc bigger-total" readonly /></span>
-                                <span class="table-cell"><span style="font-weight:bold">=&nbsp;10&nbsp;+</span></span>
-                                <span class="table-cell">
-                                    <input name="attr_hd_not_bab" type="checkbox" value="1" class="sect-show sect-show-inverse noshow" role="presentation" data-i18n-aria-label="hd-not-bab-title" />
-                                    <input class="sect-inverse calc" title="@{bab}" type="number" name="attr_bab" value="0" readonly />
-                                    <input class="sect calc" title="@{level}" type="number" name="attr_level" value="0" readonly />
-                                </span>
-                                <span class="table-cell ability-column">
-                                    <select title="@{Grapple-DC-ability1}" name="attr_Grapple-DC-ability1" class="select-small">
-                                        <option value="STR-mod" data-i18n="strength-abbrv-default" selected>&#8226;STR</option>
-                                        <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
-                                        <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
-                                        <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
-                                        <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
-                                        <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
-                                    </select>
-                                </span>
-                                <span class="table-cell"><input title="@{Grapple-DC-STR}" type="number" name="attr_Grapple-DC-STR" value="0" class="calc" readonly /></span>
-                                <span class="table-cell ability-column">
-                                    <input type="checkbox" value="1" name="attr_unlock_def_ability" class="sect-show sect-show-inverse noshow" />
-                                    <input type="checkbox" value="1" name="attr_uncanny_dodge" class="nextitem-show noshow" />
-                                    <select title="@{AC-ability}" name="attr_AC-ability" class="select-small sect-inverse nextitem">
-                                        <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
-                                        <option value="DEX-mod" data-i18n="dexterity-abbrv-default" selected>&#8226;DEX</option>
-                                        <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
-                                        <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
-                                        <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
-                                        <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
-                                    </select>
-                                    <select title="@{Grapple-DC-ability}" name="attr_Grapple-DC-ability" class="select-small sect">
-                                        <option value="0" data-i18n="none-default" selected>&#8226;None</option>
-                                        <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
-                                        <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
-                                        <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
-                                        <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
-                                        <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
-                                        <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
-                                    </select>
-                                </span>
-                                <input type="hidden" name="attr_FF-Grapple-DC-DEX" value="0" />
-                                <input type="checkbox" name="attr_nodex-toggle" class="warn-mshow" value="1">
-                                <input type="checkbox" name="attr_maxdex-toggle" class="warn-show" value="1">
-                                <span class="table-cell">
-                                    <input type="checkbox" value="1" name="attr_unlock_def_ability" class="sect-show sect-show-inverse noshow" />
-                                    <input type="checkbox" value="1" name="attr_uncanny_dodge" class="nextitem-show noshow" />
-                                    <input title="@{AC-ability-mod}" type="number" name="attr_AC-ability-display" value="0" class="calc sect nextitem" readonly />
-                                    <input title="@{FF-Grapple-DC-DEX}" type="number" name="attr_FF-Grapple-DC-DEX-display" value="0" class="calc sect-inverse" readonly />
-                                </span>
-                                <span class="table-cell"><input title="@{Grapple-DC-size}" type="number" name="attr_Grapple-DC-size" value="0" class="calc" readonly /></span>
-                                <span class="table-cell highlight">
-                                    <input name="attr_uncanny_dodge" type="checkbox" value="1" class="nextitem-show noshow" />
-                                    <input title="@{AC-dodge}" type="number" name="attr_AC-dodge" value="0" class="nextitem calc" readonly />
-                                </span>
-                                <span class="table-cell"></span>
-                                <span class="table-cell"><input title="@{AC-deflect}" type="number" name="attr_AC-deflect" value="0" class="calc" readonly /></span>
-                                <span class="table-cell right extra-sect"><input title="@{Grapple-DC-misc-mod}" type="number" name="attr_Grapple-DC-misc-mod" value="0" class="calc" readonly /></span>
-                                <span class="table-cell"><input title="@{buffsumFFGrappleDC}" type="number" name="attr_buffsumFFGrappleDC" value="0" class="calc" readonly /></span>
-                                <span class="table-cell"><input title="@{Grapple-DC-penalty}" type="number" name="attr_Grapple-DC-penalty" class="calc" readonly value="0"></span>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -2813,7 +2274,6 @@
                         <span class="table-name secondary-table-name" data-i18n="defense-notes">Defense Notes</span>
                         <div class="table-group-head">
                             <span class="table-header show-readonly" data-i18n="armor-notes">Armor Notes</span>
-                            <span class="table-header show-readonly" data-i18n="combat-maneuver-defense-notes">Grapple-DC Notes</span>
                             <span class="table-header show-readonly" data-i18n="defense-notes">Defense Notes</span>
                         </div>
                         <div class="table-row">
@@ -2821,13 +2281,6 @@
                                 <div class="table">
                                     <div class="table-row">
                                         <span class="table-cell left notes-cell"><textarea class="notes" title="@{Armor-notes}" name="attr_Armor-notes" data-i18n-placeholder="armor-notes-place"></textarea></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="table-cell notes-cell">
-                                <div class="table">
-                                    <div class="table-row">
-                                        <span class="table-cell left notes-cell"><textarea class="notes" title="@{grapple-dc-notes}" name="attr_Grapple-DC-notes" data-i18n-placeholder="combat-maneuver-notes-place"></textarea></span>
                                     </div>
                                 </div>
                             </div>
@@ -3099,117 +2552,7 @@
                                     <textarea class="skill-macro-text" name="attr_Ranged2-Attack-macro" title="@{Ranged2-Attack-macro}">&{template:pf_attack} @{toggle_attack_accessible} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{header_image=@{header_image-pf_attack-ranged}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{ranged2-attack}}} {{check=[[ 1d20 + [[ @{attk-ranged2} + @{toggle_global_attack_macro_insert} + @{toggle_global_ranged_macro_insert} ]] ]]}} {{description=@{attk_ranged2_desc}}} {{buff_note=@{buff_attack_notes}}} {{condition_note=@{condition_attack_notes}}}</textarea>
                                 </details>
                             </div>
-                            <div class="table-row">
-                                <span class="table-cell">
-                                    <input type="checkbox" class="sect-show sect-show-inverse noshow" name="attr_is_npc" value="1" role="presentation" />
-                                    <button class="text-button sect-inverse" type="roll" title="%{selected|Grapple-Check}" name="roll_CMB-Check" value="@{PC-whisper} @{Grapple-Check-macro}"> <span data-i18n="combat-maneuver-bonus-abbrv">Grapple</span></button>
-                                    <button class="text-button sect" type="roll" title="%{selected|npc-Grapple-Check}" name="roll_npc-Grapple-Check" value="@{NPC-whisper} @{Grapple-Check-macro}"> <span data-i18n="combat-maneuver-bonus-abbrv">Grapple</span></button>
-                                </span>
-                                <span class="table-cell"><input title="@{Grapple}" type="number" name="attr_Grapple" value="0" class="calc bigger-total" readonly /></span>
-                                <span class="divider">=</span>
-                                <span class="table-cell linked-tablecell-short">
-                                    <select name="attr_grapple_bab" class="linked-cellfield extra-sect" title="@{grapple_bab}">
-                                        <option value="bab" selected data-i18n="base-attack-bonus-abbrv">BAB</option>
-                                        <option value="level" data-i18n="full-caster-level-abbrv">Lvl/HD</option>
-                                        <option value="class-0-level" data-i18n="1-ordinal-class-level">1st Class Lvl</option>
-                                        <option value="class-1-level" data-i18n="2-ordinal-class-level">2nd Class Lvl</option>
-                                        <option value="class-2-level" data-i18n="3-ordinal-class-level">3rd Class Lvl</option>
-                                        <option value="class-3-level" data-i18n="4-ordinal-class-level">4th Class Lvl</option>
-                                        <option value="class-4-level" data-i18n="5-ordinal-class-level">5th Class Lvl</option>
-                                        <option value="class-5-level" data-i18n="6-ordinal-class-level">6th Class Lvl</option>
-                                        <option value="npc-hd-num" data-i18n="race-hd-only">HD only</option>
-                                    </select>
-                                    <input title="@{grapple_bab-mod}" type="number" name="attr_grapple_bab-mod" value="0" class="calc narrow-numbers" readonly />
-                                </span>
-                                <span class="divider">+</span>
-                                <span class="table-cell ability-column">
-                                    <select title="@{Grapple-ability}" name="attr_Grapple-ability" class="select-small">
-                                        <option value="0" data-i18n="none">None</option>
-                                        <option value="STR-mod" data-i18n="strength-abbrv-default" selected>&#8226;STR</option>
-                                        <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
-                                        <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
-                                        <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
-                                        <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
-                                        <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
-                                    </select>
-                                </span>
-                                <span class="table-cell left"><input title="@{Grapple-ability-mod}" type="number" name="attr_Grapple-ability-mod" value="0" class="calc narrow-numbers" readonly /></span>
-                                <span class="divider">+</span>
-                                <span class="table-cell"><input title="@{Grapple-DC-size}" type="number" name="attr_Grapple-DC-size" value="0" class="calc" readonly /></span>
-                                <span class="divider extra-sect">+</span>
-                                <span class="table-cell linked-tablecell extra-sect">
-                                    <input type="checkbox" name="attr_attk-Grapple-misc-mod_error" class="error-mshow" value="1" />
-                                    <input type="text" class="macro-text-inline linked-cellfield highlight" title="@{attk-Grapple-misc}" name="attr_attk-Grapple-misc" placeholder="#/Equation" data-i18n-placeholder="equation-macro-place" />
-                                    <input type="number" name="attr_attk-Grapple-misc-mod" title="@{attk-Grapple-misc-mod}" value="0" class="calc narrow-numbers highlight" readonly />
-                                </span>
-                                <span class="divider">+</span>
-                                <span class="table-cell"><input title="@{grapple_buffs}" name="attr_grapple_buffs" type="text" value="(@{buff_Grapple-total}+@{buff_attack-total})" class="number calc" disabled /></span>
-                                <span class="divider">+</span>
-                                <span class="table-cell"><input title="@{attk-penalty}" type="number" name="attr_attk-penalty" value="0" class="calc" readonly /></span>
-                                <span class="table-cell hide-readonly left-border"><input title="@{attk_grapple_crit_conf}" type="number" name="attr_attk_grapple_crit_conf" value="0" /></span>
-                                <span class="table-cell hide-readonly"><input title="@{buff_crit_conf-total}" type="text" name="attr_buff_crit_conf-total" value="0" class="number calc" readonly /></span>
-                                <span class="table-cell hide-readonly"><input title="@{attk_grapple_desc}" type="text" name="attr_attk_grapple_desc" value="" /></span>
-                                <details class="table-cell extra-sect">
-                                    <summary class="hide-readonly">...</summary>
-                                    <textarea class="skill-macro-text" name="attr_Grapple-Check-macro" title="@{Grapple-Check-macro}">&{template:pf_attack} @{toggle_attack_accessible} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{header_image=@{header_image-pf_attack-grapple}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{combat-maneuver-bonus-abbrv}}} {{check=[[ 1d20 + [[ @{Grapple} + @{toggle_global_attack_macro_insert} + @{toggle_global_grapple_macro_insert} ]] ]]}} {{description=@{attk_grapple_desc}}} {{buff_note=@{buff_attack_notes}}} {{condition_note=@{condition_attack_notes}}}</textarea>
-                                </details>
-                            </div>
                             <input type="checkbox" class="showarrow sect3-show expand-arrow expand3" name="attr_grapple_2_show" value="1" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd"><span class="showsect"></span>
-                            <div class="table-row sect3">
-                                <span class="table-cell">
-                                    <input type="checkbox" class="sect-show sect-show-inverse noshow" name="attr_is_npc" value="1" role="presentation" />
-                                    <button class="text-button sect-inverse" type="roll" title="%{selected|Grapple2-Check}" name="roll_CMB2-Check" value="@{PC-whisper} @{Grapple2-Check-macro}"> <span data-i18n="combat-maneuver-bonus-abbrv2">Alt Grapple</span></button>
-                                    <button class="text-button sect" type="roll" title="%{selected|npc-Grapple2-Check}" name="roll_npc-Grapple2-Check" value="@{NPC-whisper} @{Grapple2-Check-macro}"> <span data-i18n="combat-maneuver-bonus-abbrv2">Alt Grapple</span></button>
-                                </span>
-                                <span class="table-cell"><input title="@{Grapple2}" type="number" name="attr_Grapple2" value="0" class="calc bigger-total" readonly /></span>
-                                <span class="divider">=</span>
-                                <span class="table-cell linked-tablecell-short">
-                                    <select name="attr_grapple2_bab" class="linked-cellfield extra-sect" title="@{grapple2_bab}">
-                                        <option value="bab" selected data-i18n="base-attack-bonus-abbrv">BAB</option>
-                                        <option value="level" data-i18n="full-caster-level-abbrv">Lvl/HD</option>
-                                        <option value="class-0-level" data-i18n="1-ordinal-class-level">1st Class Lvl</option>
-                                        <option value="class-1-level" data-i18n="2-ordinal-class-level">2nd Class Lvl</option>
-                                        <option value="class-2-level" data-i18n="3-ordinal-class-level">3rd Class Lvl</option>
-                                        <option value="class-3-level" data-i18n="4-ordinal-class-level">4th Class Lvl</option>
-                                        <option value="class-4-level" data-i18n="5-ordinal-class-level">5th Class Lvl</option>
-                                        <option value="class-5-level" data-i18n="6-ordinal-class-level">6th Class Lvl</option>
-                                        <option value="npc-hd-num" data-i18n="race-hd-only">HD only</option>
-                                    </select>
-                                    <input title="@{grapple2_bab-mod}" type="number" name="attr_grapple2_bab-mod" value="0" class="calc narrow-numbers" readonly />
-                                </span>
-                                <span class="divider">+</span>
-                                <span class="table-cell ability-column">
-                                    <select title="@{Grapple2-ability}" name="attr_Grapple2-ability" class="select-small">
-                                        <option value="0" data-i18n="none-default" selected>&#8226;None</option>
-                                        <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
-                                        <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
-                                        <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
-                                        <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
-                                        <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
-                                        <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
-                                    </select>
-                                </span>
-                                <span class="table-cell left"><input title="@{Grapple2-ability-mod}" type="number" name="attr_Grapple2-ability-mod" value="0" class="calc narrow-numbers" readonly /></span>
-                                <span class="divider">+</span>
-                                <span class="table-cell"><input title="@{Grapple-DC-size}" type="number" name="attr_Grapple-DC-size" value="0" class="calc" readonly /></span>
-                                <span class="divider extra-sect">+</span>
-                                <span class="table-cell linked-tablecell extra-sect">
-                                    <input type="checkbox" name="attr_attk-Grapple2-misc-mod_error" class="error-mshow" value="1" />
-                                    <input type="text" class="macro-text-inline linked-cellfield highlight" title="@{attk-Grapple2-misc}" name="attr_attk-Grapple2-misc" placeholder="#/Equation" data-i18n-placeholder="equation-macro-place" />
-                                    <input type="number" name="attr_attk-Grapple2-misc-mod" title="@{attk-Grapple2-misc-mod}" value="0" class="calc narrow-numbers highlight" readonly />
-                                </span>
-                                <span class="divider">+</span>
-                                <span class="table-cell"><input title="@{grapple_buffs}" name="attr_grapple_buffs" type="text" value="(@{buff_Grapple-total}+@{buff_attack-total})" class="number calc" disabled /></span>
-                                <span class="divider">+</span>
-                                <span class="table-cell"><input title="@{attk-penalty}" type="number" name="attr_attk-penalty" value="0" class="calc" readonly /></span>
-                                <span class="table-cell hide-readonly left-border"><input title="@{attk_grapple2_crit_conf}" type="number" name="attr_attk_grapple2_crit_conf" value="0" /></span>
-                                <span class="table-cell hide-readonly"><input title="@{buff_crit_conf-total}" type="text" name="attr_buff_crit_conf-total" value="0" class="number calc" readonly /></span>
-                                <span class="table-cell hide-readonly"><input title="@{attk_grapple2_desc}" type="text" name="attr_attk_grapple2_desc" value="" data-i18n-placeholder="alternate-ability-grapple-desc" /></span>
-                                <details class="table-cell extra-sect">
-                                    <summary class="hide-readonly">...</summary>
-                                    <textarea class="skill-macro-text" name="attr_Grapple2-Check-macro" title="@{Grapple2-Check-macro}">&{template:pf_attack} @{toggle_attack_accessible} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{header_image=@{header_image-pf_attack-grapple}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{combat-maneuver-bonus-abbrv2}}} {{check=[[ 1d20 + [[ @{Grapple2} + @{toggle_global_attack_macro_insert} + @{toggle_global_grapple_macro_insert} ]] ]]}} {{description=@{attk_grapple2_desc}}} {{buff_note=@{buff_attack_notes}}} {{condition_note=@{condition_attack_notes}}}</textarea>
-                                </details>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -3454,7 +2797,6 @@
                                         <option value="touch" data-i18n="touch">Touch</option>
                                         <option value="ff" data-i18n="flat-footed-armor-class-abbrv">FF</option>
                                         <option value="fft" data-i18n="flat-footed-touch-abbrv">FF Touch</option>
-                                        <option value="grapple-dc" data-i18n="combat-maneuver-defense-abbrv">Grapple-DC</option>
                                         <option value="grapple" data-i18n="opposed-combat-maneuver-bonus-abbrv">Opposed Grapple</option>
                                         <option value="other" data-i18n="other">Other</option>
                                     </select>
@@ -9835,9 +9177,6 @@
                                 <span name="attr_grapple_compendium" class="autoexpand"></span>
                             </label>
                             <label class="small-label2 autoexpand">
-                                <input type="text" name="attr_grappleDC_compendium" accept="Grapple-DC" value="" />
-                                <span data-i18n="combat-maneuver-defense-abbrv">Grapple-DC</span>
-                                <span name="attr_grappleDC_compendium" class="autoexpand"></span>
                             </label>
                             <div class="cheat"></div>
                             <label class="small-label2 wide-textareaparent">
@@ -10342,7 +9681,6 @@
                                             <option value="touch" data-i18n="touch">Touch</option>
                                             <option value="ff" data-i18n="flat-footed-armor-class-abbrv">FF</option>
                                             <option value="fft" data-i18n="flat-footed-touch-abbrv">FF Touch</option>
-                                            <option value="grapple-dc" data-i18n="combat-maneuver-defense-abbrv">Grapple-DC</option>
                                             <option value="grapple" data-i18n="opposed-combat-maneuver-bonus-abbrv">Opposed Grapple</option>
                                             <option value="other" data-i18n="other">Other</option>
                                         </select>
@@ -11217,21 +10555,14 @@
                                 <input class="highlight macro-text-inline" title="@{attk-Grapple-misc}" type="text" name="attr_attk-Grapple-misc" value="" data-i18n-placeholder="equation-macro-place" placeholder="#/Equation" />
                                 <span class="super note-a"></span>
                             </span>
-                            <input type="checkbox" name="attr_Grapple-DC-misc-mod_error" value="1" class="error-mshow">
                             <span class="small-label2 highlight">
-                                <span data-i18n="combat-maneuver-defense-abbrv">Grapple-DC</span>
-                                <input class="calc" title="@{Grapple-DC}" type="number" name="attr_Grapple-DC" value="10" readonly />
                             </span>
                             <span class="small-label2 entry-med highlight">
-                                <input title="@{Grapple-DC-misc}" type="text" class="macro-text-inline" name="attr_Grapple-DC-misc" value="" data-i18n-placeholder="equation-macro-place" placeholder="#/Equation" />
                                 <span class="super note-a"></span>
                             </span>
                             <span class="small-label2 entry-long">
                                 <label class="small-label2 autoexpand">
-                                    <input title="@{grapple-dc-notes}" type="text" name="attr_Grapple-DC-notes" data-i18n-placeholder="combat-maneuver-defense-notes-place" />
-                                    <span style="min-width: 6em;" class="autoexpand" name="attr_Grapple-DC-notes"></span>
                                 </label>
-                                <span data-i18n="combat-maneuver-defense-notes">Grapple-DC Notes</span>
                             </span>
                         </div>
                         <div class="npc-statblock-row">
@@ -12900,22 +12231,6 @@
                     </span>
                 </div>
                 <div class="table-row">
-                    <span class="table-config-row-name" data-i18n="defenses">Defenses</span>
-                    <label class="table-cell">
-                        <input type="checkbox" title="@{uncanny_dodge}" name="attr_uncanny_dodge" value="1" class="selectedlabel-check" />
-                        <span data-i18n-title="uncanny-dodge-title" data-i18n-aria-label="uncanny-dodge-title" data-i18n="uncanny-dodge-desc">Do not lose DEX when Flat footed</span>
-                    </label>
-                    <label class="table-cell">
-                        <input type="checkbox" title="@{hd_not_bab}" name="attr_hd_not_bab" value="1" class="selectedlabel-check" />
-                        <span data-i18n="hd-not-bab">Use HD instead of BAB for Grapple-DC</span>
-                    </label>
-                    <span class="table-config-row-name">&nbsp;</span>
-                    <label class="table-cell">
-                        <input type="checkbox" title="@{unlock_def_ability}" name="attr_unlock_def_ability" value="1" class="selectedlabel-check" />
-                        <span data-i18n-title="unlock-defense-dropdowns-title" data-i18n-aria-label="unlock-defense-dropdowns-title" data-i18n="unlock-defense-dropdowns">Allow AC and Grapple-DC to use different ability scores</span>
-                    </label>
-                </div>
-                <div class="table-row">
                     <span class="table-config-row-name" data-i18n="advanced">Advanced</span>
                     <label class="table-cell">
                         <input type="checkbox" title="@{use_advanced_options}" name="attr_use_advanced_options" value="1" class="selectedlabel-check" />
@@ -13184,11 +12499,11 @@
                     <span class="table-cell" style="vertical-align:top;">
                         <button type="roll" value="@{pf_defense_example}" name="roll_pf_defense_example" title="Display pf_defense example"></button>
                         <span data-i18n="config-roll-template-pf_defense">
-                            <b data-i18n="defense-roll-template">Defense Roll Template </b>(pf_defense)<br>Used for Saving Throws. (<b>note:</b> @{macro_options} is used by the sheet to enable the toggling of notes related to defense and contains the properties for @{dr_notes}, @{resistances_notes}, @{immunities_notes}, @{weaknesses_notes}, @{sr_notes}, @{armor_notes}, @{save_notes}, @{Grapple-DC-notes}, and @{defense-notes}.)
+                            <b data-i18n="defense-roll-template">Defense Roll Template </b>(pf_defense)<br>Used for Saving Throws. (<b>note:</b> @{macro_options} is used by the sheet to enable the toggling of notes related to defense and contains the properties for @{dr_notes}, @{resistances_notes}, @{immunities_notes}, @{weaknesses_notes}, @{sr_notes}, @{armor_notes}, @{save_notes}, and @{defense-notes}.)
                         </span>
                     </span><br>
                     <span class="table-cell" style="width:50%;">
-                        <textarea name="attr_pf_defense_example" class="macro-text-inline" title="pf_defense macro" style="height:100%;">@{PC-whisper} &{template:pf_defense} @{toggle_accessible_flag} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{header_image=@{header_image-pf_defense}}} {{name=pf_defense}} {{name_link=www.url.com}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle=subtitle}} {{check=[[ 1d20 ]]}} {{dr_notes=dr_notes}} {{resistances_notes=resistance_notes}} {{immunities_notes=immunities_notes}} {{weaknesses_notes=weaknesses_notes}} {{sr0_notes=sr0_notes}} {{armor_notes=armor_notes}} {{save_notes=save_notes}} {{grappleDC_notes=grappleDC_notes}} {{defense_notes=defense_notes}} {{buff_note=@{buff_save_notes}}} {{condition_note=@{condition_save_notes}}} {{condition_note=@{condition_save_notes}}} {{=just some text}} {{description=descriptive text will span both columns and wrap as needed.}} {{foo=foo}}</textarea><br>
+                        <textarea name="attr_pf_defense_example" class="macro-text-inline" title="pf_defense macro" style="height:100%;">@{PC-whisper} &{template:pf_defense} @{toggle_accessible_flag} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{header_image=@{header_image-pf_defense}}} {{name=pf_defense}} {{name_link=www.url.com}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle=subtitle}} {{check=[[ 1d20 ]]}} {{dr_notes=dr_notes}} {{resistances_notes=resistance_notes}} {{immunities_notes=immunities_notes}} {{weaknesses_notes=weaknesses_notes}} {{sr0_notes=sr0_notes}} {{armor_notes=armor_notes}} {{save_notes=save_notes}} {{defense_notes=defense_notes}} {{buff_note=@{buff_save_notes}}} {{condition_note=@{condition_save_notes}}} {{condition_note=@{condition_save_notes}}} {{=just some text}} {{description=descriptive text will span both columns and wrap as needed.}} {{foo=foo}}</textarea><br>
                     </span>
                 </span>
             </div>
@@ -13883,7 +13198,7 @@
                             {{^no_attack_roll}}{{#attack}}
                                     <div class="sheet-roll-row">
                                         <div class="sheet-roll-cell sheet-atk">**{{^attack1name}}<span data-i18n="attack">Attack</span>{{/attack1name}}{{#attack1name}}{{attack1name}}{{/attack1name}}**</div>
-                                        <div class="sheet-roll-cell sheet-left">{{attack}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                        <div class="sheet-roll-cell sheet-left">{{attack}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                     </div>
                                 {{/attack}}{{/no_attack_roll}}
                             {{^no_damage}}{{#damage}}
@@ -13911,7 +13226,7 @@
                                     {{#crit_confirm}}
                                         <div class="sheet-roll-row sheet-crit-row">
                                             <div class="sheet-roll-cell sheet-confirm">**<span data-i18n="critical-confirm">Crit Confirm</span>**</div>
-                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                         </div>
                                     {{/crit_confirm}}
                                     {{^no_damage}}{{#crit_damage}}
@@ -13942,7 +13257,7 @@
                             {{^no_attack_roll}}{{#attack2}}
                                     <div class="sheet-roll-row">
                                         <div class="sheet-roll-cell sheet-atk">**{{^attack2name}}<span data-i18n="attack-2-ordinal">2nd attack</span>{{/attack2name}}{{#attack2name}}{{attack2name}}{{/attack2name}}**</div>
-                                        <div class="sheet-roll-cell sheet-left">{{attack2}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                        <div class="sheet-roll-cell sheet-left">{{attack2}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                     </div>
                                 {{/attack2}}{{/no_attack_roll}}
                             {{^no_damage}}{{#damage2}}
@@ -13970,7 +13285,7 @@
                                     {{#crit_confirm2}}
                                         <div class="sheet-roll-row sheet-crit-row">
                                             <div class="sheet-roll-cell sheet-confirm">**<span data-i18n="critical-confirm">Crit Confirm</span>**</div>
-                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm2}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm2}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                         </div>
                                     {{/crit_confirm2}}
                                     {{^no_damage}}{{#crit_damage2}}
@@ -14001,7 +13316,7 @@
                             {{^no_attack_roll}}{{#attack3}}
                                     <div class="sheet-roll-row">
                                         <div class="sheet-roll-cell sheet-atk">**{{^attack3name}}<span data-i18n="attack-3-ordinal">3nd attack</span>{{/attack3name}}{{#attack3name}}{{attack3name}}{{/attack3name}}**</div>
-                                        <div class="sheet-roll-cell">{{attack3}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                        <div class="sheet-roll-cell">{{attack3}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                     </div>
                                 {{/attack3}}{{/no_attack_roll}}
                             {{^no_damage}}{{#damage3}}
@@ -14029,7 +13344,7 @@
                                     {{#crit_confirm3}}
                                         <div class="sheet-roll-row sheet-crit-row">
                                             <div class="sheet-roll-cell sheet-confirm">**<span data-i18n="critical-confirm">Crit Confirm</span>**</div>
-                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm3}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm3}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                         </div>
                                     {{/crit_confirm3}}
                                     {{^no_damage}}{{#crit_damage3}}
@@ -14060,7 +13375,7 @@
                             {{^no_attack_roll}}{{#attack4}}
                                     <div class="sheet-roll-row">
                                         <div class="sheet-roll-cell sheet-atk">**{{^attack4name}}<span data-i18n="attack-4-ordinal">4nd attack</span>{{/attack4name}}{{#attack4name}}{{attack4name}}{{/attack4name}}**</div>
-                                        <div class="sheet-roll-cell">{{attack4}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                        <div class="sheet-roll-cell">{{attack4}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                     </div>
                                 {{/attack4}}{{/no_attack_roll}}
                             {{^no_damage}}{{#damage4}}
@@ -14088,7 +13403,7 @@
                                     {{#crit_confirm4}}
                                         <div class="sheet-roll-row sheet-crit-row">
                                             <div class="sheet-roll-cell sheet-confirm">**<span data-i18n="critical-confirm">Crit Confirm</span>**</div>
-                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm4}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm4}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                         </div>
                                     {{/crit_confirm4}}
                                     {{^no_damage}}{{#crit_damage4}}
@@ -14119,7 +13434,7 @@
                             {{^no_attack_roll}}{{#attack5}}
                                     <div class="sheet-roll-row">
                                         <div class="sheet-roll-cell sheet-atk">**{{^attack5name}}<span data-i18n="attack-5-ordinal">5nd attack</span>{{/attack5name}}{{#attack5name}}{{attack5name}}{{/attack5name}}**</div>
-                                        <div class="sheet-roll-cell">{{attack5}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                        <div class="sheet-roll-cell">{{attack5}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                     </div>
                                 {{/attack5}}{{/no_attack_roll}}
                             {{^no_damage}}{{#damage5}}
@@ -14147,7 +13462,7 @@
                                     {{#crit_confirm5}}
                                         <div class="sheet-roll-row sheet-crit-row">
                                             <div class="sheet-roll-cell sheet-confirm">**<span data-i18n="critical-confirm">Crit Confirm</span>**</div>
-                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm5}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm5}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                         </div>
                                     {{/crit_confirm5}}
                                     {{^no_damage}}{{#crit_damage5}}
@@ -14178,7 +13493,7 @@
                             {{^no_attack_roll}}{{#attack6}}
                                     <div class="sheet-roll-row">
                                         <div class="sheet-roll-cell sheet-atk">**{{^attack6name}}<span data-i18n="attack-6-ordinal">6nd attack</span>{{/attack6name}}{{#attack6name}}{{attack6name}}{{/attack6name}}**</div>
-                                        <div class="sheet-roll-cell">{{attack6}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                        <div class="sheet-roll-cell">{{attack6}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                     </div>
                                 {{/attack6}}{{/no_attack_roll}}
                             {{^no_damage}}{{#damage6}}
@@ -14206,7 +13521,7 @@
                                     {{#crit_confirm6}}
                                         <div class="sheet-roll-row sheet-crit-row">
                                             <div class="sheet-roll-cell sheet-confirm">**<span data-i18n="critical-confirm">Crit Confirm</span>**</div>
-                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm6}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm6}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                         </div>
                                     {{/crit_confirm6}}
                                     {{^no_damage}}{{#crit_damage6}}
@@ -14237,7 +13552,7 @@
                             {{^no_attack_roll}}{{#attack7}}
                                     <div class="sheet-roll-row">
                                         <div class="sheet-roll-cell sheet-atk">**{{^attack7name}}<span data-i18n="attack-7-ordinal">7nd attack</span>{{/attack7name}}{{#attack7name}}{{attack7name}}{{/attack7name}}**</div>
-                                        <div class="sheet-roll-cell">{{attack7}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                        <div class="sheet-roll-cell">{{attack7}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                     </div>
                                 {{/attack7}}{{/no_attack_roll}}
                             {{^no_damage}}{{#damage7}}
@@ -14265,7 +13580,7 @@
                                     {{#crit_confirm7}}
                                         <div class="sheet-roll-row sheet-crit-row">
                                             <div class="sheet-roll-cell sheet-confirm">**<span data-i18n="critical-confirm">Crit Confirm</span>**</div>
-                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm7}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm7}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                         </div>
                                     {{/crit_confirm7}}
                                     {{^no_damage}}{{#crit_damage7}}
@@ -14296,7 +13611,7 @@
                             {{^no_attack_roll}}{{#attack8}}
                                     <div class="sheet-roll-row">
                                         <div class="sheet-roll-cell sheet-atk">**{{^attack8name}}<span data-i18n="attack-8-ordinal">8nd attack</span>{{/attack8name}}{{#attack8name}}{{attack8name}}{{/attack8name}}**</div>
-                                        <div class="sheet-roll-cell">{{attack8}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                        <div class="sheet-roll-cell">{{attack8}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                     </div>
                                 {{/attack8}}{{/no_attack_roll}}
                             {{^no_damage}}{{#damage8}}
@@ -14324,7 +13639,7 @@
                                     {{#crit_confirm8}}
                                         <div class="sheet-roll-row sheet-crit-row">
                                             <div class="sheet-roll-cell sheet-confirm">**<span data-i18n="critical-confirm">Crit Confirm</span>**</div>
-                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm8}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm8}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                         </div>
                                     {{/crit_confirm8}}
                                     {{^no_damage}}{{#crit_damage8}}
@@ -14355,7 +13670,7 @@
                             {{^no_attack_roll}}{{#attack9}}
                                     <div class="sheet-roll-row">
                                         <div class="sheet-roll-cell sheet-atk">**{{^attack9name}}<span data-i18n="attack-9-ordinal">9nd attack</span>{{/attack9name}}{{#attack9name}}{{attack9name}}{{/attack9name}}**</div>
-                                        <div class="sheet-roll-cell">{{attack9}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                        <div class="sheet-roll-cell">{{attack9}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                     </div>
                                 {{/attack9}}{{/no_attack_roll}}
                             {{^no_damage}}{{#damage9}}
@@ -14383,7 +13698,7 @@
                                     {{#crit_confirm9}}
                                         <div class="sheet-roll-row sheet-crit-row">
                                             <div class="sheet-roll-cell sheet-confirm">**<span data-i18n="critical-confirm">Crit Confirm</span>**</div>
-                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm9}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</div>
+                                            <div class="sheet-roll-cell sheet-left">{{crit_confirm9}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</div>
                                         </div>
                                     {{/crit_confirm9}}
                                     {{^no_damage}}{{#crit_damage9}}
@@ -14612,92 +13927,92 @@
                     {{#subtitle}}
                         <h4 class="sheet-subtitle">{{subtitle}}</h4>
                     {{/subtitle}}
-                    {{^no_attack_roll}}{{#attack}}<label class="sheet-atksbkg sheet-atk">{{^attack1name}}<span data-i18n="attack">Attack</span>{{/attack1name}}{{#attack1name}}<span class="sheet-atk">{{attack1name}}</span>{{/attack1name}}<span class="sheet-right">{{attack}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/attack}}{{/no_attack_roll}}
+                    {{^no_attack_roll}}{{#attack}}<label class="sheet-atksbkg sheet-atk">{{^attack1name}}<span data-i18n="attack">Attack</span>{{/attack1name}}{{#attack1name}}<span class="sheet-atk">{{attack1name}}</span>{{/attack1name}}<span class="sheet-right">{{attack}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/attack}}{{/no_attack_roll}}
                     {{^no_damage}}{{#damage}}<label class="sheet-atksbkg sheet-dmg"><span data-i18n="damage">Damage</span>{{#type}}<span data-i18n-title="damage-type">- {{type}}</span>{{/type}}<span class="sheet-right">{{^attack}}+{{/attack}}{{damage}}</span></label>{{/damage}}{{/no_damage}}
                     {{#precision_dmg1}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg1_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg1_type}}</span>{{/precision_dmg1_type}}{{^precision_dmg1_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg1_type}}:<span class="sheet-right">{{precision_dmg1}}</span></label>{{/precision_dmg1}}
                     {{#precision_dmg2}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg2_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg2_type}}</span>{{/precision_dmg2_type}}{{^precision_dmg2_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg2_type}}:<span class="sheet-right">{{precision_dmg2}}</span></label>{{/precision_dmg2}}
                     {{^no_attack_roll}}{{#rollWasCrit() attack}}
-                            {{#crit_confirm}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm}}
+                            {{#crit_confirm}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm}}
                             {{^no_damage}}{{#crit_damage}}<label class="sheet-atksbkg sheet-crit-dmg"><span data-i18n="critical-damage">Crit Damage</span>:<span class="sheet-right">+{{crit_damage}}</span></label>{{/crit_damage}}{{/no_damage}}
                             {{#critical_dmg1}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg1_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg1_type}}</span>{{/critical_dmg1_type}}{{^critical_dmg1_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg1_type}}:<span class="sheet-right">+{{critical_dmg1}}</span></label>{{/critical_dmg1}}
                             {{#critical_dmg2}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg2_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg2_type}}</span>{{/critical_dmg2_type}}{{^critical_dmg2_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg2_type}}:<span class="sheet-right">+{{critical_dmg2}}</span></label>{{/critical_dmg2}}
                         {{/rollWasCrit() attack}}{{/no_attack_roll}}
-                    {{^no_attack_roll}}{{#attack2}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack2name}}<span data-i18n="attack-2-ordinal">2nd attack</span>{{/attack2name}}{{#attack2name}}<span class="sheet-atk">{{attack2name}}</span>{{/attack2name}}<span class="sheet-right">{{^attack2}}+{{/attack2}}{{attack2}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/attack2}}{{/no_attack_roll}}
+                    {{^no_attack_roll}}{{#attack2}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack2name}}<span data-i18n="attack-2-ordinal">2nd attack</span>{{/attack2name}}{{#attack2name}}<span class="sheet-atk">{{attack2name}}</span>{{/attack2name}}<span class="sheet-right">{{^attack2}}+{{/attack2}}{{attack2}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/attack2}}{{/no_attack_roll}}
                     {{^no_damage}}{{#damage2}}<label class="sheet-atksbkg sheet-dmg"><span data-i18n="damage">Damage</span>{{#type2}}<span data-i18n-title="damage-type">- {{type2}}</span>{{/type2}}<span class="sheet-right">{{damage2}}</span></label>{{/damage2}}{{/no_damage}}
                     {{#precision_dmg21}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg1_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg1_type}}</span>{{/precision_dmg1_type}}{{^precision_dmg1_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg1_type}}:<span class="sheet-right">{{precision_dmg21}}</span></label>{{/precision_dmg21}}
                     {{#precision_dmg22}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg2_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg2_type}}</span>{{/precision_dmg2_type}}{{^precision_dmg2_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg2_type}}:<span class="sheet-right">{{precision_dmg22}}</span></label>{{/precision_dmg22}}
                     {{^no_attack_roll}}{{#rollWasCrit() attack2}}
-                            {{#crit_confirm2}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm2}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm2}}
+                            {{#crit_confirm2}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm2}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm2}}
                             {{^no_damage}}{{#crit_damage2}}<label class="sheet-atksbkg sheet-crit-dmg"><span data-i18n="critical-damage">Crit Damage</span>:<span class="sheet-right">+{{crit_damage2}}</span></label>{{/crit_damage2}}{{/no_damage}}
                             {{#critical_dmg21}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg1_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg1_type}}</span>{{/critical_dmg1_type}}{{^critical_dmg1_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg1_type}}:<span class="sheet-right">+{{critical_dmg21}}</span></label>{{/critical_dmg21}}
                             {{#critical_dmg22}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg2_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg2_type}}</span>{{/critical_dmg2_type}}{{^critical_dmg2_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg2_type}}:<span class="sheet-right">+{{critical_dmg22}}</span></label>{{/critical_dmg22}}
                         {{/rollWasCrit() attack2}}{{/no_attack_roll}}
-                    {{^no_attack_roll}}{{#attack3}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack3name}}<span data-i18n="attack-3-ordinal">3rd attack</span>{{/attack3name}}{{#attack3name}}<span class="sheet-atk">{{attack3name}}</span>{{/attack3name}}<span class="sheet-right">{{^attack3}}+{{/attack3}}{{attack3}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/attack3}}{{/no_attack_roll}}
+                    {{^no_attack_roll}}{{#attack3}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack3name}}<span data-i18n="attack-3-ordinal">3rd attack</span>{{/attack3name}}{{#attack3name}}<span class="sheet-atk">{{attack3name}}</span>{{/attack3name}}<span class="sheet-right">{{^attack3}}+{{/attack3}}{{attack3}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/attack3}}{{/no_attack_roll}}
                     {{^no_damage}}{{#damage3}}<label class="sheet-atksbkg sheet-dmg"><span data-i18n="damage">Damage</span>{{#type3}}<span data-i18n-title="damage-type">- {{type3}}</span>{{/type3}}<span class="sheet-right">{{damage3}}</span></label>{{/damage3}}{{/no_damage}}
                     {{#precision_dmg31}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg1_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg1_type}}</span>{{/precision_dmg1_type}}{{^precision_dmg1_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg1_type}}:<span class="sheet-right">{{precision_dmg31}}</span></label>{{/precision_dmg31}}
                     {{#precision_dmg32}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg2_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg2_type}}</span>{{/precision_dmg2_type}}{{^precision_dmg2_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg2_type}}:<span class="sheet-right">{{precision_dmg32}}</span></label>{{/precision_dmg32}}
                     {{^no_attack_roll}}{{#rollWasCrit() attack3}}
-                            {{#crit_confirm3}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm3}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm3}}
+                            {{#crit_confirm3}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm3}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm3}}
                             {{^no_damage}}{{#crit_damage3}}<label class="sheet-atksbkg sheet-crit-dmg"><span data-i18n="critical-damage">Crit Damage</span>:<span class="sheet-right">+{{crit_damage3}}</span></label>{{/crit_damage3}}{{/no_damage}}
                             {{#critical_dmg31}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg1_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg1_type}}</span>{{/critical_dmg1_type}}{{^critical_dmg1_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg1_type}}:<span class="sheet-right">+{{critical_dmg31}}</span></label>{{/critical_dmg31}}
                             {{#critical_dmg32}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg2_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg2_type}}</span>{{/critical_dmg2_type}}{{^critical_dmg2_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg2_type}}:<span class="sheet-right">+{{critical_dmg32}}</span></label>{{/critical_dmg32}}
                         {{/rollWasCrit() attack3}}{{/no_attack_roll}}
-                    {{^no_attack_roll}}{{#attack4}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack4name}}<span data-i18n="attack-4-ordinal">4rd attack</span>{{/attack4name}}{{#attack4name}}<span class="sheet-atk">{{attack4name}}</span>{{/attack4name}}<span class="sheet-right">{{^attack4}}+{{/attack4}}{{attack4}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/attack4}}{{/no_attack_roll}}
+                    {{^no_attack_roll}}{{#attack4}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack4name}}<span data-i18n="attack-4-ordinal">4rd attack</span>{{/attack4name}}{{#attack4name}}<span class="sheet-atk">{{attack4name}}</span>{{/attack4name}}<span class="sheet-right">{{^attack4}}+{{/attack4}}{{attack4}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/attack4}}{{/no_attack_roll}}
                     {{^no_damage}}{{#damage4}}<label class="sheet-atksbkg sheet-dmg"><span data-i18n="damage">Damage</span>{{#type4}}<span data-i18n-title="damage-type">- {{type4}}</span>{{/type4}}<span class="sheet-right">{{damage4}}</span></label>{{/damage4}}{{/no_damage}}
                     {{#precision_dmg41}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg1_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg1_type}}</span>{{/precision_dmg1_type}}{{^precision_dmg1_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg1_type}}:<span class="sheet-right">{{precision_dmg41}}</span></label>{{/precision_dmg41}}
                     {{#precision_dmg42}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg2_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg2_type}}</span>{{/precision_dmg2_type}}{{^precision_dmg2_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg2_type}}:<span class="sheet-right">{{precision_dmg42}}</span></label>{{/precision_dmg42}}
                     {{^no_attack_roll}}{{#rollWasCrit() attack4}}
-                            {{#crit_confirm4}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm4}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm4}}
+                            {{#crit_confirm4}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm4}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm4}}
                             {{^no_damage}}{{#crit_damage4}}<label class="sheet-atksbkg sheet-crit-dmg"><span data-i18n="critical-damage">Crit Damage</span>:<span class="sheet-right">+{{crit_damage4}}</span></label>{{/crit_damage4}}{{/no_damage}}
                             {{#critical_dmg41}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg1_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg1_type}}</span>{{/critical_dmg1_type}}{{^critical_dmg1_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg1_type}}:<span class="sheet-right">+{{critical_dmg41}}</span></label>{{/critical_dmg41}}
                             {{#critical_dmg42}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg2_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg2_type}}</span>{{/critical_dmg2_type}}{{^critical_dmg2_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg2_type}}:<span class="sheet-right">+{{critical_dmg42}}</span></label>{{/critical_dmg42}}
                         {{/rollWasCrit() attack4}}{{/no_attack_roll}}
-                    {{^no_attack_roll}}{{#attack5}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack5name}}<span data-i18n="attack-5-ordinal">5rd attack</span>{{/attack5name}}{{#attack5name}}<span class="sheet-atk">{{attack5name}}</span>{{/attack5name}}<span class="sheet-right">{{^attack5}}+{{/attack5}}{{attack5}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/attack5}}{{/no_attack_roll}}
+                    {{^no_attack_roll}}{{#attack5}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack5name}}<span data-i18n="attack-5-ordinal">5rd attack</span>{{/attack5name}}{{#attack5name}}<span class="sheet-atk">{{attack5name}}</span>{{/attack5name}}<span class="sheet-right">{{^attack5}}+{{/attack5}}{{attack5}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/attack5}}{{/no_attack_roll}}
                     {{^no_damage}}{{#damage5}}<label class="sheet-atksbkg sheet-dmg"><span data-i18n="damage">Damage</span>{{#type5}}<span data-i18n-title="damage-type">- {{type5}}</span>{{/type5}}<span class="sheet-right">{{damage5}}</span></label>{{/damage5}}{{/no_damage}}
                     {{#precision_dmg51}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg1_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg1_type}}</span>{{/precision_dmg1_type}}{{^precision_dmg1_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg1_type}}:<span class="sheet-right">{{precision_dmg51}}</span></label>{{/precision_dmg51}}
                     {{#precision_dmg52}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg2_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg2_type}}</span>{{/precision_dmg2_type}}{{^precision_dmg2_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg2_type}}:<span class="sheet-right">{{precision_dmg52}}</span></label>{{/precision_dmg52}}
                     {{^no_attack_roll}}{{#rollWasCrit() attack5}}
-                            {{#crit_confirm5}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm5}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm5}}
+                            {{#crit_confirm5}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm5}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm5}}
                             {{^no_damage}}{{#crit_damage5}}<label class="sheet-atksbkg sheet-crit-dmg"><span data-i18n="critical-damage">Crit Damage</span>:<span class="sheet-right">+{{crit_damage5}}</span></label>{{/crit_damage5}}{{/no_damage}}
                             {{#critical_dmg51}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg1_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg1_type}}</span>{{/critical_dmg1_type}}{{^critical_dmg1_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg1_type}}:<span class="sheet-right">+{{critical_dmg51}}</span></label>{{/critical_dmg51}}
                             {{#critical_dmg52}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg2_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg2_type}}</span>{{/critical_dmg2_type}}{{^critical_dmg2_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg2_type}}:<span class="sheet-right">+{{critical_dmg52}}</span></label>{{/critical_dmg52}}
                         {{/rollWasCrit() attack5}}{{/no_attack_roll}}
-                    {{^no_attack_roll}}{{#attack6}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack6name}}<span data-i18n="attack-6-ordinal">6rd attack</span>{{/attack6name}}{{#attack6name}}<span class="sheet-atk">{{attack6name}}</span>{{/attack6name}}<span class="sheet-right">{{^attack6}}+{{/attack6}}{{attack6}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/attack6}}{{/no_attack_roll}}
+                    {{^no_attack_roll}}{{#attack6}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack6name}}<span data-i18n="attack-6-ordinal">6rd attack</span>{{/attack6name}}{{#attack6name}}<span class="sheet-atk">{{attack6name}}</span>{{/attack6name}}<span class="sheet-right">{{^attack6}}+{{/attack6}}{{attack6}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/attack6}}{{/no_attack_roll}}
                     {{^no_damage}}{{#damage6}}<label class="sheet-atksbkg sheet-dmg"><span data-i18n="damage">Damage</span>{{#type6}}<span data-i18n-title="damage-type">- {{type6}}</span>{{/type6}}<span class="sheet-right">{{damage6}}</span></label>{{/damage6}}{{/no_damage}}
                     {{#precision_dmg61}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg1_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg1_type}}</span>{{/precision_dmg1_type}}{{^precision_dmg1_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg1_type}}:<span class="sheet-right">{{precision_dmg61}}</span></label>{{/precision_dmg61}}
                     {{#precision_dmg62}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg2_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg2_type}}</span>{{/precision_dmg2_type}}{{^precision_dmg2_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg2_type}}:<span class="sheet-right">{{precision_dmg62}}</span></label>{{/precision_dmg62}}
                     {{^no_attack_roll}}{{#rollWasCrit() attack6}}
-                            {{#crit_confirm6}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm6}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm6}}
+                            {{#crit_confirm6}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm6}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm6}}
                             {{^no_damage}}{{#crit_damage6}}<label class="sheet-atksbkg sheet-crit-dmg"><span data-i18n="critical-damage">Crit Damage</span>:<span class="sheet-right">+{{crit_damage6}}</span></label>{{/crit_damage6}}{{/no_damage}}
                             {{#critical_dmg61}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg1_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg1_type}}</span>{{/critical_dmg1_type}}{{^critical_dmg1_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg1_type}}:<span class="sheet-right">+{{critical_dmg61}}</span></label>{{/critical_dmg61}}
                             {{#critical_dmg62}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg2_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg2_type}}</span>{{/critical_dmg2_type}}{{^critical_dmg2_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg2_type}}:<span class="sheet-right">+{{critical_dmg62}}</span></label>{{/critical_dmg62}}
                         {{/rollWasCrit() attack6}}{{/no_attack_roll}}
-                    {{^no_attack_roll}}{{#attack7}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack7name}}<span data-i18n="attack-7-ordinal">7rd attack</span>{{/attack7name}}{{#attack7name}}<span class="sheet-atk">{{attack7name}}</span>{{/attack7name}}<span class="sheet-right">{{^attack7}}+{{/attack7}}{{attack7}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/attack7}}{{/no_attack_roll}}
+                    {{^no_attack_roll}}{{#attack7}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack7name}}<span data-i18n="attack-7-ordinal">7rd attack</span>{{/attack7name}}{{#attack7name}}<span class="sheet-atk">{{attack7name}}</span>{{/attack7name}}<span class="sheet-right">{{^attack7}}+{{/attack7}}{{attack7}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/attack7}}{{/no_attack_roll}}
                     {{^no_damage}}{{#damage7}}<label class="sheet-atksbkg sheet-dmg"><span data-i18n="damage">Damage</span>{{#type7}}<span data-i18n-title="damage-type">- {{type7}}</span>{{/type7}}<span class="sheet-right">{{damage7}}</span></label>{{/damage7}}{{/no_damage}}
                     {{#precision_dmg71}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg1_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg1_type}}</span>{{/precision_dmg1_type}}{{^precision_dmg1_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg1_type}}:<span class="sheet-right">{{precision_dmg71}}</span></label>{{/precision_dmg71}}
                     {{#precision_dmg72}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg2_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg2_type}}</span>{{/precision_dmg2_type}}{{^precision_dmg2_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg2_type}}:<span class="sheet-right">{{precision_dmg72}}</span></label>{{/precision_dmg72}}
                     {{^no_attack_roll}}{{#rollWasCrit() attack7}}
-                            {{#crit_confirm7}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm7}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm7}}
+                            {{#crit_confirm7}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm7}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm7}}
                             {{^no_damage}}{{#crit_damage7}}<label class="sheet-atksbkg sheet-crit-dmg"><span data-i18n="critical-damage">Crit Damage</span>:<span class="sheet-right">+{{crit_damage7}}</span></label>{{/crit_damage7}}{{/no_damage}}
                             {{#critical_dmg71}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg1_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg1_type}}</span>{{/critical_dmg1_type}}{{^critical_dmg1_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg1_type}}:<span class="sheet-right">+{{critical_dmg71}}</span></label>{{/critical_dmg71}}
                             {{#critical_dmg72}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg2_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg2_type}}</span>{{/critical_dmg2_type}}{{^critical_dmg2_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg2_type}}:<span class="sheet-right">+{{critical_dmg72}}</span></label>{{/critical_dmg72}}
                         {{/rollWasCrit() attack7}}{{/no_attack_roll}}
-                    {{^no_attack_roll}}{{#attack8}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack8name}}<span data-i18n="attack-8-ordinal">8rd attack</span>{{/attack8name}}{{#attack8name}}<span class="sheet-atk">{{attack8name}}</span>{{/attack8name}}<span class="sheet-right">{{^attack8}}+{{/attack8}}{{attack8}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/attack8}}{{/no_attack_roll}}
+                    {{^no_attack_roll}}{{#attack8}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack8name}}<span data-i18n="attack-8-ordinal">8rd attack</span>{{/attack8name}}{{#attack8name}}<span class="sheet-atk">{{attack8name}}</span>{{/attack8name}}<span class="sheet-right">{{^attack8}}+{{/attack8}}{{attack8}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/attack8}}{{/no_attack_roll}}
                     {{^no_damage}}{{#damage8}}<label class="sheet-atksbkg sheet-dmg"><span data-i18n="damage">Damage</span>{{#type8}}<span data-i18n-title="damage-type">- {{type8}}</span>{{/type8}}<span class="sheet-right">{{damage8}}</span></label>{{/damage8}}{{/no_damage}}
                     {{#precision_dmg81}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg1_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg1_type}}</span>{{/precision_dmg1_type}}{{^precision_dmg1_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg1_type}}:<span class="sheet-right">{{precision_dmg81}}</span></label>{{/precision_dmg81}}
                     {{#precision_dmg82}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg2_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg2_type}}</span>{{/precision_dmg2_type}}{{^precision_dmg2_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg2_type}}:<span class="sheet-right">{{precision_dmg82}}</span></label>{{/precision_dmg82}}
                     {{^no_attack_roll}}{{#rollWasCrit() attack8}}
-                            {{#crit_confirm8}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm8}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm8}}
+                            {{#crit_confirm8}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm8}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm8}}
                             {{^no_damage}}{{#crit_damage8}}<label class="sheet-atksbkg sheet-crit-dmg"><span data-i18n="critical-damage">Crit Damage</span>:<span class="sheet-right">+{{crit_damage8}}</span></label>{{/crit_damage8}}{{/no_damage}}
                             {{#critical_dmg81}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg1_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg1_type}}</span>{{/critical_dmg1_type}}{{^critical_dmg1_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg1_type}}:<span class="sheet-right">+{{critical_dmg81}}</span></label>{{/critical_dmg81}}
                             {{#critical_dmg82}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg2_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg2_type}}</span>{{/critical_dmg2_type}}{{^critical_dmg2_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg2_type}}:<span class="sheet-right">+{{critical_dmg82}}</span></label>{{/critical_dmg82}}
                         {{/rollWasCrit() attack8}}{{/no_attack_roll}}
-                    {{^no_attack_roll}}{{#attack9}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack9name}}<span data-i18n="attack-9-ordinal">9th attack</span>{{/attack9name}}{{#attack9name}}<span class="sheet-atk">{{attack9name}}</span>{{/attack9name}}<span class="sheet-right">{{^attack9}}+{{/attack9}}{{attack9}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/attack9}}{{/no_attack_roll}}
+                    {{^no_attack_roll}}{{#attack9}}<label class="sheet-atksbkg sheet-atk-i sheet-atk">{{^attack9name}}<span data-i18n="attack-9-ordinal">9th attack</span>{{/attack9name}}{{#attack9name}}<span class="sheet-atk">{{attack9name}}</span>{{/attack9name}}<span class="sheet-right">{{^attack9}}+{{/attack9}}{{attack9}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/attack9}}{{/no_attack_roll}}
                     {{^no_damage}}{{#damage9}}<label class="sheet-atksbkg sheet-dmg"><span data-i18n="damage">Damage</span>{{#type9}}<span data-i18n-title="damage-type">- {{type9}}</span>{{/type9}}<span class="sheet-right">{{damage9}}</span></label>{{/damage9}}{{/no_damage}}
                     {{#precision_dmg91}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg1_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg1_type}}</span>{{/precision_dmg1_type}}{{^precision_dmg1_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg1_type}}:<span class="sheet-right">{{precision_dmg91}}</span></label>{{/precision_dmg91}}
                     {{#precision_dmg92}}<label class="sheet-atksbkg sheet-dmg-x">{{#precision_dmg2_type}}<span data-i18n-title="extra-damage" data-i18n-aria-label="extra-damage">{{precision_dmg2_type}}</span>{{/precision_dmg2_type}}{{^precision_dmg2_type}}<span data-i18n="extra-damage">Precision Dmg</span>{{/precision_dmg2_type}}:<span class="sheet-right">{{precision_dmg92}}</span></label>{{/precision_dmg92}}
                     {{^no_attack_roll}}{{#rollWasCrit() attack9}}
-                            {{#crit_confirm9}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm9}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{#vscmd}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-defense">vs Grapple-DC</span>{{/vscmd}}{{#vscmb}}<span class="sheet-vs" data-i18n="versus-combat-maneuver-bonus">vs Grapple</span>{{/vscmb}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm9}}
+                            {{#crit_confirm9}}<label class="sheet-atksbkg sheet-atk-c sheet-confirm"><span data-i18n="critical-confirm">Crit Confirm</span>:<span class="sheet-right">{{crit_confirm9}}{{^vsother}}{{#vs}} {{#vsac}}<span class="sheet-vs" data-i18n="versus-armor-class">vs AC</span>{{/vsac}}{{#vstouch}}<span class="sheet-vs" data-i18n="versus-touch">vs Touch</span>{{/vstouch}}{{#vsff}}<span class="sheet-vs" data-i18n="versus-flat-footed">vs FF</span>{{/vsff}}{{#vsfft}}<span class="sheet-vs" data-i18n="versus-flat-footed-touch">vs FF Touch</span>{{/vsfft}}{{/vs}}{{/vsother}}</span></label>{{/crit_confirm9}}
                             {{^no_damage}}{{#crit_damage9}}<label class="sheet-atksbkg sheet-crit-dmg"><span data-i18n="critical-damage">Crit Damage</span>:<span class="sheet-right">+{{crit_damage9}}</span></label>{{/crit_damage9}}{{/no_damage}}
                             {{#critical_dmg91}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg1_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg1_type}}</span>{{/critical_dmg1_type}}{{^critical_dmg1_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg1_type}}:<span class="sheet-right">+{{critical_dmg91}}</span></label>{{/critical_dmg91}}
                             {{#critical_dmg92}}<label class="sheet-atksbkg sheet-crit-dmg-x">{{#critical_dmg2_type}}<span data-i18n-title="extra-critical-damage" data-i18n-aria-label="extra-critical-damage">{{critical_dmg2_type}}</span>{{/critical_dmg2_type}}{{^critical_dmg2_type}}<span data-i18n="extra-critical-damage">Xtra Crit Dmg</span>{{/critical_dmg2_type}}:<span class="sheet-right">+{{critical_dmg92}}</span></label>{{/critical_dmg92}}
@@ -14778,12 +14093,12 @@
                     </div>
                     <div class="sheet-roll-table-inner">
                         <div class="sheet-roll-group2">
-                            {{#allprops() font spellfail showdefenses showsaves showspecialdefenses buttons ac touch flat_footed grapple-dc grappleDC_ff fort ref will color accessible rounded header_image character_name character_id name_link subtitle defensive-abilities_notes dr_notes resistances_notes immunities_notes weaknesses_notes sr0_notes armor_notes save_notes grappleDC_notes defense_notes description generic_note buff_note condition_note scroll_desc}}
+                            {{#allprops() font spellfail showdefenses showsaves showspecialdefenses buttons ac touch flat_footed fort ref will color accessible rounded header_image character_name character_id name_link subtitle defensive-abilities_notes dr_notes resistances_notes immunities_notes weaknesses_notes sr0_notes armor_notes save_notes defense_notes description generic_note buff_note condition_note scroll_desc}}
                                 <div class="sheet-roll-row">
                                     <div class="sheet-roll-cell">**{{key}}**:</div>
                                     <div class="sheet-roll-cell">{{value}}</div>
                                 </div>
-                            {{/allprops() font spellfail showdefenses showsaves showspecialdefenses buttons ac touch flat_footed grapple-dc grappleDC_ff fort ref will color accessible rounded header_image character_name character_id name_link subtitle defensive-abilities_notes dr_notes resistances_notes immunities_notes weaknesses_notes sr0_notes armor_notes save_notes grappleDC_notes defense_notes description generic_note buff_note condition_note scroll_desc}}
+                            {{/allprops() font spellfail showdefenses showsaves showspecialdefenses buttons ac touch flat_footed fort ref will color accessible rounded header_image character_name character_id name_link subtitle defensive-abilities_notes dr_notes resistances_notes immunities_notes weaknesses_notes sr0_notes armor_notes save_notes defense_notes description generic_note buff_note condition_note scroll_desc}}
                         </div>
                     </div>
                     <div class="sheet-roll-group">
@@ -14795,8 +14110,7 @@
                                 <div class="sheet-roll-cell">{{#ac}}**<span data-i18n="armor-class-abbrv">AC</span>:** {{ac}}, {{/ac}}
                                     {{#touch}}**<span data-i18n="touch">Touch</span>:** {{touch}}, {{/touch}}
                                     {{#flat_footed}}**<span data-i18n="flat-footed">Flat Footed</span>:** {{flat_footed}}, {{/flat_footed}}
-                                    {{#grapple-dc}}**<span data-i18n="combat-maneuver-defense-abbrv">Grapple-DC</span>:** {{grapple-dc}}, {{/grapple-dc}}
-                                    {{#grappleDC_ff}}**<span data-i18n="combat-maneuver-defense-ff-abbrv">FF Grapple-DC</span>:** {{grappleDC_ff}}{{/grappleDC_ff}}
+                                    
                                     {{#dr_notes}}, **<span data-i18n="damage-resistance-abbrv">DR</span>:** {{dr_notes}}{{/dr_notes}}
                                 </div>
                             </div>
@@ -14805,11 +14119,6 @@
                                     <div class="sheet-roll-cell">**<span data-i18n="armor-notes">Armor Notes</span>:** {{armor_notes}}</div>
                                 </div>
                             {{/armor_notes}}
-                            {{#grappleDC_notes}}
-                                <div class="sheet-roll-row">
-                                    <div class="sheet-roll-cell">**<span data-i18n="combat-maneuver-defense-notes">Grapple-DC Notes</span>:** {{grappleDC_notes}}</div>
-                                </div>
-                            {{/grappleDC_notes}}
                         {{/showdefenses}}
                         {{#showsaves}}
                             <div class="sheet-roll-row">
@@ -14896,19 +14205,17 @@
                         <h4>{{subtitle}}</h4>
                     {{/subtitle}}
                     {{#buttons}}<span class="sheet-roll-description">{{buttons}}</span>{{/buttons}}
-                    {{#allprops() font spellfail showdefenses showsaves showspecialdefenses buttons ac touch flat_footed grapple-dc grappleDC_ff fort ref will color accessible rounded header_image character_name character_id name_link subtitle defensive-abilities_notes dr_notes resistances_notes immunities_notes weaknesses_notes sr0_notes armor_notes save_notes grappleDC_notes defense_notes description generic_note buff_note condition_note scroll_desc}}
+                    {{#allprops() font spellfail showdefenses showsaves showspecialdefenses buttons ac touch flat_footed fort ref will color accessible rounded header_image character_name character_id name_link subtitle defensive-abilities_notes dr_notes resistances_notes immunities_notes weaknesses_notes sr0_notes armor_notes save_notes defense_notes description generic_note buff_note condition_note scroll_desc}}
                         <label>**{{key}}**:<span>{{value}}</span></label>
-                    {{/allprops() font spellfail showdefenses showsaves showspecialdefenses buttons ac touch flat_footed grapple-dc grappleDC_ff fort ref will color accessible rounded header_image character_name character_id name_link subtitle defensive-abilities_notes dr_notes resistances_notes immunities_notes weaknesses_notes sr0_notes armor_notes save_notes grappleDC_notes defense_notes description generic_note buff_note condition_note scroll_desc}}
+                    {{/allprops() font spellfail showdefenses showsaves showspecialdefenses buttons ac touch flat_footed fort ref will color accessible rounded header_image character_name character_id name_link subtitle defensive-abilities_notes dr_notes resistances_notes immunities_notes weaknesses_notes sr0_notes armor_notes save_notes defense_notes description generic_note buff_note condition_note scroll_desc}}
                     {{#showdefenses}}
                         <h4><span>**<span data-i18n="defenses">Defenses</span>** </span></h4>
                         <label><span>{{#ac}}<span style="white-space:nowrap;"><span data-i18n="armor-class-abbrv">AC</span>: {{ac}},</span> {{/ac}}
                                 {{#touch}}<span style="white-space:nowrap;"><span data-i18n="touch">Touch</span>: {{touch}},</span> {{/touch}}
                                 {{#flat_footed}}<span style="white-space:nowrap;"><span data-i18n="flat-footed">Flat Footed</span>: {{flat_footed}},</span> {{/flat_footed}}
-                                {{#grapple-dc}}<span style="white-space:nowrap;"><span data-i18n="combat-maneuver-defense-abbrv">Grapple-DC</span>: {{grapple-dc}},</span> {{/grapple-dc}}
-                                {{#grappleDC_ff}}<span style="white-space:nowrap;"><span data-i18n="combat-maneuver-defense-ff-abbrv">FF Grapple-DC</span>: {{grappleDC_ff}}</span>{{/grappleDC_ff}}
+                                
                                 {{#dr_notes}}, <span style="white-space:nowrap;"><span data-i18n="damage-resistance-abbrv">DR</span>: {{dr_notes}}</span>{{/dr_notes}}</span></label>
                         {{#armor_notes}}<label><span>**<span data-i18n="armor-notes">Armor Notes</span>:** {{armor_notes}}</span></label>{{/armor_notes}}
-                        {{#grappleDC_notes}}<label><span>**<span data-i18n="combat-maneuver-defense-notes">Grapple-DC Notes</span>:** {{grappleDC_notes}}</span></label>{{/grappleDC_notes}}
                     {{/showdefenses}}
                     {{#showsaves}}
                         <h4><span>**<span data-i18n="saving-throws">Saving Throws</span>** </span></h4>

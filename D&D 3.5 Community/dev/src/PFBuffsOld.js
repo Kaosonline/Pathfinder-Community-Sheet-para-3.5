@@ -18,7 +18,7 @@ import * as PFSize from './PFSize';
 import * as PFSkills from './PFSkills';
 
 export var buffColumns = ['Ranged', 'Melee','Grapple', 'DMG', 'DMG_ranged',
-	"AC", "Touch", "Grapple-DC","flat-footed",
+	"AC", "Touch", "flat-footed",
 	"speed", "initiative","size","check_skills",
 	"HP-temp", "Fort", "Will", "Ref", "Check", "CasterLevel",
 	'STR','DEX','CON','INT','WIS','CHA',

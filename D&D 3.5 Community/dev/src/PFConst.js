@@ -40,9 +40,6 @@ export default {
     'concentration-2-ability': 'concentration-2-mod',
     'AC-ability': 'AC-ability-mod',
     'FF-ability': 'FF-DEX',
-    'Grapple-DC-ability': 'FF-Grapple-DC',
-    'Grapple-DC-ability1': 'Grapple-DC-STR',
-    'Grapple-DC-ability2': 'Grapple-DC-DEX',
   },
   levelPlusBABManualDropdowns: ['melee_bab', 'melee2_bab', 'ranged_bab', 'ranged2_bab', 'grapple_bab', 'grapple2_bab'],
   manualDropdownDefaults: {
@@ -66,9 +63,6 @@ export default {
     'concentration-2-ability': '0',
     'AC-ability': 'DEX-mod',
     'FF-ability': '0',
-    'Grapple-DC-ability': '0',
-    'Grapple-DC-ability1': 'STR-mod',
-    'Grapple-DC-ability2': 'DEX-mod',
   },
   repeatingAttackTypeManualDropdowns: {
     weapon: 'attack-type',
@@ -98,7 +92,6 @@ export default {
     'Fort-misc': 'Fort-misc-mod',
     'Will-misc': 'Will-misc-mod',
     'AC-misc': 'AC-misc-mod',
-    'Grapple-DC-misc': 'Grapple-DC-misc-mod',
     'attk-melee-misc': 'attk-melee-misc-mod',
     'attk-ranged-misc': 'attk-ranged-misc-mod',
     'attk-Grapple-misc': 'attk-Grapple-misc-mod',

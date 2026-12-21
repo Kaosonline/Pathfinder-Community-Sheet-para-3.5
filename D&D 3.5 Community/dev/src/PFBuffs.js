@@ -31,7 +31,6 @@ export var //values in the bonus dropdown
     'check_skills',
     'grapple',
     'grapple2',
-    'grapple-dc',
     'con',
     'con_skills',
     'crit_conf',
@@ -95,7 +94,6 @@ export var //values in the bonus dropdown
     check_ability: 'check_ability',
     check_skills: 'check_skills',
     'grapple': 'Grapple',
-    'grapple-dc': 'Grapple-DC',
     con: 'CON',
     con_skills: 'CON_skills',
     dex: 'DEX',
@@ -175,7 +173,7 @@ var armorcols = ['armor', 'shield', 'natural'],
   //buffsFFcmdOnlyTemp = '',
   //map of buffs to other buffs that affect it. left is "parent" buff that is subtracted from right
   buffsAffectingOthers = {
-    ac: ['grapple-dc', 'touch', 'flatfooted'],
+    ac: ['touch', 'flatfooted'],
     attack: ['melee', 'ranged', 'grapple', 'melee2', 'ranged2', 'grapple2'],
     check: ['initiative', 'check_skills', 'check_ability', 'str_skills', 'dex_skills', 'con_skills', 'int_skills', 'wis_skills', 'cha_skills'],
     dmg: ['dmg_melee', 'dmg_ranged', 'dmg_melee2', 'dmg_ranged2'],
@@ -196,7 +194,6 @@ var armorcols = ['armor', 'shield', 'natural'],
     dmg_melee2: ['dmg_melee', 'dmg'],
     dmg_ranged: ['dmg'],
     dmg_ranged2: ['dmg_ranged', 'dmg'],
-    'grapple-dc': ['ac'],
     flatfooted: ['ac'],
     touch: ['ac'],
     fort: ['saves'],
@@ -345,7 +342,6 @@ var armorcols = ['armor', 'shield', 'natural'],
       dodge: [PFDefense.updateDefenses],
       natural: [PFDefense.updateDefenses],
       'flat-footed': [PFDefense.updateDefenses],
-      'Grapple-DC': [PFDefense.updateDefenses],
       'HP-temp': [PFHealth.updateTempMaxHP],
       Check: [PFInitiative.updateInitiative],
       check_ability: [PFInitiative.updateInitiative],
@@ -434,25 +430,6 @@ function mergeOldIntoNewBuffs(callback) {
             setter[buffprefix + '_val'] = v[prefix + 'buff-size'];
             setter[buffprefix + '_bonus'] = 'size';
             buffs = _.without(buffs, 'size');
-          }
-          //check for buffs that should be combined into 1:
-          if (buffs.indexOf('Grapple-DC') >= 0 && buffs.indexOf('AC') >= 0) {
-            if (parseInt(v[prefix + 'buff-AC'], 10) === parseInt(v[prefix + 'buff-Grapple-DC'], 10)) {
-              //TAS.debug('both ac and grapple-dc');
-              buffCounter++;
-              buffprefix = tempprefix + buffCounter;
-              setter[buffprefix + '-show'] = 1;
-              setter[buffprefix + '_macro-text'] = v[prefix + 'buff-AC_macro-text'];
-              setter[buffprefix + '_val'] = v[prefix + 'buff-AC'];
-              setter[buffprefix + '_bonus'] = 'ac';
-              if (buffs.indexOf('Touch')) {
-                setter[buffprefix + '_bonustype'] = 'deflection';
-              } else {
-                setter[buffprefix + '_bonustype'] = 'untyped';
-              }
-              //if flat footed assume uncanny dodge already so will be built in
-              buffs = _.without(buffs, 'AC', 'Grapple-DC', 'flat-footed', 'Touch');
-            }
           }
           if (buffs.indexOf('Melee') >= 0 && buffs.indexOf('Ranged') >= 0) {
             //assume they did not add Grapple since it is brand new
@@ -931,7 +908,7 @@ function updateBuffTotal(col, rows, v, setter) {
           });
 
           // START SUMMING
-          // if ac, touch, grapple-dc, flatfooted, copy dodge out
+          // if ac, touch, flatfooted, copy dodge out
           if (col === 'ac' && bonuses.dodge) {
             totaldodge += bonuses.dodge;
             bonuses.dodge = 0;
@@ -985,7 +962,7 @@ function updateBuffTotal(col, rows, v, setter) {
         }
       }
     }
-    // Final assignment to output (AC/Grapple-DC/Total Columns)
+    // Final assignment to output (AC/Total Columns)
     if (col === 'ac') {
       TAS.info('column is AC, setting dodge to ' + totaldodge);
       tempdodge = parseInt(v['buff_dodge-total'], 10) || 0;

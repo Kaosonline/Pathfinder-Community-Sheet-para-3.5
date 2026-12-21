@@ -155,13 +155,13 @@ function run() {
   test('grapple: tamanho 3.5 = 4x o de CA (Large +4, Small -4, Medium 0)', () => {
     let setter = {};
     PFSize.setSizeFromString('large', setter);
-    eq(setter['Grapple-DC-size'], 4, 'Large -> +4');
+    eq(setter['Grapple-size'], 4, 'Large -> +4');
     setter = {};
     PFSize.setSizeFromString('small', setter);
-    eq(setter['Grapple-DC-size'], -4, 'Small -> -4');
+    eq(setter['Grapple-size'], -4, 'Small -> -4');
     setter = {};
     PFSize.setSizeFromString('medium', setter);
-    eq(setter['Grapple-DC-size'], 0, 'Medium -> 0');
+    eq(setter['Grapple-size'], 0, 'Medium -> 0');
   });
 
   test('conjuracao defensiva: DC = 15 + nivel da magia', () => {

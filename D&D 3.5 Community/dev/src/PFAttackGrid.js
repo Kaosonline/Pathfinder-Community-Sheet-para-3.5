@@ -73,7 +73,7 @@ export var attackGridFields = {
         "bab": "ranged2_bab-mod"
     },
     "Grapple": {
-        "size": "Grapple-DC-size",
+        "size": "Grapple-size",
         "atk": "Grapple",
         "buff": "buff_Grapple-total",
         "buff2":"",
@@ -89,7 +89,7 @@ export var attackGridFields = {
         "bab": "grapple_bab-mod"
     },
     "Grapple2": {
-        "size": "Grapple-DC-size",
+        "size": "Grapple-size",
         "atk": "Grapple2",
         "buff": "buff_Grapple-total",
         "buff2": "buff_grapple2-total",

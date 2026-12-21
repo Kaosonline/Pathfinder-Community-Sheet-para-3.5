@@ -11,16 +11,10 @@ import * as PFMigrate from './PFMigrate';
 export var defenseDropdowns = {
     'AC-ability': 'AC-ability-mod',
     'FF-ability': 'FF-DEX',
-    'Grapple-DC-ability1': 'Grapple-DC-STR',
-    'Grapple-DC-ability2': 'Grapple-DC-DEX',
-    'Grapple-DC-ability': 'FF-Grapple-DC-DEX',
   },
   defenseLowerToMixed = {
     'ac-ability': 'AC-ability',
     'ff-ability': 'FF-ability',
-    'grapple-dc-ability1': 'Grapple-DC-ability1',
-    'grapple-dc-ability2': 'Grapple-DC-ability2',
-    'grapple-dc-ability': 'Grapple-DC-ability',
   },
   //reverse order to do worn first:
   defenseArmorShieldRowsOld = ['armor3', 'armor2', 'armor', 'shield3', 'shield2', 'shield'],
@@ -30,14 +24,13 @@ export var defenseDropdowns = {
   defenseArmorFields = SWUtils.cartesianAppend(defenseArmorShieldRows, ['-'], defenseArmorShieldColumns).concat(defenseFieldTotals),
   events = {
     defenseEventsAuto:
-      'change:bab change:ac-penalty change:grapple-dc-penalty change:size change:ac-shield change:ac-armor change:ac-ability-mod change:ff-dex change:grapple-dc-dex change:ff-grapple-dc-dex change:grapple-dc-str change:max-dex change:ac-misc-mod change:grapple-dc-misc-mod',
-    defenseEventsPlayer: 'change:ff-dex change:ac-penalty change:grapple-dc-penalty change:size change:ac-dodge change:ac-natural change:ac-deflect',
-    defenseEventsEither: 'change:size change:AC-ability change:FF-ability change:Grapple-DC-ability1 change:Grapple-DC-ability2 change:Grapple-DC-ability',
+      'change:bab change:ac-penalty change:size change:ac-shield change:ac-armor change:ac-ability-mod change:ff-dex change:max-dex change:ac-misc-mod',
+    defenseEventsPlayer: 'change:ff-dex change:ac-penalty change:size change:ac-dodge change:ac-natural change:ac-deflect',
+    defenseEventsEither: 'change:size change:AC-ability change:FF-ability',
   };
 
-/** updateDefenses updates the top grid of AC, Touch AC, Flat Footed AC, Grapple-DC, Flat Footed Grapple-DC
- * http://paizo.com/pathfinderRPG/prd/coreRulebook/combat.html#combat-maneuver-defense
- * Any PENALTIES(note: max Dex is not a penalty) to a creature's AC also apply to its Grapple-DC
+/** updateDefenses updates the top grid of AC, Touch AC and Flat Footed AC.
+ * Any PENALTIES(note: max Dex is not a penalty) to a creature's AC also apply to its flat-footed AC.
  *@param {function} callback optional call when done
  *@param {boolean} silently optional if true call SWUtils.setWrapper with PFConst.silentParams
  *@param {eventInfo} eventInfo unused eventInfo from on method
@@ -54,7 +47,6 @@ export function updateDefenses(callback, silently, eventInfo) {
       'AC-ability-mod',
       'FF-DEX',
       'AC-penalty',
-      'Grapple-DC-penalty',
       'size',
       'max-dex',
       'AC-dodge',
@@ -63,22 +55,11 @@ export function updateDefenses(callback, silently, eventInfo) {
       'AC-misc-mod',
       'buff_AC-total',
       'buff_Touch-total',
-      'buff_Grapple-DC-total',
-      'Grapple-DC-DEX',
-      'FF-Grapple-DC-DEX',
-      'Grapple-DC-STR',
-      'bab',
-      'Grapple-DC-misc-mod',
       'AC',
       'Touch',
       'Flat-Footed',
-      'Grapple-DC',
-      'FF-Grapple-DC',
       'AC-ability',
       'FF-ability',
-      'Grapple-DC-ability',
-      'Grapple-DC-ability1',
-      'Grapple-DC-ability2',
       'AC-armor',
       'AC-shield',
       'condition-Blinded',
@@ -89,8 +70,6 @@ export function updateDefenses(callback, silently, eventInfo) {
       'condition-Flat-Footed',
       'AC-ability-display',
       'FF-DEX-display',
-      'Grapple-DC-DEX-display',
-      'FF-Grapple-DC-DEX-display',
       'maxdex-toggle',
       'nodex-toggle',
       'uncanny_dodge',
@@ -106,11 +85,8 @@ export function updateDefenses(callback, silently, eventInfo) {
       'buffsumac',
       'buffsumtouch',
       'buffsumff',
-      'buffsumGrappleDC',
-      'buffsumFFGrappleDC ',
       'current-load',
       'max-dex-source',
-      'buff_ffCMD-nododge',
     ],
     function (v) {
       var size = parseInt(v['size'], 10) || 0,
@@ -120,16 +96,11 @@ export function updateDefenses(callback, silently, eventInfo) {
         condPenalty = parseInt(v['AC-penalty'], 10) || 0,
         buffs = parseInt(v['buff_AC-total'], 10) || 0,
         buffsTouchOnly = parseInt(v['buff_Touch-total'], 10) || 0,
-        buffsCMDOnly = parseInt(v['buff_Grapple-DC-total'], 10) || 0,
-        // buff_ffCMD-nododge doesn't exist...?
-        // buffsFFcmdOnlyDropDodge = parseInt(v['buff_ffCMD-nododge'], 10) || 0,
         armor = parseInt(v['AC-armor'], 10) || 0,
         shield = parseInt(v['AC-shield'], 10) || 0,
         natural = parseInt(v['AC-natural'], 10) || 0,
         bab = parseInt(v['bab'], 10) || 0,
-        miscGrappleDC = parseInt(v['Grapple-DC-misc-mod'], 10) || 0,
         maxDex = parseInt(v['max-dex'], 10),
-        grappleDCPenaltyMod = parseInt(v['Grapple-DC-penalty'], 10) || 0,
         blinded = parseInt(v['condition-Blinded'], 10) || 0 ? 1 : 0,
         pinned = parseInt(v['condition-Pinned'], 10) || 0 ? 1 : 0,
         stunned = parseInt(v['condition-Stunned'], 10) || 0 ? 1 : 0,
@@ -147,23 +118,14 @@ export function updateDefenses(callback, silently, eventInfo) {
         ac = 10,
         touch = 10,
         ff = 10,
-        grappleDC = 10,
-        grappleDCFF = 10,
         currAC = parseInt(v['AC'], 10),
         currTouch = parseInt(v['Touch'], 10),
         currFF = parseInt(v['Flat-Footed'], 10),
-        currGrappleDC = parseInt(v['Grapple-DC'], 10),
-        currGrappleDCFF = parseInt(v['FF-Grapple-DC'], 10),
         currUncanny = parseInt(v['uncanny_dodge'], 10) || 0,
         acAbilityName = PFUtils.findAbilityInString(v['AC-ability']),
         uncannyAbilityName = currUncanny ? acAbilityName : PFUtils.findAbilityInString(v['FF-ability']),
-        uncannyCMDabilityName = lockDefAbility ? uncannyAbilityName : PFUtils.findAbilityInString(v['Grapple-DC-ability']),
-        grappleDCAbilityDDvalName = lockDefAbility ? acAbilityName : PFUtils.findAbilityInString(v['Grapple-DC-ability2']),
         ability = parseInt(v['AC-ability-mod'], 10) || 0,
-        grappleDCAbility1 = parseInt(v['Grapple-DC-STR'], 10) || 0,
-        grappleDCAbility2 = lockDefAbility ? ability : parseInt(v['Grapple-DC-DEX'], 10) || 0,
         ffAbility = 0,
-        grappleDCFFAbility2 = 0,
         loseDex = 0,
         immobilized = 0,
         armorbuff = parseInt(v['buff_armor-total'], 10) || 0,
@@ -176,8 +138,6 @@ export function updateDefenses(callback, silently, eventInfo) {
         ffdodgebuff = 0,
         bufftouch = 0,
         buffff = 0,
-        buffffcmd = 0,
-        buffGrappleDC = 0,
         setAny = 0,
         setter = {},
         params = {};
@@ -186,14 +146,10 @@ export function updateDefenses(callback, silently, eventInfo) {
 
         if (currUncanny) {
           ffAbility = lockDefAbility ? ability : parseInt(v['FF-DEX'], 10) || 0;
-          grappleDCFFAbility2 = lockDefAbility ? ability : parseInt(v['FF-Grapple-DC-DEX'], 10) || 0;
         } else {
           //if ability is below zero, FF dex adj must be set to negative too
           if (ability < 0) {
             ffAbility = ability;
-          }
-          if (grappleDCAbility2 < 0) {
-            grappleDCFFAbility2 = grappleDCAbility2;
           }
         }
         //changed "DEX-mod" to "acAbilityName" on each IF test below.
@@ -204,25 +160,15 @@ export function updateDefenses(callback, silently, eventInfo) {
             ability = maxDex;
             dexModShowLimit = 1;
             if (lockDefAbility) {
-              //                      grappleDCAbility2=maxDex;
               if (currUncanny) {
                 ffAbility = maxDex;
-                //                          grappleDCFFAbility2=maxDex;
               }
             }
           }
           if (unlockDefAbility) {
-            if (grappleDCAbilityDDvalName === acAbilityName && maxDex < grappleDCAbility2) {
-              //                      grappleDCAbility2=maxDex;
-              dexModShowLimit = 1;
-            }
             if (currUncanny) {
               if (uncannyAbilityName === acAbilityName && maxDex < ffAbility) {
                 ffAbility = maxDex;
-                dexModShowLimit = 1;
-              }
-              if (uncannyCMDabilityName === acAbilityName && maxDex < grappleDCFFAbility2) {
-                //                          grappleDCFFAbility2 = maxDex;
                 dexModShowLimit = 1;
               }
             }
@@ -250,13 +196,9 @@ export function updateDefenses(callback, silently, eventInfo) {
           dodgebuff = 0;
           ability = Math.min(0, ability);
           if (lockDefAbility) {
-            grappleDCAbility2 = ability;
             ffAbility = ability;
-            grappleDCFFAbility2 = ability;
           } else {
-            grappleDCAbility2 = Math.min(0, grappleDCAbility2);
             ffAbility = Math.min(0, ffAbility);
-            grappleDCFFAbility2 = Math.min(0, grappleDCFFAbility2);
           }
         } else if (loseDex) {
           if (!currUncanny) {
@@ -266,7 +208,6 @@ export function updateDefenses(callback, silently, eventInfo) {
           }
           //set to same as flat footed (probably 0) or less than if ability already under 10.
           ability = Math.min(ability, ffAbility);
-          grappleDCAbility2 = lockDefAbility ? ability : Math.min(grappleDCAbility2, grappleDCFFAbility2);
         }
         if (noDexShowLimit && dexModShowLimit) {
           dexModShowLimit = 0;
@@ -287,19 +228,10 @@ export function updateDefenses(callback, silently, eventInfo) {
         buffac = buffs + armorbuff + shieldbuff + naturalbuff + dodgebuff;
         bufftouch = buffs + buffsTouchOnly + dodgebuff;
         buffff += buffs + armorbuff + shieldbuff + naturalbuff + buffFFOnly + ffdodgebuff;
-        buffGrappleDC = buffs + buffsCMDOnly + dodgebuff;
-        buffffcmd += buffs + buffsCMDOnly + buffFFOnly + ffdodgebuff;
 
         ac = 10 + armor + shield + natural + ability + size + deflect + miscAC + condPenalty + dodge + buffac;
         touch = 10 + ability + size + deflect + miscAC + condPenalty + dodge + bufftouch;
         ff = 10 + armor + shield + natural + ffAbility + size + deflect + miscAC + condPenalty + ffdodge + buffff;
-        // D&D 3.5: sem Grapple-DC. O campo (mantido internamente como Grapple-DC) exibe
-        // 10 + modificador de grapple (BAB + FOR + tamanho 3.5 + misc), usado
-        // so como referencia; o teste real de grapple e oposto (1d20 + mod).
-        grappleDC = 10 + bab + grappleDCAbility1 + -4 * size + miscGrappleDC + grappleDCPenaltyMod + buffGrappleDC;
-
-        // Sem DEX, o "flat-footed" nao altera o grapple: grappleDCFF espelha grapple-dc.
-        grappleDCFF = grappleDC;
 
         if (parseInt(v.buffsumac, 10) !== buffac) {
           setter.buffsumac = buffac;
@@ -310,13 +242,6 @@ export function updateDefenses(callback, silently, eventInfo) {
         if (parseInt(v.buffsumff, 10) !== buffff) {
           setter.buffsumff = buffff;
         }
-        if (parseInt(v.buffsumGrappleDC, 10) !== buffGrappleDC) {
-          setter.buffsumGrappleDC = buffGrappleDC;
-        }
-        if (parseInt(v.buffsumFFGrappleDC, 10) !== buffffcmd) {
-          // displays buff: 0 on the FF Grapple-DC row if not uncanny
-          setter.buffsumFFGrappleDC = currUncanny ? buffffcmd : 0;
-        }
         if (ac !== currAC || isNaN(currAC)) {
           setter['AC'] = ac;
         }
@@ -326,25 +251,11 @@ export function updateDefenses(callback, silently, eventInfo) {
         if (ff !== currFF || isNaN(currFF)) {
           setter['Flat-Footed'] = ff;
         }
-        //TAS.debug("PFDefense.updateDefenses currcmd is :"+ currGrappleDC +", new grapple-dc is:"+ grapple-dc);
-        if (grappleDC !== currGrappleDC || isNaN(currGrappleDC)) {
-          setter['Grapple-DC'] = grappleDC;
-        }
-        if (grappleDCFF !== currGrappleDCFF || isNaN(currGrappleDCFF)) {
-          setter['FF-Grapple-DC'] = grappleDCFF;
-          setAny += 1;
-        }
         if (ability !== parseInt(v['AC-ability-display'], 10)) {
           setter['AC-ability-display'] = ability;
         }
         if (ffAbility !== parseInt(v['FF-DEX-display'], 10)) {
           setter['FF-DEX-display'] = ffAbility;
-        }
-        if (grappleDCAbility2 !== parseInt(v['Grapple-DC-DEX-display'], 10)) {
-          setter['Grapple-DC-DEX-display'] = grappleDCAbility2;
-        }
-        if (grappleDCFFAbility2 !== parseInt(v['FF-Grapple-DC-DEX-display'], 10)) {
-          setter['FF-Grapple-DC-DEX-display'] = grappleDCFFAbility2;
         }
         if (dexModShowLimit !== currDexModLimit) {
           setter['maxdex-toggle'] = dexModShowLimit;
@@ -369,7 +280,7 @@ export function updateDefenses(callback, silently, eventInfo) {
 }
 
 /** setDefenseDropdownMod
- * All dropdowns in the defense grid: AC, flat footed AC, touch, Grapple-DC, flat footed Grapple-DC.
+ * All dropdowns in the defense grid: AC and flat footed AC.
  * calls handledropdown then calls updateDefenses.
  *
  * NOTE: due to the way eventInfo.sourceAttribute is populated if the change comes from the autocalc code, the value is
@@ -404,12 +315,12 @@ export function setDefenseDropdownMod(dropdownField, callback, silently, eventIn
       dropdownMixed = defenseLowerToMixed[dropdownLower];
       if (dropdownMixed) {
         getAttrs(['unlock_def_ability', 'uncanny_dodge'], function (v) {
-          if (parseInt(v['unlock_def_ability'], 10) || dropdownLower === 'ac-ability' || dropdownLower === 'grapple-dc-ability1') {
+          if (parseInt(v['unlock_def_ability'], 10) || dropdownLower === 'ac-ability') {
             PFUtilsAsync.setDropdownValue(
               dropdownMixed,
               defenseDropdowns[dropdownMixed],
               function (newv, oldv) {
-                if (newv !== oldv || newv < 0 || oldv < 0 || dropdownLower === 'ff-ability' || dropdownLower === 'grapple-dc-ability') {
+                if (newv !== oldv || newv < 0 || oldv < 0 || dropdownLower === 'ff-ability') {
                   updateAndDone();
                 } else {
                   done();
@@ -440,15 +351,11 @@ export function setDefenseDropdownMod(dropdownField, callback, silently, eventIn
               //turn uncanny off
               setter['FF-ability'] = '0';
               setter[defenseDropdowns['FF-ability']] = 0;
-              setter['Grapple-DC-ability'] = '0';
-              setter[defenseDropdowns['Grapple-DC-ability']] = 0;
             } else {
               //turned uncanny on
               //TAS.debug("set FF_ability to " +v['AC-ability'] );
               setter['FF-ability'] = v['AC-ability'];
               setter[defenseDropdowns['FF-ability']] = currACmod;
-              setter['Grapple-DC-ability'] = v['AC-ability'];
-              setter[defenseDropdowns['Grapple-DC-ability']] = currACmod;
             }
             SWUtils.setWrapper(setter, PFConst.silentParams, updateAndDone);
           } else {
@@ -600,8 +507,7 @@ export function updateArmor(callback, silently, eventInfo) {
   });
 }
 
-/** applyConditions Updates the AC-penalty and Grapple-DC-penalty field based on conditions
- *only difference is Grapple-DC penalty affected by energy drain for some reason
+/** applyConditions Updates the AC-penalty field based on conditions
  *@param {function} callback optional call when done
  *@param {boolean} silently optional if true call SWUtils.setWrapper with PFConst.silentParams
  *@param {eventInfo} eventInfo unused eventInfo from on method
@@ -619,7 +525,6 @@ export function applyConditions(callback, silently, eventInfo) {
   getAttrs(
     [
       'AC-penalty',
-      'Grapple-DC-penalty',
       'condition-Blinded',
       'condition-Cowering',
       'condition-Stunned',
@@ -636,8 +541,6 @@ export function applyConditions(callback, silently, eventInfo) {
       var subTotPenalty = 0,
         drained = 0,
         AC = 0,
-        grappleDCPenalty = 0,
-        newGrappleDCPenalty = 0,
         defenseNote = '',
         setter = {},
         params = {};
@@ -647,19 +550,14 @@ export function applyConditions(callback, silently, eventInfo) {
         if (!eventInfo || !/grappled|invisible/i.test(eventInfo.sourceAttribute)) {
           drained = parseInt(v['condition-Drained'], 10) || 0;
           AC = parseInt(v['AC-penalty'], 10) || 0;
-          grappleDCPenalty = parseInt(v['Grapple-DC-penalty'], 10) || 0;
           subTotPenalty =
             -1 *
             ((parseInt(v['condition-Blinded'], 10) || 0) +
               (parseInt(v['condition-Pinned'], 10) || 0) +
               (parseInt(v['condition-Cowering'], 10) || 0) +
               (parseInt(v['condition-Stunned'], 10) || 0));
-          newGrappleDCPenalty = drained + subTotPenalty;
           if (AC !== subTotPenalty) {
             setter['AC-penalty'] = subTotPenalty;
-          }
-          if (grappleDCPenalty !== newGrappleDCPenalty) {
-            setter['Grapple-DC-penalty'] = newGrappleDCPenalty;
           }
         } else {
           isSilent = true;
@@ -715,34 +613,7 @@ export function migrate(callback, oldversion) {
   if (oldversion > 0 && oldversion < 0.5) {
     PFMigrate.migrateMaxDexAndACP();
   }
-  if (oldversion > 0 && oldversion < 1.2) {
-    getAttrs(['Grapple-DC-ability2', 'unlock_def_ability', 'AC-ability'], function (v) {
-      var ac = '',
-        grappleDC = '',
-        configflag = 0,
-        setter = {};
-      try {
-        ac = PFUtils.findAbilityInString(v['AC-ability']);
-        grappleDC = PFUtils.findAbilityInString(v['Grapple-DC-ability2']);
-        configflag = parseInt(v.unlock_def_ability, 10) || 0;
-        if (ac && grappleDC && ac !== grappleDC && !configflag) {
-          setter.unlock_def_ability = 1;
-        } else if (configflag) {
-          setter.unlock_def_ability = 0;
-        }
-      } catch (err) {
-        TAS.error('PFDefense.migrate', err);
-      } finally {
-        if (_.size(setter) > 0) {
-          SWUtils.setWrapper(setter, PFConst.silentParams, done);
-        } else {
-          done();
-        }
-      }
-    });
-  } else {
-    done();
-  }
+  done();
 }
 
 /** recalculate defense grid

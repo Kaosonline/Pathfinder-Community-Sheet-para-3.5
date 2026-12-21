@@ -543,7 +543,8 @@ export function setAttackEntryVals(spellPrefix, weaponPrefix, v, setter, noName)
     if (attackType) {
       output[weaponPrefix + 'attack-type'] = v[spellPrefix + 'abil-attack-type'];
       if (/Grapple/i.test(attackType)) {
-        output[weaponPrefix + 'vs'] = 'grapple-dc';
+        // D&D 3.5: agarrar comeca com um ataque de toque; depois vem o teste oposto.
+        output[weaponPrefix + 'vs'] = 'touch';
       } else if (/ranged/i.test(attackType)) {
         output[weaponPrefix + 'vs'] = 'touch';
         output[weaponPrefix + 'isranged'] = 1;
