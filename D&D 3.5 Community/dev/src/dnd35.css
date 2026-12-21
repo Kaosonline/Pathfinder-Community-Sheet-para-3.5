@@ -5152,11 +5152,14 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 .sheet-rolltemplate-pf_attack,
 .sheet-rolltemplate-pf_spell,
 .sheet-rolltemplate-pf_block {
-    --sheet-pf-bg: Black;
-    --sheet-pf-text: White;
-    --sheet-pf-oddbg: WhiteSmoke;
-    --sheet-pf-sec: SteelBlue;
-    --sheet-pf-ter: LightGray;
+    /* D&D 3.5 theme defaults; a opcao "Heading background and border Color"
+       da ficha continua sobrescrevendo --sheet-pf-bg/--sheet-pf-text. */
+    --sheet-pf-bg: #2a1d11;
+    --sheet-pf-text: #e8cf7a;
+    --sheet-pf-oddbg: #f0e6cb;
+    --sheet-pf-sec: #c9a227;
+    --sheet-pf-ter: #ddc99d;
+    --sheet-pf-header-specfont: Georgia, 'Times New Roman', 'Book Antiqua', serif;
 }
 
 .sheet-rolltemplate-pf_generic .sheet-color-white,
@@ -7045,4 +7048,77 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 
 .sheet-darkmode .tab-content .charsheet .pf-wrapper .skills .table-row:has(input[name$="-cs"]:checked) {
     background-color: rgba(201, 162, 39, 0.22);
+}
+
+/********************************************* D&D 3.5 THEME: roll templates (V3) *********************************************/
+
+/* moldura de papel com filete dourado; a barra de titulo usa --sheet-pf-bg
+   (controlada pela configuracao "Heading background and border Color"). */
+.sheet-rolltemplate-pf_generic .sheet-roll-table,
+.sheet-rolltemplate-pf_ability .sheet-roll-table,
+.sheet-rolltemplate-pf_defense .sheet-roll-table,
+.sheet-rolltemplate-pf_attack .sheet-roll-table,
+.sheet-rolltemplate-pf_spell .sheet-roll-table,
+.sheet-rolltemplate-pf_block .sheet-roll-table {
+    background-color: #f5eedb;
+    border: 1px solid #c9a227;
+    box-shadow: 0.2rem 0.2rem 0.5rem rgba(42, 29, 17, 0.55);
+    color: #2a2118;
+}
+
+/* titulo serifado em dourado sobre a barra de couro */
+.sheet-rolltemplate-pf_generic .sheet-roll-header,
+.sheet-rolltemplate-pf_ability .sheet-roll-header,
+.sheet-rolltemplate-pf_defense .sheet-roll-header,
+.sheet-rolltemplate-pf_attack .sheet-roll-header,
+.sheet-rolltemplate-pf_spell .sheet-roll-header,
+.sheet-rolltemplate-pf_block .sheet-roll-header {
+    font-family: Georgia, 'Times New Roman', 'Book Antiqua', serif;
+    letter-spacing: .04em;
+}
+
+/* acento discreto por tipo de rolagem (faixa inferior do titulo) */
+.sheet-rolltemplate-pf_spell .sheet-roll-header {
+    box-shadow: inset 0 -2px 0 #5b3a8c;
+}
+
+.sheet-rolltemplate-pf_attack .sheet-roll-header {
+    box-shadow: inset 0 -2px 0 #8b2e1f;
+}
+
+.sheet-rolltemplate-pf_defense .sheet-roll-header {
+    box-shadow: inset 0 -2px 0 #33506b;
+}
+
+.sheet-rolltemplate-pf_block .sheet-roll-header,
+.sheet-rolltemplate-pf_generic .sheet-roll-header,
+.sheet-rolltemplate-pf_ability .sheet-roll-header {
+    box-shadow: inset 0 -2px 0 #b08a3e;
+}
+
+/* linhas alternadas em pergaminho, inclusive os grupos de magia/ataque */
+.sheet-rolltemplate-pf_attack .sheet-roll-groupi > .sheet-roll-row,
+.sheet-rolltemplate-pf_spell .sheet-roll-groupi > .sheet-roll-row,
+.sheet-rolltemplate-pf_attack .sheet-roll-groupc > .sheet-roll-row,
+.sheet-rolltemplate-pf_spell .sheet-roll-groupc > .sheet-roll-row {
+    background-color: #fbf6e9;
+}
+
+/* dark mode do chat: mesma paleta em tinta escura, mantendo o ouro */
+.sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_generic .sheet-roll-table,
+.sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_ability .sheet-roll-table,
+.sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_defense .sheet-roll-table,
+.sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_attack .sheet-roll-table,
+.sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_spell .sheet-roll-table,
+.sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_block .sheet-roll-table {
+    background-color: #1d1712;
+    border-color: #c9a227;
+    color: #e8dcc0;
+}
+
+.sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_attack .sheet-roll-groupi > .sheet-roll-row,
+.sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_spell .sheet-roll-groupi > .sheet-roll-row,
+.sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_attack .sheet-roll-groupc > .sheet-roll-row,
+.sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_spell .sheet-roll-groupc > .sheet-roll-row {
+    background-color: #2a221a;
 }

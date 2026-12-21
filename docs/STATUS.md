@@ -27,7 +27,7 @@ do Roll20 fica em `repo/`, fora do versionamento).
 | 3l — Avisos do console em inputs numéricos | ✅ concluída (55 asserts) | `fase3l-console-inputs.md` |
 | V1 — Tema visual (tomo escuro e ouro) | ✅ concluída | `faseV1-tema.md` |
 | V2 — Cabeçalho/banner | ✅ concluída | `faseV2-cabecalho.md` |
-| V3 — Templates de rolagem | ⏳ pendente | — |
+| V3 — Templates de rolagem | ✅ concluída | `faseV3-templates.md` |
 | 4 — Tradução PT-BR | ⏳ pendente | — |
 | 5 — Teste em jogo no Roll20 | ⏳ pendente (precisa da sua mesa) | — |
 | 6 — Publicação / PR | ⏳ pendente (precisa da sua conta) | — |
