@@ -881,50 +881,18 @@ pf-wrapper,
     background-image: linear-gradient(#f7f0dd, #e8d9b3);
     background-position: center top;
     background-size: cover;
-    color: initial;
+    color: #2a2118;
 }
 
-.sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper label,
+.sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper {
+    color: #2a2118;
+}
+
 .sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .small-label2 span:not(.autoexpand),
 .sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .calc,
 .sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper input.calc,
 .sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper input:disabled {
-    color: initial;
-}
-
-.charsheet .parchment-1:checked ~ .pf-wrapper .tab,
-.charsheet .parchment-1:checked ~ .pf-wrapper .secondary-table-name,
-.charsheet .parchment-1:checked ~ .pf-wrapper .table-name,
-.charsheet .parchment-1:checked ~ .pf-wrapper .table-row-name,
-.charsheet .parchment-1:checked ~ .pf-wrapper .emphasize-field,
-.charsheet .parchment-1:checked ~ .pf-wrapper .boldlabel-check:checked + b:not(.offCase),
-.charsheet .parchment-1:checked ~ .pf-wrapper .condition-exists:checked + label,
-.sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .tab,
-.sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .secondary-table-name,
-.sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .table-name,
-.sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .table-row-name,
-.sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .emphasize-field,
-.sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .boldlabel-check:checked + b:not(.offCase),
-.sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .condition-exists:checked + label {
-    background-color: #2a1d11;
-}
-
-.charsheet .parchment-1:checked ~ .pf-wrapper .table-header,
-.sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .table-header {
-    background-color: darkkhaki;
-}
-
-.charsheet .parchment-1:checked ~ .pf-wrapper .section-state:checked ~ .background-color1,
-
-.sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .section-state:checked ~ .background-color1 {
-    background-color: palegoldenrod;
-}
-
-.charsheet .parchment-1:checked ~ .pf-wrapper .calc,
-.charsheet .parchment-1:checked ~ .pf-wrapper input.calc,
-.sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .calc,
-.sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper input.calc {
-    background-color: #c9c9c9;
+    color: #2a2118;
 }
 
 /* Parchment 2 */
@@ -932,50 +900,18 @@ pf-wrapper,
     background-image: linear-gradient(#f0e6cb, #ddc99d);
     background-position: center top;
     background-size: cover;
-    color: initial;
+    color: #2a2118;
 }
 
-.sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper label,
+.sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper {
+    color: #2a2118;
+}
+
 .sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .small-label2 span:not(.autoexpand),
 .sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .calc,
 .sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper input.calc,
 .sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper input:disabled {
-    color: initial;
-}
-
-.charsheet .parchment-2:checked ~ .pf-wrapper .tab,
-.charsheet .parchment-2:checked ~ .pf-wrapper .secondary-table-name,
-.charsheet .parchment-2:checked ~ .pf-wrapper .table-name,
-.charsheet .parchment-2:checked ~ .pf-wrapper .table-row-name,
-.charsheet .parchment-2:checked ~ .pf-wrapper .emphasize-field,
-.charsheet .parchment-2:checked ~ .pf-wrapper .boldlabel-check:checked + b:not(.offCase),
-.charsheet .parchment-2:checked ~ .pf-wrapper .condition-exists:checked + label,
-
-.sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .tab,
-.sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .secondary-table-name,
-.sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .table-name,
-.sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .table-row-name,
-.sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .emphasize-field,
-.sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .boldlabel-check:checked + b:not(.offCase),
-.sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .condition-exists:checked + label {
-    background-color: #2a1d11;
-}
-
-.charsheet .parchment-2:checked ~ .pf-wrapper .table-header,
-.sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .table-header {
-    background-color: darkkhaki;
-}
-
-.charsheet .parchment-2:checked ~ .pf-wrapper .section-state:checked ~ .background-color1,
-.sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .section-state:checked ~ .background-color1 {
-    background-color: palegoldenrod;
-}
-
-.charsheet .parchment-2:checked ~ .pf-wrapper .calc,
-.charsheet .parchment-2:checked ~ .pf-wrapper input.calc,
-.sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .calc,
-.sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper input.calc {
-    background-color: #c9c9c9;
+    color: #2a2118;
 }
 
 /* button sizing based on arial*/
@@ -2349,7 +2285,7 @@ also need 1 more level in selector or base css will override border */
 .charsheet .parchment-2:checked ~ .pf-wrapper .counted + span::before,
 .charsheet .parchment-2:checked ~ .pf-wrapper .ack-button + .showsect::before,
 .charsheet .parchment-2:checked ~ .pf-wrapper .showarrow + .showsect::before {
-    color: darkslategray;
+    color: #3c2a1a;
 }
 
 .charsheet .showarrow.npc-details-show + .showsect::before {
@@ -3119,8 +3055,8 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 
 .charsheet .parchment-1:checked ~ .pf-wrapper .subnav-hr,
 .charsheet .parchment-2:checked ~ .pf-wrapper .subnav-hr {
-    border-color: darkkhaki;
-    background-color: darkkhaki;
+    border-color: #c9a227;
+    background-color: #c9a227;
 }
 
 .charsheet .npchead-bottom {
@@ -7121,4 +7057,194 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 .sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_attack .sheet-roll-groupc > .sheet-roll-row,
 .sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_spell .sheet-roll-groupc > .sheet-roll-row {
     background-color: #2a221a;
+}
+
+/* V5: texto legivel nas cores do cabecalho (Heading background and border Color) */
+.sheet-rolltemplate-pf_generic .sheet-color-darkgrey,
+.sheet-rolltemplate-pf_ability .sheet-color-darkgrey,
+.sheet-rolltemplate-pf_defense .sheet-color-darkgrey,
+.sheet-rolltemplate-pf_attack .sheet-color-darkgrey,
+.sheet-rolltemplate-pf_spell .sheet-color-darkgrey,
+.sheet-rolltemplate-pf_block .sheet-color-darkgrey {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-red,
+.sheet-rolltemplate-pf_ability .sheet-color-red,
+.sheet-rolltemplate-pf_defense .sheet-color-red,
+.sheet-rolltemplate-pf_attack .sheet-color-red,
+.sheet-rolltemplate-pf_spell .sheet-color-red,
+.sheet-rolltemplate-pf_block .sheet-color-red {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-darkred,
+.sheet-rolltemplate-pf_ability .sheet-color-darkred,
+.sheet-rolltemplate-pf_defense .sheet-color-darkred,
+.sheet-rolltemplate-pf_attack .sheet-color-darkred,
+.sheet-rolltemplate-pf_spell .sheet-color-darkred,
+.sheet-rolltemplate-pf_block .sheet-color-darkred {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-darkorange,
+.sheet-rolltemplate-pf_ability .sheet-color-darkorange,
+.sheet-rolltemplate-pf_defense .sheet-color-darkorange,
+.sheet-rolltemplate-pf_attack .sheet-color-darkorange,
+.sheet-rolltemplate-pf_spell .sheet-color-darkorange,
+.sheet-rolltemplate-pf_block .sheet-color-darkorange {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-darkyellow,
+.sheet-rolltemplate-pf_ability .sheet-color-darkyellow,
+.sheet-rolltemplate-pf_defense .sheet-color-darkyellow,
+.sheet-rolltemplate-pf_attack .sheet-color-darkyellow,
+.sheet-rolltemplate-pf_spell .sheet-color-darkyellow,
+.sheet-rolltemplate-pf_block .sheet-color-darkyellow {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-green,
+.sheet-rolltemplate-pf_ability .sheet-color-green,
+.sheet-rolltemplate-pf_defense .sheet-color-green,
+.sheet-rolltemplate-pf_attack .sheet-color-green,
+.sheet-rolltemplate-pf_spell .sheet-color-green,
+.sheet-rolltemplate-pf_block .sheet-color-green {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-darkgreen,
+.sheet-rolltemplate-pf_ability .sheet-color-darkgreen,
+.sheet-rolltemplate-pf_defense .sheet-color-darkgreen,
+.sheet-rolltemplate-pf_attack .sheet-color-darkgreen,
+.sheet-rolltemplate-pf_spell .sheet-color-darkgreen,
+.sheet-rolltemplate-pf_block .sheet-color-darkgreen {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-blue,
+.sheet-rolltemplate-pf_ability .sheet-color-blue,
+.sheet-rolltemplate-pf_defense .sheet-color-blue,
+.sheet-rolltemplate-pf_attack .sheet-color-blue,
+.sheet-rolltemplate-pf_spell .sheet-color-blue,
+.sheet-rolltemplate-pf_block .sheet-color-blue {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-darkblue,
+.sheet-rolltemplate-pf_ability .sheet-color-darkblue,
+.sheet-rolltemplate-pf_defense .sheet-color-darkblue,
+.sheet-rolltemplate-pf_attack .sheet-color-darkblue,
+.sheet-rolltemplate-pf_spell .sheet-color-darkblue,
+.sheet-rolltemplate-pf_block .sheet-color-darkblue {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-darkpink,
+.sheet-rolltemplate-pf_ability .sheet-color-darkpink,
+.sheet-rolltemplate-pf_defense .sheet-color-darkpink,
+.sheet-rolltemplate-pf_attack .sheet-color-darkpink,
+.sheet-rolltemplate-pf_spell .sheet-color-darkpink,
+.sheet-rolltemplate-pf_block .sheet-color-darkpink {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-teal,
+.sheet-rolltemplate-pf_ability .sheet-color-teal,
+.sheet-rolltemplate-pf_defense .sheet-color-teal,
+.sheet-rolltemplate-pf_attack .sheet-color-teal,
+.sheet-rolltemplate-pf_spell .sheet-color-teal,
+.sheet-rolltemplate-pf_block .sheet-color-teal {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-darkteal,
+.sheet-rolltemplate-pf_ability .sheet-color-darkteal,
+.sheet-rolltemplate-pf_defense .sheet-color-darkteal,
+.sheet-rolltemplate-pf_attack .sheet-color-darkteal,
+.sheet-rolltemplate-pf_spell .sheet-color-darkteal,
+.sheet-rolltemplate-pf_block .sheet-color-darkteal {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-darkcyan,
+.sheet-rolltemplate-pf_ability .sheet-color-darkcyan,
+.sheet-rolltemplate-pf_defense .sheet-color-darkcyan,
+.sheet-rolltemplate-pf_attack .sheet-color-darkcyan,
+.sheet-rolltemplate-pf_spell .sheet-color-darkcyan,
+.sheet-rolltemplate-pf_block .sheet-color-darkcyan {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-purple,
+.sheet-rolltemplate-pf_ability .sheet-color-purple,
+.sheet-rolltemplate-pf_defense .sheet-color-purple,
+.sheet-rolltemplate-pf_attack .sheet-color-purple,
+.sheet-rolltemplate-pf_spell .sheet-color-purple,
+.sheet-rolltemplate-pf_block .sheet-color-purple {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-darkpurple,
+.sheet-rolltemplate-pf_ability .sheet-color-darkpurple,
+.sheet-rolltemplate-pf_defense .sheet-color-darkpurple,
+.sheet-rolltemplate-pf_attack .sheet-color-darkpurple,
+.sheet-rolltemplate-pf_spell .sheet-color-darkpurple,
+.sheet-rolltemplate-pf_block .sheet-color-darkpurple {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-darkviolet,
+.sheet-rolltemplate-pf_ability .sheet-color-darkviolet,
+.sheet-rolltemplate-pf_defense .sheet-color-darkviolet,
+.sheet-rolltemplate-pf_attack .sheet-color-darkviolet,
+.sheet-rolltemplate-pf_spell .sheet-color-darkviolet,
+.sheet-rolltemplate-pf_block .sheet-color-darkviolet {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-saddlebrown,
+.sheet-rolltemplate-pf_ability .sheet-color-saddlebrown,
+.sheet-rolltemplate-pf_defense .sheet-color-saddlebrown,
+.sheet-rolltemplate-pf_attack .sheet-color-saddlebrown,
+.sheet-rolltemplate-pf_spell .sheet-color-saddlebrown,
+.sheet-rolltemplate-pf_block .sheet-color-saddlebrown {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-olive,
+.sheet-rolltemplate-pf_ability .sheet-color-olive,
+.sheet-rolltemplate-pf_defense .sheet-color-olive,
+.sheet-rolltemplate-pf_attack .sheet-color-olive,
+.sheet-rolltemplate-pf_spell .sheet-color-olive,
+.sheet-rolltemplate-pf_block .sheet-color-olive {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-darkolivegreen,
+.sheet-rolltemplate-pf_ability .sheet-color-darkolivegreen,
+.sheet-rolltemplate-pf_defense .sheet-color-darkolivegreen,
+.sheet-rolltemplate-pf_attack .sheet-color-darkolivegreen,
+.sheet-rolltemplate-pf_spell .sheet-color-darkolivegreen,
+.sheet-rolltemplate-pf_block .sheet-color-darkolivegreen {
+    --sheet-pf-text: White;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-darkazure,
+.sheet-rolltemplate-pf_ability .sheet-color-darkazure,
+.sheet-rolltemplate-pf_defense .sheet-color-darkazure,
+.sheet-rolltemplate-pf_attack .sheet-color-darkazure,
+.sheet-rolltemplate-pf_spell .sheet-color-darkazure,
+.sheet-rolltemplate-pf_block .sheet-color-darkazure {
+    --sheet-pf-text: Black;
+}
+
+.sheet-rolltemplate-pf_generic .sheet-color-cyan,
+.sheet-rolltemplate-pf_ability .sheet-color-cyan,
+.sheet-rolltemplate-pf_defense .sheet-color-cyan,
+.sheet-rolltemplate-pf_attack .sheet-color-cyan,
+.sheet-rolltemplate-pf_spell .sheet-color-cyan,
+.sheet-rolltemplate-pf_block .sheet-color-cyan {
+    --sheet-pf-text: Black;
 }

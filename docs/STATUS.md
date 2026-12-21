@@ -29,6 +29,7 @@ do Roll20 fica em `repo/`, fora do versionamento).
 | V2 — Cabeçalho/banner | ✅ concluída | `faseV2-cabecalho.md` |
 | V3 — Templates de rolagem | ✅ concluída | `faseV3-templates.md` |
 | V4 — Cores residuais (azul/preto) | ✅ concluída | `faseV4-cores-residuais.md` |
+| V5 — Pergaminhos e cores do cabeçalho | ✅ concluída | `faseV5-pergaminhos-cores.md` |
 | 4 — Tradução PT-BR | ⏳ pendente | — |
 | 5 — Teste em jogo no Roll20 | ⏳ pendente (precisa da sua mesa) | — |
 | 6 — Publicação / PR | ⏳ pendente (precisa da sua conta) | — |
