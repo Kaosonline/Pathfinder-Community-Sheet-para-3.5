@@ -10,8 +10,7 @@ var optionTemplates = {
     melee_notes: "{{melee_notes=REPLACE}}",
     ranged_notes: "{{ranged_notes=REPLACE}}",
     Grapple_notes: "{{Grapple_notes=REPLACE}}",
-    attack_notes: "{{attack_notes=REPLACE}}",
-    header_image: "{{header_image=REPLACE}}"
+    attack_notes: "{{attack_notes=REPLACE}}"
 },
 optionDefaults = {
     notes: {
@@ -20,17 +19,11 @@ optionDefaults = {
         'Grapple': "@{Grapple-notes}",
         attack: "@{attack-notes}",
         dual: "@{melee-attack-notes}"
-    },
-    image: {
-        melee: "@{header_image-pf_attack-melee}",
-        ranged: "@{header_image-pf_attack-ranged}",
-        'Grapple': "@{header_image-pf_attack-grapple}",
-        dual: "@{header_image-pf_attack-dual}"
     }
 },
 //not used since melee options field actually look at the text..
 //optionAttrs = ["melee-attack-notes", "ranged-attack-notes", "Grapple-notes", "attack-notes", "header_image-pf_attack-melee", "header_image-pf_attack-ranged", "header_image-pf_attack-grapple"],
-optionToggles = ["toggle_attack_melee_notes", "toggle_attack_ranged_notes", "toggle_attack_Grapple_notes", "toggle_attack_attack_notes", "toggle_attack_header_image"],
+optionToggles = ["toggle_attack_melee_notes", "toggle_attack_ranged_notes", "toggle_attack_Grapple_notes", "toggle_attack_attack_notes"],
 optionMacros = ["toggle_global_attack_macro_insert","toggle_global_grapple_macro_insert","toggle_global_ranged_macro_insert","toggle_global_melee_macro_insert",
     "toggle_global_damage_macro_insert","toggle_global_grapple_damage_macro_insert","toggle_global_damage_ranged_macro_insert","toggle_global_melee_damage_macro_insert",
     "global_attack_macro_insert","global_grapple_macro_insert","global_ranged_macro_insert","global_melee_macro_insert",
@@ -67,10 +60,6 @@ export function getOptionText  (prefix, toggleValues, rowValues) {
             optionText += " ";
             optionText += optionTemplates[attackType + "_notes"].replace("REPLACE", optionDefaults.notes[attackType])||"";
         }
-    }
-    if (toggleValues.showheader_image) {
-        optionText += " ";
-        optionText += optionTemplates.header_image.replace("REPLACE", optionDefaults.image[attackType||'melee'])||"";
     }
     if (attackType!=='dual' && !(damageAbility || rowValues[prefix + "damage"] ||
         (parseInt(rowValues[prefix + "damage-dice-num"], 10) && parseInt(rowValues[prefix + "damage-die"], 10)))) {

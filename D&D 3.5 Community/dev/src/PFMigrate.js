@@ -74,11 +74,11 @@ var oldSpellUserFieldDefaults = {
   },
   'macro-text': {
     type: 'text',
-    val: '@{PC-whisper} &{template:pf_spell} {{color}} {{header_image=@{header_image-pf_spell}}} {{name=@{name}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} @{spell_options}',
+    val: '@{PC-whisper} &{template:pf_spell} {{color}} {{name=@{name}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} @{spell_options}',
   },
   'npc-macro-text': {
     type: 'text',
-    val: '@{NPC-whisper} &{template:pf_spell} {{color}} {{header_image=@{header_image-pf_spell}}} {{name=@{name}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} @{spell_options}',
+    val: '@{NPC-whisper} &{template:pf_spell} {{color}} {{name=@{name}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} @{spell_options}',
   },
   isDomain: {
     type: 'checkbox',
@@ -274,77 +274,6 @@ export function migrateSpellRanges(callback) {
   });
 }
 
-/* fixes rolltemplate image urls in dropdown to update urls from solid bkg to transparent. (from old to new val) */
-export function migrateRollTemplateImages() {
-  getAttrs(
-    [
-      'migrated_rolltemplateimages',
-      'header_image-pf_spell',
-      'header_image-pf_attack-melee',
-      'header_image-pf_attack-ranged',
-      'header_image-pf_attack-grapple',
-      'header_image-pf_defense',
-    ],
-    function (v) {
-      var isMigrated = parseInt(v.migrated_rolltemplateimages, 10) || 0,
-        setter = {};
-      try {
-        if (!isMigrated) {
-          setter = _.chain(v)
-            .filter(function (val, attr) {
-              return /\[default\]/.test(val);
-            })
-            .reduce(function (memo, val, attr) {
-              var newval = '';
-              try {
-                switch (attr) {
-                  case 'header_image-pf_spell':
-                    if (val !== '[default](http://imgur.com/9yjOsAD.png)') {
-                      newval = '[default](http://imgur.com/9yjOsAD.png)';
-                    }
-                    break;
-                  case 'header_image-pf_attack-melee':
-                    if (val !== '[default](http://i.imgur.com/AGq5VBG.png)') {
-                      newval = '[default](http://i.imgur.com/AGq5VBG.png)';
-                    }
-                    break;
-                  case 'header_image-pf_attack-ranged':
-                    if (val !== '[default](http://imgur.com/58j2e8P.png)') {
-                      newval = '[default](http://imgur.com/58j2e8P.png)';
-                    }
-                    break;
-                  case 'header_image-pf_attack-grapple':
-                    if (val !== '[default](http://imgur.com/RUJfMGe.png)') {
-                      newval = '[default](http://imgur.com/RUJfMGe.png)';
-                    }
-                    break;
-                  case 'header_image-pf_defense':
-                    if (val !== '[default](http://imgur.com/02fV6wh.png)') {
-                      newval = '[default](http://imgur.com/02fV6wh.png)';
-                    }
-                    break;
-                }
-                if (newval) {
-                  memo[attr] = newval;
-                }
-              } catch (err) {
-                TAS.error('migrateRollTemplateImages: inner error on ' + attr, err);
-              }
-              return memo;
-            }, {})
-            .value();
-        }
-      } catch (erro) {
-        TAS.error('migrateRollTemplateImages outer error', erro);
-      } finally {
-        if (_.size(setter) > 0) {
-          setter['migrated_rolltemplateimages'] = 1;
-          SWUtils.setWrapper(setter, PFConst.silentParams);
-        }
-      }
-    },
-  );
-}
 
 /**addNumberToMacro adds the value to the end of the macro string.
  * so the evaluated value of the returned string equals macroVal + miscVal
@@ -881,7 +810,6 @@ export function migrateConfigFlags(callback, oldversion) {
   migrateNPC(function () {
     migrateHPMisc(done);
   });
-  migrateRollTemplateImages();
   migrateAbilityListFlags();
   migrateWhisperDropdowns();
 }

@@ -30,7 +30,7 @@ export var regularCoreSkills = ["Appraise", "Balance", "Bluff", "Climb", "Concen
 		return memo;
 	}, {}),
 	checkRTArray = ["-ReqTrain", "-ranks"],
-	baseGenMacro = "&{template:pf_generic} @{toggle_accessible_flag} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{header_image=@{header_image-pf_generic-skill}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} ",
+	baseGenMacro = "&{template:pf_generic} @{toggle_accessible_flag} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} ",
 	skillHeaderMacro = "{{name=^{REPLACELOWER} ^{skills} }} ",
 	npcSkillHeaderMacro = "{{name=^{npc} ^{REPLACELOWER} ^{skills} }} ",
 	// 1 is the normal size modifier in size_skill. D&D 3.5: only Hide is size dependent.

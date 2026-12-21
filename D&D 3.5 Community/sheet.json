@@ -84,15 +84,6 @@
       "value": "1"
     },
     {
-      "attribute": "header_images_toggle",
-      "displayname": "Use header images",
-      "displaytranslationkey": "use-header-images",
-      "type": "checkbox",
-      "value": "1",
-      "description": "Include the default header image on roll templates.(NOTE: setting can be overridden by Simple roll templates which do not display header images.)",
-      "descriptiontranslationkey": "header-image-default"
-    },
-    {
       "attribute": "toggle_accessible_flag",
       "displayname": "Use Other Simple Templates",
       "displaytranslationkey": "use-simple-template",

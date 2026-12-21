@@ -58,48 +58,7 @@ export function setRowIds(section) {
 }
 
 /* toggles default header images */
-// D&D 3.5 Community: sem imagens de cabecalho padrao (nenhum asset externo).
-const header_images = {
-  'header_image-pf_spell': '',
-  'header_image-pf_attack-melee': '',
-  'header_image-pf_attack-dual': '',
-  'header_image-pf_attack-ranged': '',
-  'header_image-pf_attack-grapple': '',
-  'header_image-pf_defense': '',
-  'header_image-pf_generic': '',
-  'header_image-pf_ability': '',
-  'header_image-pf_block': '',
-  'header_image-pf_generic-skill': '',
-  'header_image-pf_generic-init': '',
-  'header_image-pf_block-item': '',
-  'header_image-pf_block-check': '',
-};
 
-const header_image_names = Object.keys(header_images);
-on('change:header_images_toggle', function () {
-  getAttrs(header_image_names.concat(['header_images_toggle']), function (values) {
-    const tempToggle = +values.header_images_toggle || 0;
-    let tempImages = {};
-    header_image_names.forEach((image) => {
-      const currentImage = values[image];
-      const defaultImage = header_images[image];
-      if (tempToggle === 0) {
-        // Force everything to None
-        if (currentImage !== '') {
-          tempImages[image] = '';
-        }
-      } else {
-        // Only reset to default if it's currently empty. Respects "Custom"
-        if (currentImage === '') {
-          tempImages[image] = defaultImage;
-        }
-      }
-    });
-    if (Object.keys(tempImages).length > 0) {
-      setAttrs(tempImages, {silent: true});
-    }
-  });
-});
 
 export function registerEventHandlers() {
   //REPEATING SECTIONS set IDs

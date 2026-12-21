@@ -1225,7 +1225,7 @@ export function setDualWieldVals(params, setter, id, updMode) {
     //macroText
     //mainhand attack:
     macroText =
-      '&{template:pf_attack} @{toggle_attack_accessible} @{toggle_rounded_flag} {{header_image=@{header_image-pf_attack-dual}}} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=@{name}}} ' +
+      '&{template:pf_attack} @{toggle_attack_accessible} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=@{name}}} ' +
       '{{attack=[[ 1d20cs>[[ @{repeating_weapon_' +
       params.mainhand_id +
       '_crit-target} ]] + [[@{repeating_weapon_' +
