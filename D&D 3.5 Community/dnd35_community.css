@@ -548,9 +548,9 @@
 
 .charsheet button[type="roll"]:not(.command-button) {
     align-items: center;
-    background-color: black;
+    background-color: #3c2a1a;
     border: none;
-    color: white;
+    color: #e8cf7a;
     cursor: pointer;
     display: inline-flex;
     font-size: 1.5rem;
@@ -906,7 +906,7 @@ pf-wrapper,
 .sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .emphasize-field,
 .sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .boldlabel-check:checked + b:not(.offCase),
 .sheet-darkmode .tab-content .charsheet .parchment-1:checked ~ .pf-wrapper .condition-exists:checked + label {
-    background-color: #2f4f4f;
+    background-color: #2a1d11;
 }
 
 .charsheet .parchment-1:checked ~ .pf-wrapper .table-header,
@@ -958,7 +958,7 @@ pf-wrapper,
 .sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .emphasize-field,
 .sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .boldlabel-check:checked + b:not(.offCase),
 .sheet-darkmode .tab-content .charsheet .parchment-2:checked ~ .pf-wrapper .condition-exists:checked + label {
-    background-color: #2f4f4f;
+    background-color: #2a1d11;
 }
 
 .charsheet .parchment-2:checked ~ .pf-wrapper .table-header,
@@ -1379,8 +1379,8 @@ also need 1 more level in selector or base css will override border */
     display: table-cell;
     text-align: center;
     vertical-align: middle;
-    color: White;
-    background-color: #4a6486;
+    color: #ead9ab;
+    background-color: #3c2a1a;
     min-width: 6.4rem;
     cursor: default;
 }
@@ -1711,7 +1711,7 @@ also need 1 more level in selector or base css will override border */
 
 /* emphasize ranks column */
 .charsheet .skills div span.table-cell:nth-child(4) {
-    background-color: #556677;
+    background-color: #e0cd96;
     min-width: 3.5em;
     padding: 0 2px 2px 2px;
 }
@@ -1728,8 +1728,8 @@ also need 1 more level in selector or base css will override border */
 
 .charsheet .skills .table-row:hover {
     color: initial;
-    background-color: #f0f8ff;
-    outline: 1px solid #617c9f;
+    background-color: #f3e8c9;
+    outline: 1px solid #c9a227;
 }
 
 .charsheet .skills button[type="roll"] {
@@ -2440,8 +2440,8 @@ also need 1 more level in selector or base css will override border */
 
 .charsheet .table.npc-header {
     align-items: center;
-    background-color: black;
-    color: White;
+    background-color: #3c2a1a;
+    color: #ead9ab;
     display: inline-flex;
     flex-direction: row;
     line-height: 1em;
@@ -2466,8 +2466,8 @@ also need 1 more level in selector or base css will override border */
 }
 
 .charsheet .table.npc-header .table-cell input {
-    background-color: black !important;
-    color: White !important;
+    background-color: #f5eedb !important;
+    color: #2a2118 !important;
     font-weight: bold;
     line-height: 1em;
     white-space: nowrap;
@@ -2707,8 +2707,8 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 .charsheet .minimize-show:checked ~ .lock-show + span::before,
 .charsheet .csstextbutton:checked + span,
 .charsheet .cssbutton:checked + span::before {
-    background-color: #4a6486;
-    color: #DDDDDD;
+    background-color: #3c2a1a;
+    color: #e8cf7a;
 }
 
 /* .charsheet .cssbutton.readonly-show:not(:checked) + span::before, */
@@ -2858,8 +2858,8 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 .charsheet .cssbutton.readonly-show:checked + span::before {
     content: 'p';
     font-family: 'Pictos';
-    background-color: #4a6486;
-    color: #fff;
+    background-color: #3c2a1a;
+    color: #e8cf7a;
     border: transparent;
 }
 
@@ -3025,9 +3025,9 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 .tab-content .charsheet .boldlabel-check:checked + label b:not(.offCase),
 .tab-content .charsheet .condition-exists:checked + label,
 .tab-content .charsheet .monster-indicator label:has(.condition-exists) {
-    background-color: #4a6486;
+    background-color: #c9a227;
     border-radius: 3px;
-    color: White;
+    color: #2a1d11;
 }
 
 .charsheet .boldlabel-check + b,
@@ -3335,8 +3335,8 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 .charsheet .repcontrol_del,
 .charsheet .repcontrol_move {
     display: block;
-    background: black;
-    color: White !important;
+    background: #3c2a1a;
+    color: #e8cf7a !important;
     border: none;
     box-shadow: none;
     width: 2em;
@@ -3559,10 +3559,10 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 .charsheet .text-button span {
     text-align: left;
     font-size: 1.6rem;
-    background-color: Black;
+    background-color: #3c2a1a;
     font-weight: normal;
     font-style: normal;
-    color: White;
+    color: #e8cf7a;
 }
 
 .charsheet .small-label2.autoexpand span:not(.autoexpand) {
@@ -3871,8 +3871,8 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 
 .charsheet .table-name,
 .charsheet .nontable-name {
-    background-color: Black;
-    color: White;
+    background-color: #3c2a1a;
+    color: #ead9ab;
     cursor: default;
     display: table-caption;
     font-weight: normal;
@@ -4243,15 +4243,15 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 
 .charsheet .section-state:checked ~ .background-color1,
 .charsheet .section-state:checked ~ .background-color1.custrepeating-border {
-    background-color: #f0f8ff;
-    border-color: #617c9f;
+    background-color: #efe4c8;
+    border-color: #b9a67a;
 }
 
 .sheet-darkmode .tab-content .charsheet .section-state:checked ~ .background-color1,
 .sheet-darkmode .tab-content .charsheet .section-state:checked ~ .background-color1.custrepeating-border {
-    background-color: #151f28;
-    border-color: #617c9f;
-    color: #9f9f9f;
+    background-color: #2a221a;
+    border-color: #b9a67a;
+    color: #e8dcc0;
 }
 
 .charsheet .monster-indicator {
@@ -4267,7 +4267,7 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 }
 
 .charsheet .announcements {
-    background-color: #f0f8ff;
+    background-color: #f5eedb;
     display: block;
     margin-top: -5px;
     position: absolute;
@@ -5656,7 +5656,7 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 .sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_spell .sheet-roll-groupi > .sheet-roll-row:first-child,
 .sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_attack .sheet-roll-groupc > .sheet-roll-row:first-child,
 .sheet-rolltemplate-darkmode.sheet-rolltemplate-pf_spell .sheet-roll-groupc > .sheet-roll-row:first-child {
-    background-color: #000;
+    background-color: #2a221a;
 }
 
 /* make the vs so and so transparent
@@ -5684,9 +5684,9 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 .sheet-rolltemplate-pf_attack .inlinerollresult,
 .sheet-rolltemplate-pf_spell .inlinerollresult,
 .sheet-rolltemplate-pf_block .inlinerollresult {
-    color: White;
-    background-color: Black;
-    border-color: Black;
+    color: #e8cf7a;
+    background-color: #2a1d11;
+    border-color: #c9a227;
     min-width: 2rem;
     text-align: center;
     display: inline-block;
@@ -6681,8 +6681,8 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 
 .charsheet .emphasize-field,
 .charsheet .table-header.emphasize-field {
-    background-color: #556677;
-    color: white;
+    background-color: #e0cd96;
+    color: #2a1d11;
 }
 
 .charsheet .emphasize-field input,
