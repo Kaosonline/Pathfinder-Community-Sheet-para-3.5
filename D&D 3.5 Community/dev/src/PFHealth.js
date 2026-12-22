@@ -210,17 +210,6 @@ export function migrate (callback, oldversion){
 		ensureNPCHPZero();
 	}
 }
-/** migrateDeathThreshold - o padrao antigo do Death Threshold era -CON (regra Pathfinder);
- * no D&D 3.5 a morte ocorre em -10. So troca se o campo ainda tiver o valor padrao antigo.
- */
-function migrateDeathThreshold () {
-	getAttrs(['death_threshold-macro-text'], function (v) {
-		if ((v['death_threshold-macro-text'] || '').replace(/\s/g, '') === '-@{CON}') {
-			SWUtils.setWrapper({'death_threshold-macro-text': '-10'}, PFConst.silentParams);
-		}
-	});
-}
-
 export var recalculate = TAS.callback(function PFHealthRecalculate(callback, silently, oldversion) {
 	var done = _.once(function () {
 		TAS.info("leaving PFHealth.recalculate");
@@ -235,7 +224,6 @@ export var recalculate = TAS.callback(function PFHealthRecalculate(callback, sil
 		updateTempMaxHP(callUpdateMaxHPLookup);
 	});
 	//TAS.debug("at PFHealth.recalculate");
-	migrateDeathThreshold();
 	migrate(callUpdateTempHP,oldversion);
 });
 function registerEventHandlers () {

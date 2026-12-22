@@ -3656,12 +3656,6 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
     width: auto;
 }
 
-.charsheet .hit-points-calcs2 .linked-tablecell {
-    grid-template-columns: 2fr 1fr;
-    margin-right: -5em;
-    position: relative;
-}
-
 .charsheet .hit-point-calcs {
     width: calc(70% - 4px);
     display: inline-block;
@@ -7670,7 +7664,7 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 }
 
 .charsheet .hit-point-calcs .hit-points-calcs2 {
-    width: calc(50% - 4px);
+    width: 100%;
 }
 
 .charsheet .hit-points .table-cell > input[type="number"]:not(.linked-cellfield):not(.macro-text-inline):not(.error-mshow),
