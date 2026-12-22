@@ -94,6 +94,21 @@ Espelhados da aba de magias:
 - A DC das powers agora soma Save DC Misc + Buff.
 - 4 chaves i18n novas; harness com 66 asserts (inclui ML 10 -> 50/200/800).
 
+## Redesenho completo (2026-12-22)
+
+- Layout em tres blocos: Manifesting (com **foco psionico**) | Power Points
+  (Total/Base/Bonus/**Spent automatico**/Misc manual/Remaining); Power Level
+  Check | Power Ranges | Roll adjustments; Powers; Psi-like abilities.
+- **PP gastos automaticos**: `Spent = Misc + soma(powers: usados x (custo + augment))`,
+  recalculado ao editar/adicionar/remover powers.
+- **Augment numerico** por power (`power-augment-cost`) somando no custo.
+- **Resumo de powers por nivel** (0-9): contadores readonly (`psionic-powers-known-N`).
+- **Psi-like abilities**: secao repetivel com nome, usados, maximo, notas e macro
+  gerada pelo worker.
+- Removido o bloco global "Macro Field Info".
+- 5 chaves i18n novas; harness com 73 asserts (PP automatico, augment,
+  resumo por nivel, ranges).
+
 ## Pendente
 
 - Teste em jogo (fase 5): toggle ligado/desligado, PP, DC e macro das powers.
