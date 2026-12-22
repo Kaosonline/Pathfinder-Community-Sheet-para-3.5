@@ -7816,3 +7816,47 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 .charsheet .repeating_ability .custrepeating-border details.extra-sect {
     flex: 1 1 100%;
 }
+
+/* compacto: HP, Initiative e Speed em 3 quadrados lado a lado */
+.charsheet .pf-wrapper.is-readonly .tab99:not(:checked) ~ .section-core .h2-section.hit-points,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.hit-points,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.speeds {
+    box-sizing: border-box;
+    flex-grow: 0;
+    float: left;
+    margin: .1rem .125em;
+    max-width: none;
+    min-width: 0;
+    width: calc(33.33% - 4px);
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .row.row2.flex-col {
+    flex-flow: row wrap !important;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .row.row2.flex-col > .flex-row {
+    display: contents !important;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.hit-points .table,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.speeds .table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.speeds .table-header,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.speeds .table-cell {
+    padding: 0 .1em;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.speeds input[type="number"] {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table {
+    width: 100%;
+}
