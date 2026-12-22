@@ -1428,14 +1428,11 @@
                                         <span class="table-header" data-i18n-title="hit-dice-desc" data-i18n="number-hit-dice-abbrv"># HD</span>
                                         <span class="table-header" data-i18n-title="hit-die-desc" data-i18n="d-hit-die">d(hitdie)</span>
                                         <span class="table-header" data-i18n="hit-points-abbrv">hp</span>
-                                        <span class="table-header not-C-or-D-sect"></span>
                                         <span class="table-header" data-i18n-title="base-attack-bonus" data-i18n-aria-label="base-attack-bonus" data-i18n="base-attack-bonus-abbrv">BAB</span>
                                         <span class="table-header" data-i18n-title="fortitude-save" data-i18n-aria-label="fortitude-save" data-i18n="fortitude-abbrv">Fort</span>
                                         <span class="table-header" data-i18n-title="reflex-save" data-i18n-aria-label="reflex-save" data-i18n="reflex-abbrv">Ref</span>
                                         <span class="table-header" data-i18n-title="willpower-save-abbrv" data-i18n-aria-label="will-save" data-i18n="willpower-abbrv">Will</span>
                                         <span class="table-header" data-i18n-title="skills-per-hit-die" data-i18n-aria-label="skills-per-hit-die" data-i18n="skills-per-hit-die-abbrv">Skills/HD</span>
-                                        <span class="table-header not-C-or-D-sect"></span>
-                                        <span class="table-header not-C-or-D-sect"></span>
                                     </div>
                                     <div class="table-row">
                                         <span class="table-cell" data-i18n-title="type-or-sub-type" style="padding-left:0.5em;"><b><span data-i18n="type">Type</span></b></span>
@@ -1596,7 +1593,7 @@
                                 <span class="table-name secondary-table-name nowrap" data-i18n="death-threshold">Death Threshold</span>
                                 <div class="table-group-head">
                                     <span class="table-row">
-                                        <span class="table-headr number super note-a" data-i18n-title="death-threshold-title" data-i18n-aria-label="death-threshold-title" data-i18n="macro" title="Death threshold calculation. Normally this is -10" aria-label="Death threshold calculation. Normally this is -10">Macro</span>
+                                        <span class="table-header number super note-a" data-i18n-title="death-threshold-title" data-i18n-aria-label="death-threshold-title" data-i18n="macro" title="Death threshold calculation. Normally this is -10" aria-label="Death threshold calculation. Normally this is -10">Macro</span>
                                         <span class="table-header" data-i18n-title="death-threshold-total-title" data-i18n-aria-label="death-threshold-total-title" data-i18n="total" title="Point at which character death occurs." aria-label="Point at which character death occurs.">Total</span>
                                     </span>
                                 </div>
@@ -1661,7 +1658,6 @@
                                             <input type="number" title="@{init-ability-mod}" name="attr_init-ability-mod" value="0" class="calc sect-inverse" readonly />
                                             <span class="show-readonly inverse-readonly"><br><span data-i18n="modifier-abbrv">Mod</span></span>
                                         </span>
-                                        <span class="divider hide-readonly">+</span>
                                         <span class="divider hide-readonly">+</span>
                                         <span class="table-cell linked-tablecell hide-readonly">
                                             <input type="checkbox" name="attr_init-misc-mod_error" class="error-mshow" value="1">
@@ -1842,7 +1838,6 @@
                                 </span>
                                 <span class="table-cell"><input title="@{Fort-ability-mod}" type="number" name="attr_Fort-ability-mod" value="0" class="calc narrow-numbers" readonly /></span>
                                 <span class="divider">+</span>
-                                <span class="divider">+</span>
                                 <span class="table-cell"><input title="@{Fort-resist}" type="number" name="attr_Fort-resist" value="0" /></span>
                                 <span class="divider">+</span>
                                 <span class="table-cell linked-tablecell extra-sect">
@@ -1886,7 +1881,6 @@
                                 </span>
                                 <span class="table-cell"><input title="@{Ref-ability-mod}" type="number" name="attr_Ref-ability-mod" value="0" class="calc narrow-numbers" readonly /></span>
                                 <span class="divider">+</span>
-                                <span class="divider">+</span>
                                 <span class="table-cell"><input title="@{Ref-resist}" type="number" name="attr_Ref-resist" value="0" /></span>
                                 <span class="divider">+</span>
                                 <span class="table-cell linked-tablecell extra-sect">
@@ -1929,7 +1923,6 @@
                                     </select>
                                 </span>
                                 <span class="table-cell"><input title="@{Will-ability-mod}" type="number" name="attr_Will-ability-mod" value="0" class="calc narrow-numbers" readonly /></span>
-                                <span class="divider">+</span>
                                 <span class="divider">+</span>
                                 <span class="table-cell"><input title="@{Will-resist}" type="number" name="attr_Will-resist" value="0" /></span>
                                 <span class="divider">+</span>
@@ -6568,10 +6561,10 @@
                                         <br>
                                         <span data-i18n="type">Type</span>
                                     </span>
-                                    <span class="table-cell small-label" style="width:0.1%;"><input title="@{repeating_racial-trait_$X_used}" type="number" name="attr_used" value="0" /><br><span data-i18n="uses">Uses</span></span>
-                                    <span class="divider-lg" style="width:0.1%;">/</span>
+                                    <span class="table-cell small-label"><input title="@{repeating_racial-trait_$X_used}" type="number" name="attr_used" value="0" /><br><span data-i18n="uses">Uses</span></span>
+                                    <span class="divider-lg">/</span>
                                     <input type="checkbox" name="attr_used_max_error" class="error-mshow" value="1" />
-                                    <span class="table-cell small-label highlight" style="width:0.1%;"><input title="@{repeating_racial-trait_$X_used|max}" type="number" name="attr_used_max" value="" class="calc" readonly /><br><span data-i18n="maximum-abbrv">Max</span></span>
+                                    <span class="table-cell small-label highlight"><input title="@{repeating_racial-trait_$X_used|max}" type="number" name="attr_used_max" value="" class="calc" readonly /><br><span data-i18n="maximum-abbrv">Max</span></span>
                                     <span class="table-cell small-label sect highlight hide-readonly" style="width:7%;"><textarea class="macro-text-inline both" title="@{repeating_racial-trait_$X_max-calculation}" name="attr_max-calculation" data-i18n-placeholder="equation-macro-place"></textarea><br><span data-i18n="maximum-calculation-abbrv">Max Calc</span></span>
                                     <div class="sect expand hide-readonly">
                                         <input type="checkbox" class="showarrow desc-show" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" aria-label="Show Description" name="attr_description-show" value="1" />
@@ -6817,7 +6810,7 @@
                                     <input type="hidden" name="attr_spellclass-0-savedc-mod" value="0" />
                                     <span class="table-cell narrow-numbers"><input title="@{spellclass-0-savedc-misc}" type="number" name="attr_spellclass-0-savedc-misc" value="0" /></span>
                                     <span class="divider">+</span>
-                                    <input type="number" class="calc narrow-numbers" name="attr_buff_SpellDC_0-total" value="0" title="@{buff_SpellDC_0-total}" readonly />
+                                    <span class="table-cell"><input type="number" class="calc narrow-numbers" name="attr_buff_SpellDC_0-total" value="0" title="@{buff_SpellDC_0-total}" readonly /></span>
                                     <span class="table-cell linked-tablecell" style="display: table-cell;">
                                         <input type="checkbox" name="attr_spellclass-0-SP-mod_error" class="error-mshow" value="1">
                                         <input type="text" class="highlight linked-cellfield macro-text-inline float-right" title="@{spellclass-0-SP_misc}" name="attr_spellclass-0-SP_misc" data-i18n-placeholder="equation-macro-place" placeholder="#/Equation" />
@@ -6877,6 +6870,7 @@
                                             <span class="table-header divider"></span>
                                             <span class="table-header" data-i18n="bonus-spells">Bonus Spells</span>
                                             <span class="table-header advanced-spell-option divider"></span>
+                                            <span class="table-header advanced-spell-option" data-i18n="miscellaneous-abbrv">Misc</span>
                                             <span class="table-header sect2 left-border" data-i18n="spells-known">Spells Known</span>
                                         </div>
                                     </div>
@@ -6884,9 +6878,9 @@
                                         <div class="table-row">
                                             <span class="table-cell"><input title="@{spellclass-0-level-0-savedc}" type="number" name="attr_spellclass-0-level-0-savedc" value="10" class="calc" readonly /></span>
                                             <span class="table-cell right-border">0</span>
-                                            <span class="table-cell"><input title="@{spellclass-0-level-0-spells-per-day}" type="number" name="attr_spellclass-0-level-0-spells-per-day" value="0" /></span>
-                                            <span class="table-cell noshow"></span>
-                                            <span class="table-cell noshow"></span>
+                                            <span class="table-cell sect"><input title="@{spellclass-0-level-0-spells-per-day}" type="number" name="attr_spellclass-0-level-0-spells-per-day" value="0" /></span>
+                                            <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-0-level-0-spells-per-day}" type="number" name="attr_spellclass-0-level-0-spells-per-day" value="0" class="calc" readonly /></span>
+                                            <span class="table-cell sect2 sect-inverse"><input title="@{spellclass-0-level-0-spells-per-day}" type="number" name="attr_spellclass-0-level-0-spells-per-day" value="0" class="calc" readonly /></span>
                                             <span class="divider">/</span>
                                             <span class="table-cell"><input title="@{spellclass-0-level-0-spells-per-day|max}" type="number" name="attr_spellclass-0-level-0-spells-per-day_max" value="0" class="calc" readonly /></span>
                                             <span class="divider">=</span>
@@ -7235,7 +7229,7 @@
                                     <input type="hidden" name="attr_spellclass-1-savedc-mod" value="0" />
                                     <span class="table-cell narrow-numbers"><input title="@{spellclass-1-savedc-misc}" type="number" name="attr_spellclass-1-savedc-misc" value="0" /></span>
                                     <span class="divider">+</span>
-                                    <input type="number" class="calc narrow-numbers" name="attr_buff_SpellDC_1-total" value="0" title="@{buff_SpellDC_1-total}" readonly />
+                                    <span class="table-cell"><input type="number" class="calc narrow-numbers" name="attr_buff_SpellDC_1-total" value="0" title="@{buff_SpellDC_1-total}" readonly /></span>
                                     <span class="table-cell linked-tablecell" style="display: table-cell;">
                                         <input type="checkbox" name="attr_spellclass-1-SP-mod_error" class="error-mshow" value="1">
                                         <input type="text" class="highlight linked-cellfield macro-text-inline float-right" title="@{spellclass-1-SP_misc}" name="attr_spellclass-1-SP_misc" data-i18n-placeholder="equation-macro-place" placeholder="#/Equation" />
@@ -7295,6 +7289,7 @@
                                             <span class="table-header divider"></span>
                                             <span class="table-header" data-i18n="bonus-spells">Bonus Spells</span>
                                             <span class="table-header divider advanced-spell-option"></span>
+                                            <span class="table-header advanced-spell-option" data-i18n="miscellaneous-abbrv">Misc</span>
                                             <span class="table-header sect2 left-border" data-i18n="spells-known">Spells Known</span>
                                         </div>
                                     </div>
@@ -7302,9 +7297,9 @@
                                         <div class="table-row">
                                             <span class="table-cell"><input title="@{spellclass-1-level-0-savedc}" type="number" name="attr_spellclass-1-level-0-savedc" value="10" class="calc" readonly /></span>
                                             <span class="table-cell right-border">0</span>
-                                            <span class="table-cell"><input title="@{spellclass-1-level-0-spells-per-day}" type="number" name="attr_spellclass-1-level-0-spells-per-day" value="0" /></span>
-                                            <span class="table-cell noshow"></span>
-                                            <span class="table-cell noshow"></span>
+                                            <span class="table-cell sect"><input title="@{spellclass-1-level-0-spells-per-day}" type="number" name="attr_spellclass-1-level-0-spells-per-day" value="0" /></span>
+                                            <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-1-level-0-spells-per-day}" type="number" name="attr_spellclass-1-level-0-spells-per-day" value="0" class="calc" readonly /></span>
+                                            <span class="table-cell sect2 sect-inverse"><input title="@{spellclass-1-level-0-spells-per-day}" type="number" name="attr_spellclass-1-level-0-spells-per-day" value="0" class="calc" readonly /></span>
                                             <span class="divider">/</span>
                                             <span class="table-cell"><input title="@{spellclass-1-level-0-spells-per-day|max}" type="number" name="attr_spellclass-1-level-0-spells-per-day_max" value="0" class="calc" readonly /></span>
                                             <span class="divider">=</span>
@@ -7653,7 +7648,7 @@
                                     <input type="hidden" name="attr_spellclass-2-savedc-mod" value="0" />
                                     <span class="table-cell narrow-numbers"><input title="@{spellclass-2-savedc-misc}" type="number" name="attr_spellclass-2-savedc-misc" value="0" /></span>
                                     <span class="divider">+</span>
-                                    <input type="number" class="calc narrow-numbers" name="attr_buff_SpellDC_2-total" value="0" title="@{buff_SpellDC_2-total}" readonly />
+                                    <span class="table-cell"><input type="number" class="calc narrow-numbers" name="attr_buff_SpellDC_2-total" value="0" title="@{buff_SpellDC_2-total}" readonly /></span>
                                     <span class="table-cell linked-tablecell" style="display: table-cell;">
                                         <input type="checkbox" name="attr_spellclass-2-SP-mod_error" class="error-mshow" value="1">
                                         <input type="text" class="highlight linked-cellfield macro-text-inline float-right" title="@{spellclass-2-SP_misc}" name="attr_spellclass-2-SP_misc" data-i18n-placeholder="equation-macro-place" placeholder="#/Equation" />
@@ -7713,6 +7708,7 @@
                                             <span class="table-header divider"></span>
                                             <span class="table-header" data-i18n="bonus-spells">Bonus Spells</span>
                                             <span class="table-header divider advanced-spell-option"></span>
+                                            <span class="table-header advanced-spell-option" data-i18n="miscellaneous-abbrv">Misc</span>
                                             <span class="table-header sect2 left-border" data-i18n="spells-known">Spells Known</span>
                                         </div>
                                     </div>
@@ -7720,9 +7716,9 @@
                                         <div class="table-row">
                                             <span class="table-cell"><input title="@{spellclass-2-level-0-savedc}" type="number" name="attr_spellclass-2-level-0-savedc" value="10" class="calc" readonly /></span>
                                             <span class="table-cell right-border">0</span>
-                                            <span class="table-cell"><input title="@{spellclass-2-level-0-spells-per-day}" type="number" name="attr_spellclass-2-level-0-spells-per-day" value="0" /></span>
-                                            <span class="table-cell noshow"></span>
-                                            <span class="table-cell noshow"></span>
+                                            <span class="table-cell sect"><input title="@{spellclass-2-level-0-spells-per-day}" type="number" name="attr_spellclass-2-level-0-spells-per-day" value="0" /></span>
+                                            <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-2-level-0-spells-per-day}" type="number" name="attr_spellclass-2-level-0-spells-per-day" value="0" class="calc" readonly /></span>
+                                            <span class="table-cell sect2 sect-inverse"><input title="@{spellclass-2-level-0-spells-per-day}" type="number" name="attr_spellclass-2-level-0-spells-per-day" value="0" class="calc" readonly /></span>
                                             <span class="divider">/</span>
                                             <span class="table-cell"><input title="@{spellclass-2-level-0-spells-per-day|max}" type="number" name="attr_spellclass-2-level-0-spells-per-day_max" value="0" class="calc" readonly /></span>
                                             <span class="divider">=</span>
@@ -8649,7 +8645,7 @@
                 <div class="cheat"></div>
                 <input class="showarrow h2arrow" type="checkbox" name="attr_other-items-show" data-i18n-aria-label="other-items" data-i18n-title="showsect-cmd" value="1" checked />
                 <h2 class="clickheader showsect"><label data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" data-i18n="other-items">Other Items</label></h2>
-                <div class="h2-section other-items" style="height:auto;">
+                <div class="h2-section other-items wide-readonly" style="height:auto;">
                     <span class="nontable-name" title="Freeform other items" data-i18n="other-items">Other Items</span>
                     <textarea name="attr_other_items_treasure" title="@{other_items_treasure}" placeholder="Other equipment or property" class="entry-wide notes"></textarea>
                 </div>
@@ -9911,6 +9907,7 @@
                                 <span class="table-header" data-i18n="total">Total</span>
                                 <span class="table-header"></span>
                                 <span class="table-header" data-i18n="concentration">Concentration</span>
+                                <span class="table-header"></span>
                                 <span class="table-header" data-i18n="miscellaneous-abbrv">Misc</span>
                                 <span class="table-header"></span>
                                 <span class="table-header" data-i18n="ability">Ability</span>
@@ -9955,6 +9952,7 @@
                                 <span class="table-header" data-i18n="total">Total</span>
                                 <span class="table-header"></span>
                                 <span class="table-header" data-i18n="concentration">Concentration</span>
+                                <span class="table-header"></span>
                                 <span class="table-header" data-i18n="miscellaneous-abbrv">Misc</span>
                                 <span class="table-header"></span>
                                 <span class="table-header" data-i18n="ability">Ability</span>
@@ -9999,6 +9997,7 @@
                                 <span class="table-header" data-i18n="total">Total</span>
                                 <span class="table-header"></span>
                                 <span class="table-header" data-i18n="concentration">Concentration</span>
+                                <span class="table-header"></span>
                                 <span class="table-header" data-i18n="miscellaneous-abbrv">Misc</span>
                                 <span class="table-header"></span>
                                 <span class="table-header" data-i18n="ability">Ability</span>

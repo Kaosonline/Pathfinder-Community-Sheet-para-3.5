@@ -2196,7 +2196,7 @@ also need 1 more level in selector or base css will override border */
     align-items: stretch;
 }
 
-.charsheet .spells-per-day .table.table-header {
+.charsheet .spells-per-day .table .table-header {
     white-space: normal;
     word-break: break-word;
 }
@@ -6143,7 +6143,7 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 
 .charsheet .pf-wrapper.is-readonly .tab99:checked ~ .section-defenses .h2-section.defense-grid {
     margin: 0.2rem;
-    width: calc(50% - 6px);
+    width: 69%;
 }
 
 .charsheet .pf-wrapper.is-readonly .section-attacks .h2-section.attack-grid {
@@ -6433,7 +6433,7 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     font-size: 80%;
 }
 
-.charsheet .pf-wrapper.is-readonly .tab99:not(:checked) ~ .section-skills skilllist {
+.charsheet .pf-wrapper.is-readonly .tab99:not(:checked) ~ .section-skills .skilllist {
     width: 100%;
 }
 
@@ -6543,8 +6543,8 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     display: none;
 }
 
-.charsheet .pf-wrapper.is-readonly .tab99:not(:checked) ~ .saves-table .divider,
-.charsheet .pf-wrapper.is-readonly .tab99:not(:checked) ~ .saves-table .divider-lg {
+.charsheet .pf-wrapper.is-readonly .section-defenses .saves-table .divider,
+.charsheet .pf-wrapper.is-readonly .section-defenses .saves-table .divider-lg {
     display: none;
 }
 
@@ -7479,4 +7479,308 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 .charsheet .section-psionic .repeating-fields details.extra-sect[open]:hover summary + *,
 .charsheet .section-psionic .repeating-fields details.extra-sect[open]:focus-within summary + * {
     box-shadow: none;
+}
+
+/* ===== alinhamento geral: celulas/tabelas preenchem nos dois modos ===== */
+/* inputs filhos diretos de .table-cell esticam (exclui equacoes/highlight/macro/bigger-total/autoexpand) */
+.charsheet .pf-wrapper.is-readonly .table-cell > input[type="number"]:not(.linked-cellfield):not(.error-mshow):not(.highlight):not(.macro-text-inline):not(.bigger-total):not(.autoexpand),
+.charsheet .pf-wrapper.is-editmode .table-cell > input[type="number"]:not(.linked-cellfield):not(.error-mshow):not(.highlight):not(.macro-text-inline):not(.bigger-total):not(.autoexpand),
+.charsheet .pf-wrapper.is-readonly .table-cell > input[type="text"]:not(.linked-cellfield):not(.error-mshow):not(.highlight):not(.macro-text-inline):not(.autoexpand),
+.charsheet .pf-wrapper.is-editmode .table-cell > input[type="text"]:not(.linked-cellfield):not(.error-mshow):not(.highlight):not(.macro-text-inline):not(.autoexpand),
+.charsheet .pf-wrapper.is-readonly .table-cell > select:not(.select-small):not(.linked-cellfield),
+.charsheet .pf-wrapper.is-editmode .table-cell > select:not(.select-small):not(.linked-cellfield) {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+/* spell fail tem o % ao lado do input */
+.charsheet .section-defenses .armor-shield input[name$="-spell-fail"] {
+    width: calc(100% - 1em) !important;
+}
+
+/* Skills: totais da tabela de pericias + piso dos macros */
+.charsheet .section-skills .skills .table-cell > input[type="number"]:not(.linked-cellfield):not(.error-mshow):not(.highlight) {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+.charsheet .section-skills .skills .table-cell > input.macro-text-inline,
+.charsheet .section-skills .skills .table-cell > textarea.skill-macro-text {
+    min-width: 0;
+}
+
+.charsheet .section-skills .skill-options select {
+    width: 100% !important;
+}
+
+.charsheet .section-skills .table-rightcell {
+    max-width: none;
+    width: auto;
+}
+
+/* Psionic compacto: restaura display de tabela (o generico vira block e separa header/corpo) */
+.charsheet .pf-wrapper.is-readonly .section-psionic .table.h3-section {
+    display: table;
+}
+
+.charsheet .section-psionic .psionic-top .table,
+.charsheet .section-psionic .psionic-powers-summary {
+    table-layout: fixed;
+}
+
+.charsheet .section-psionic .psionic-powers-summary input[type="number"] {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+.charsheet .pf-wrapper.is-readonly .section.section-psionic > .h2-section.repeating-fields:not(.wide-readonly) {
+    width: calc(100% - 4px);
+}
+
+/* psi-like: mesmo flex das powers */
+.charsheet .section-psionic .repeating_psi-like .custrepeating-border {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15em .35em;
+}
+
+.charsheet .section-psionic .repeating_psi-like .custrepeating-border .small-label2 {
+    align-items: stretch;
+    margin: 0;
+    place-items: stretch;
+}
+
+.charsheet .section-psionic .repeating_psi-like .custrepeating-border .entry-25p {
+    flex: 3 1 10em;
+    width: auto;
+}
+
+.charsheet .section-psionic .repeating_psi-like .custrepeating-border .entry-med {
+    flex: 2 1 8em;
+    width: auto;
+}
+
+.charsheet .section-psionic .repeating_psi-like .custrepeating-border .narrow-numbers {
+    flex: 1 1 3.5em;
+    min-width: 3.5em;
+}
+
+.charsheet .section-psionic .repeating_psi-like .custrepeating-border .repeating-rollbutton {
+    flex: 0 0 2em;
+}
+
+.charsheet .section-psionic .repeating_psi-like .custrepeating-border .small-label2 input,
+.charsheet .section-psionic .repeating_psi-like .custrepeating-border .small-label2 textarea,
+.charsheet .section-psionic .repeating_psi-like .custrepeating-border .small-label2 select {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+.charsheet .section-psionic .repeating_psi-like .custrepeating-border .small-label2 span {
+    align-self: center;
+}
+
+.charsheet .section-psionic .repeating_psi-like .custrepeating-border textarea.macro-text {
+    flex: 1 1 100%;
+}
+
+/* Spells compacto: espelho do expandido (tabelas 100% da meia-coluna) */
+.charsheet .pf-wrapper.is-readonly .section-spells .spellclass-level,
+.charsheet .pf-wrapper.is-readonly .section-spells .spellclass-concentration,
+.charsheet .pf-wrapper.is-readonly .section-spells .spellclass-roll-adj,
+.charsheet .pf-wrapper.is-readonly .section-spells .spellclass-ranges {
+    float: none;
+    max-width: none;
+    width: 100%;
+}
+
+.charsheet .pf-wrapper.is-readonly .section-spells .spellclass-ranges {
+    display: block;
+}
+
+.charsheet .pf-wrapper.is-readonly .section-spells .spellclass-ranges .table {
+    width: 100%;
+}
+
+.charsheet .pf-wrapper.is-readonly .section-spells .section-spellclass input[type="number"]:not(.linked-cellfield):not(.error-mshow):not(.highlight),
+.charsheet .pf-wrapper.is-readonly .section-spells .section-spellclass input[type="text"]:not(.linked-cellfield):not(.error-mshow):not(.highlight):not(.macro-text-inline),
+.charsheet .pf-wrapper.is-readonly .section-spells .section-spellclass select {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+.charsheet .pf-wrapper.is-readonly .section-spells .section-spellclass .table-rightcell {
+    max-width: none;
+    width: auto;
+}
+
+.charsheet .pf-wrapper.is-readonly .spells-per-day .table .divider,
+.charsheet .pf-wrapper.is-readonly .spells-per-day .table .divider-lg {
+    width: .5em;
+}
+
+/* NPC spellcasting: inputs esticam nas tabelas */
+.charsheet .npc-spellcasting .table input[type="number"]:not(.bigger-total):not(.linked-cellfield):not(.highlight),
+.charsheet .npc-spellcasting .table input[type="text"]:not(.macro-text-inline) {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+/* magias (repeating): numeros fora dos labels estreitos esticam */
+.charsheet .repeating_spells .small-label2:not(.autoexpand):not(.narrow-numbers) > input[type="number"] {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+/* Core/Defenses/Attacks: totais .bigger-total onde a celula e larga */
+.charsheet .section-defenses .saves-table input.bigger-total,
+.charsheet .section-defenses .defense-table input.bigger-total,
+.charsheet .section-attacks .attack-grid input.bigger-total {
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+.charsheet .pf-wrapper.is-readonly .section-core .ability-scores input.bigger-total {
+    max-width: 3.5rem;
+    width: 3rem;
+}
+
+.charsheet .pf-wrapper.is-readonly .defense-table .table-group-head span.table-header {
+    min-width: 0;
+    width: auto;
+}
+
+.charsheet .section-core .hit-point-calcs .hit-points-calcs2 {
+    width: 100%;
+}
+
+.charsheet .pf-wrapper.is-readonly .section.section-attacks > .h2-section.attack-grid:not(.wide-readonly) {
+    width: calc(100% - 4px);
+}
+
+.charsheet .section-abilities .feats .table-rightcell {
+    display: none;
+}
+
+.charsheet .section-abilities .table-repeating {
+    display: table;
+    width: 100%;
+}
+
+/* Custom: textarea das linhas com numero maximo ao lado */
+.charsheet .linked-custom:has(> .divider-db-lg) > textarea {
+    width: calc(100% - 10.5em);
+}
+
+/* banner: chips de quick stats com larguras iguais */
+.charsheet .dnd-quickstats .dnd-stat {
+    flex: 1 1 0;
+}
+
+/* ===== linhas repetiveis em flex (item, arma, ability) ===== */
+.charsheet .section-equipment .repeating_item .custrepeating-border,
+.charsheet .repeating_weapon .nontable-repeating,
+.charsheet .repeating_ability .custrepeating-border {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15em .35em;
+}
+
+.charsheet .section-equipment .repeating_item .custrepeating-border .small-label2,
+.charsheet .repeating_weapon .nontable-repeating .small-label2,
+.charsheet .repeating_ability .custrepeating-border .small-label2 {
+    align-items: stretch;
+    flex: 1 1 4em;
+    margin: 0;
+    place-items: stretch;
+}
+
+.charsheet .section-equipment .repeating_item .custrepeating-border .small-label2[style],
+.charsheet .repeating_weapon .nontable-repeating .small-label2.autoexpand,
+.charsheet .repeating_ability .custrepeating-border .small-label2.autoexpand {
+    flex: 0 1 auto;
+}
+
+.charsheet .repeating_weapon .nontable-repeating .entry-20p-shrink,
+.charsheet .repeating_ability .custrepeating-border .entry-20p-shrink {
+    flex: 3 1 10em;
+    width: auto;
+}
+
+.charsheet .repeating_ability .custrepeating-border .entry-12p-shrink {
+    flex: 1 1 8em;
+    width: auto;
+}
+
+.charsheet .repeating_weapon .nontable-repeating .entry-short,
+.charsheet .repeating_ability .custrepeating-border .entry-short {
+    flex: 0 1 5.5em;
+    width: auto;
+}
+
+.charsheet .section-equipment .repeating_item .custrepeating-border .small-label2:has(> input[name="attr_name"]) {
+    flex: 3 1 12em;
+}
+
+.charsheet .section-equipment .repeating_item .custrepeating-border .small-label2:has(> textarea[name="attr_short-description"]) {
+    flex: 2 1 10em;
+}
+
+.charsheet .section-equipment .repeating_item .custrepeating-border .repeating-rollbutton,
+.charsheet .repeating_weapon .nontable-repeating .repeating-rollbutton,
+.charsheet .repeating_ability .custrepeating-border .repeating-rollbutton {
+    flex: 0 0 2em;
+}
+
+.charsheet .section-equipment .repeating_item .custrepeating-border .small-label2 > input[type="text"]:not(.macro-text-inline):not(.linked-cellfield),
+.charsheet .section-equipment .repeating_item .custrepeating-border .small-label2 > input[type="number"]:not(.highlight):not(.bigger-total),
+.charsheet .section-equipment .repeating_item .custrepeating-border .small-label2 > select:not(.linked-cellfield),
+.charsheet .section-equipment .repeating_item .custrepeating-border .small-label2 > textarea:not(.macro-text),
+.charsheet .repeating_weapon .nontable-repeating .small-label2:not(.autoexpand):not(.highlight) > input[type="text"]:not(.macro-text-inline):not(.linked-cellfield),
+.charsheet .repeating_weapon .nontable-repeating .small-label2:not(.autoexpand):not(.highlight) > input[type="number"]:not(.highlight):not(.bigger-total),
+.charsheet .repeating_weapon .nontable-repeating .small-label2:not(.autoexpand):not(.highlight) > select:not(.linked-cellfield),
+.charsheet .repeating_weapon .nontable-repeating .small-label2:not(.autoexpand):not(.highlight) > textarea:not(.macro-text),
+.charsheet .repeating_ability .custrepeating-border .small-label2:not(.autoexpand):not(.highlight) > input[type="text"]:not(.macro-text-inline):not(.linked-cellfield),
+.charsheet .repeating_ability .custrepeating-border .small-label2:not(.autoexpand):not(.highlight) > input[type="number"]:not(.highlight):not(.bigger-total),
+.charsheet .repeating_ability .custrepeating-border .small-label2:not(.autoexpand):not(.highlight) > select:not(.linked-cellfield),
+.charsheet .repeating_ability .custrepeating-border .small-label2:not(.autoexpand):not(.highlight) > textarea:not(.macro-text) {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+.charsheet .section-equipment .repeating_item .custrepeating-border .small-label2 span,
+.charsheet .repeating_weapon .nontable-repeating .small-label2 span,
+.charsheet .repeating_ability .custrepeating-border .small-label2 span {
+    align-self: center;
+}
+
+.charsheet .section-equipment .repeating_item .custrepeating-border > div.sect,
+.charsheet .repeating_weapon .nontable-repeating > div.sect,
+.charsheet .repeating_ability .custrepeating-border > div.sect,
+.charsheet .section-equipment .repeating_item .custrepeating-border details.extra-sect,
+.charsheet .repeating_weapon .nontable-repeating details.extra-sect,
+.charsheet .repeating_ability .custrepeating-border details.extra-sect {
+    flex: 1 1 100%;
 }
