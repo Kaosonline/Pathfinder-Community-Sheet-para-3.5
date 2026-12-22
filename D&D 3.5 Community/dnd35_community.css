@@ -7327,11 +7327,25 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     display: none !important;
 }
 
-/* extras das powers: o details da ficha e um popup (primeiro filho apos o
-   summary vira painel absoluto) - o conteudo fica num unico wrapper em bloco */
-.charsheet .section-psionic .repeating-fields details.extra-sect .power-extras {
+/* extras das powers: o details da ficha e um popup absoluto, mas o repitem
+   tem overflow:hidden e recorta o painel - na secao psionic ele expande inline */
+.charsheet .section-psionic .repeating-fields details.extra-sect[open] summary + .power-extras {
+    background-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
     display: block;
+    height: auto;
+    left: auto;
+    outline: none;
+    position: static;
+    width: 100%;
+    z-index: auto;
     padding: .25em;
+}
+
+.charsheet .section-psionic .repeating-fields details.extra-sect[open]:hover summary + .power-extras,
+.charsheet .section-psionic .repeating-fields details.extra-sect[open]:focus-within summary + .power-extras {
+    box-shadow: none;
 }
 
 .charsheet .section-psionic .repeating-fields details.extra-sect .power-extras > label {
