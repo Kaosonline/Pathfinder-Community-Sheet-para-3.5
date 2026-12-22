@@ -262,7 +262,8 @@ export function getAbilities (callback,errorcallback,section){
 				fields = fields.concat(["is_npc","race","class-0-name","class-1-name","class-2-name","class-3-name","class-4-name","class-5-name"]);
 				if (section === "npc-spell-like-abilities"){
 					fields = fields.concat(["spellclass-0-level-total","spellclass-1-level-total","spellclass-2-level-total",
-					"spellclass-0","spellclass-1","spellclass-2","level","npc-hd-num",
+					"spellclass-3-level-total","spellclass-4-level-total","spellclass-5-level-total",
+					"spellclass-0","spellclass-1","spellclass-2","spellclass-3","spellclass-4","spellclass-5","level","npc-hd-num",
 					"class-0-level","class-1-level","class-2-level","class-3-level","class-4-level","class-5-level"]);
 				}
 				getAttrs(fields,function(v){

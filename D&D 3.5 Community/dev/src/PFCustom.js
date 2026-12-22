@@ -315,6 +315,9 @@ export function migrate(callback, oldversion) {
                 case 'spellclass-0-ability':
                 case 'spellclass-1-ability':
                 case 'spellclass-2-ability':
+                case 'spellclass-3-ability':
+                case 'spellclass-4-ability':
+                case 'spellclass-5-ability':
                 case 'FF-ability':
                 case 'melee2-ability':
                 case 'ranged2-ability':

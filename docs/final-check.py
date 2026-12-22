@@ -65,7 +65,8 @@ def missing_attrs(src: Path):
     # secao repetivel e referenciado como repeating_<secao>_$X_<campo> (o fieldset o
     # define apenas como attr_<campo>). Normaliza os dois casos antes de comparar.
     def norm(name: str) -> str:
-        return re.sub(r"^repeating_[^_]+_\$X_", "", name).lower()
+        name = re.sub(r"^repeating_[^_]+_\$X_", "", name)
+        return re.sub(r"\|max$", "_max", name).lower()
 
     defined = {norm(d) for d in defined}
     refs = {norm(r) for r in refs}
