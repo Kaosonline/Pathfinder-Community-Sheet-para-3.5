@@ -6773,13 +6773,13 @@
                                         <span class="table-header" data-i18n="concentration">Concentration</span>
                                         <span class="divider table-header advanced-spell-option"></span>
                                         <span class="table-header advanced-spell-option"><span class="super note-a" data-i18n="miscellaneous-abbrv">Misc</span></span>
+                                        <span class="table-header divider"></span>
                                         <span class="table-header" data-i18n="ability">Ability</span>
-                                        <span class="table-header table-rightcell" aria-label="empty spacer cell" role="presentation"></span>
                                     </div>
                                 </div>
                                 <div class="table-group">
                                     <div class="table-row">
-                                        <span class="table-cell spellcaster-button"><button class="spellcaster-button" title="%{selected|Concentration-Check-0}" type="roll" name="roll_Concentration-Check-0" value="@{PC-whisper} &{template:pf_generic} @{toggle_spell_accessible} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{concentration-check}}} {{class=**@{spellclass-0-name} @{spellclass-0-level}**}} {{check=[[ 1d20 + [[ @{Concentration} ]] ]]}} {{^{defensive-casting-bonus-abbrv}=@{Concentration-0-def}}} {{lefttext_6=@{Concentration-0-miscnote}}}"> <span data-i18n="concentration-check">Concentration</span> </button></span>
+                                        <span class="table-cell spellcaster-button"><button class="spellcaster-button" title="%{selected|Concentration-Check-0}" type="roll" name="roll_Concentration-Check-0" value="@{PC-whisper} &{template:pf_generic} @{toggle_spell_accessible} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{concentration-check}}} {{class=**@{spellclass-0-name} @{spellclass-0-level}**}} {{check=[[ 1d20 + [[ @{Concentration} ]] ]]}} {{^{defensive-casting-bonus-abbrv}=@{Concentration}}} {{lefttext_6=@{Concentration-0-miscnote}}}"> <span data-i18n="concentration-check">Concentration</span> </button></span>
                                         <span class="table-cell left"><input title="@{Concentration-0}" type="number" name="attr_Concentration-0" value="0" class="calc bigger-total" readonly /></span>
                                         <span class="divider" style="padding: 0 5px 0 5px;">=</span>
                                         <span class="table-cell left"><input title="@{Concentration} (skill total)" type="number" name="attr_Concentration" value="0" class="calc" readonly /></span>
@@ -6811,7 +6811,6 @@
                                     <span class="table-header divider"></span>
                                     <span class="table-header" data-i18n="buff">Buff</span>
                                     <span class="table-header entry-30p-shrink super note-a" data-i18n-aria-label="spell-penetration-bonus-label" data-i18n="spell-penetration-bonus-abbrv" style="padding-right:1em;">Spell Pen Bonus</span>
-                                    <span class="table-header nowrap-readonly" data-i18n-title="cast-defensive-bonus" data-i18n-aria-label="cast-defensive-bonus" style="word-wrap:normal;" data-i18n="cast-defensive-bonus-abbrv">Cast Def. Bonus</span>
                                     <span class="table-header table-rightcell show-readonly inverse-readonly" aria-label="empty spacer cell" role="presentation"></span>
                                 </div>
                                 <div class="table-row">
@@ -6823,9 +6822,6 @@
                                         <input type="checkbox" name="attr_spellclass-0-SP-mod_error" class="error-mshow" value="1">
                                         <input type="text" class="highlight linked-cellfield macro-text-inline float-right" title="@{spellclass-0-SP_misc}" name="attr_spellclass-0-SP_misc" data-i18n-placeholder="equation-macro-place" placeholder="#/Equation" />
                                         <input class="calc number highlight narrow-numbers" type="number" title="@{spellclass-0-SP-mod}" name="attr_spellclass-0-SP-mod" value="0" readonly />
-                                    </span>
-                                    <span class="table-cell ability-column nowrap-readonly">
-                                        <input title="@{Concentration-0-def} (Concentration skill total)" type="number" name="attr_Concentration-0-def" value="@{Concentration}" class="calc" readonly />
                                     </span>
                                     <span class="table-cell show-readonly inverse-readonly"></span>
                                 </div>
@@ -7195,13 +7191,13 @@
                                         <span class="table-header" data-i18n="concentration">Concentration</span>
                                         <span class="divider table-header advanced-spell-option"></span>
                                         <span class="table-header advanced-spell-option"><span class="super note-a" data-i18n="miscellaneous-abbrv">Misc</span></span>
+                                        <span class="table-header divider"></span>
                                         <span class="table-header" data-i18n="ability">Ability</span>
-                                        <span class="table-header table-rightcell" aria-label="empty spacer cell" role="presentation"></span>
                                     </div>
                                 </div>
                                 <div class="table-group">
                                     <div class="table-row">
-                                        <span class="table-cell spellcaster-button"><button class="spellcaster-button" title="%{selected|Concentration-Check-1}" type="roll" name="roll_Concentration-Check-1" value="@{PC-whisper} &{template:pf_generic} @{toggle_spell_accessible} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{concentration-check}}} {{class=**@{spellclass-1-name} @{spellclass-1-level}**}} {{check=[[ 1d20 + [[ @{Concentration} ]] ]]}} {{^{defensive-casting-bonus-abbrv}=@{Concentration-1-def}}} {{lefttext_6=@{Concentration-1-miscnote}}}"> <span data-i18n="concentration-check">Concentration</span> </button></span>
+                                        <span class="table-cell spellcaster-button"><button class="spellcaster-button" title="%{selected|Concentration-Check-1}" type="roll" name="roll_Concentration-Check-1" value="@{PC-whisper} &{template:pf_generic} @{toggle_spell_accessible} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{concentration-check}}} {{class=**@{spellclass-1-name} @{spellclass-1-level}**}} {{check=[[ 1d20 + [[ @{Concentration} ]] ]]}} {{^{defensive-casting-bonus-abbrv}=@{Concentration}}} {{lefttext_6=@{Concentration-1-miscnote}}}"> <span data-i18n="concentration-check">Concentration</span> </button></span>
                                         <span class="table-cell left"><input title="@{Concentration-1}" type="number" name="attr_Concentration-1" value="0" class="calc bigger-total" readonly /></span>
                                         <span class="divider" style="padding: 0 5px 0 5px;">=</span>
                                         <span class="table-cell left"><input title="@{Concentration} (skill total)" type="number" name="attr_Concentration" value="0" class="calc" readonly /></span>
@@ -7233,7 +7229,6 @@
                                     <span class="table-header divider"></span>
                                     <span class="table-header" data-i18n="buff">Buff</span>
                                     <span class="table-header entry-30p-shrink super note-a" data-i18n-aria-label="spell-penetration-bonus-label" data-i18n="spell-penetration-bonus-abbrv" style="padding-right:1em;">Spell Pen Bonus</span>
-                                    <span class="table-header nowrap-readonly" data-i18n-title="cast-defensive-bonus" data-i18n-aria-label="cast-defensive-bonus" style="word-wrap:normal;" data-i18n="cast-defensive-bonus-abbrv">Cast Def. Bonus</span>
                                     <span class="table-header table-rightcell show-readonly inverse-readonly" aria-label="empty spacer cell" role="presentation"></span>
                                 </div>
                                 <div class="table-row">
@@ -7245,9 +7240,6 @@
                                         <input type="checkbox" name="attr_spellclass-1-SP-mod_error" class="error-mshow" value="1">
                                         <input type="text" class="highlight linked-cellfield macro-text-inline float-right" title="@{spellclass-1-SP_misc}" name="attr_spellclass-1-SP_misc" data-i18n-placeholder="equation-macro-place" placeholder="#/Equation" />
                                         <input class="calc number highlight narrow-numbers" type="number" title="@{spellclass-1-SP-mod}" name="attr_spellclass-1-SP-mod" value="0" readonly />
-                                    </span>
-                                    <span class="table-cell ability-column nowrap-readonly">
-                                        <input title="@{Concentration-1-def} (Concentration skill total)" type="number" name="attr_Concentration-1-def" value="@{Concentration}" class="calc" readonly />
                                     </span>
                                     <span class="table-cell show-readonly inverse-readonly"></span>
                                 </div>
@@ -7617,13 +7609,13 @@
                                         <span class="table-header" data-i18n="concentration">Concentration</span>
                                         <span class="divider table-header advanced-spell-option"></span>
                                         <span class="table-header advanced-spell-option"><span class="super note-a" data-i18n="miscellaneous-abbrv">Misc</span></span>
+                                        <span class="table-header divider"></span>
                                         <span class="table-header" data-i18n="ability">Ability</span>
-                                        <span class="table-header table-rightcell" aria-label="empty spacer cell" role="presentation"></span>
                                     </div>
                                 </div>
                                 <div class="table-group">
                                     <div class="table-row">
-                                        <span class="table-cell spellcaster-button"><button class="spellcaster-button" title="%{selected|Concentration-Check-2}" type="roll" name="roll_Concentration-Check-2" value="@{PC-whisper} &{template:pf_generic} @{toggle_spell_accessible} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{concentration-check}}} {{class=**@{spellclass-2-name} @{spellclass-2-level}**}} {{check=[[ 1d20 + [[ @{Concentration} ]] ]]}} {{^{defensive-casting-bonus-abbrv}=@{Concentration-2-def}}} {{lefttext_6=@{Concentration-2-miscnote}}}"> <span data-i18n="concentration-check">Concentration</span> </button></span>
+                                        <span class="table-cell spellcaster-button"><button class="spellcaster-button" title="%{selected|Concentration-Check-2}" type="roll" name="roll_Concentration-Check-2" value="@{PC-whisper} &{template:pf_generic} @{toggle_spell_accessible} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{concentration-check}}} {{class=**@{spellclass-2-name} @{spellclass-2-level}**}} {{check=[[ 1d20 + [[ @{Concentration} ]] ]]}} {{^{defensive-casting-bonus-abbrv}=@{Concentration}}} {{lefttext_6=@{Concentration-2-miscnote}}}"> <span data-i18n="concentration-check">Concentration</span> </button></span>
                                         <span class="table-cell left"><input title="@{Concentration-2}" type="number" name="attr_Concentration-2" value="0" class="calc bigger-total" readonly /></span>
                                         <span class="divider" style="padding: 0 5px 0 5px;">=</span>
                                         <span class="table-cell left"><input title="@{Concentration} (skill total)" type="number" name="attr_Concentration" value="0" class="calc" readonly /></span>
@@ -7655,7 +7647,6 @@
                                     <span class="table-header divider"></span>
                                     <span class="table-header" data-i18n="buff">Buff</span>
                                     <span class="table-header entry-30p-shrink super note-a" data-i18n-aria-label="spell-penetration-bonus-label" data-i18n="spell-penetration-bonus-abbrv" style="padding-right:1em;">Spell Pen Bonus</span>
-                                    <span class="table-header nowrap-readonly" data-i18n-title="cast-defensive-bonus" data-i18n-aria-label="cast-defensive-bonus" style="word-wrap:normal;" data-i18n="cast-defensive-bonus-abbrv">Cast Def. Bonus</span>
                                     <span class="table-header table-rightcell show-readonly inverse-readonly" aria-label="empty spacer cell" role="presentation"></span>
                                 </div>
                                 <div class="table-row">
@@ -7667,9 +7658,6 @@
                                         <input type="checkbox" name="attr_spellclass-2-SP-mod_error" class="error-mshow" value="1">
                                         <input type="text" class="highlight linked-cellfield macro-text-inline float-right" title="@{spellclass-2-SP_misc}" name="attr_spellclass-2-SP_misc" data-i18n-placeholder="equation-macro-place" placeholder="#/Equation" />
                                         <input class="calc number highlight narrow-numbers" type="number" title="@{spellclass-2-SP-mod}" name="attr_spellclass-2-SP-mod" value="0" readonly />
-                                    </span>
-                                    <span class="table-cell ability-column nowrap-readonly">
-                                        <input title="@{Concentration-2-def} (Concentration skill total)" type="number" name="attr_Concentration-2-def" value="@{Concentration}" class="calc" readonly />
                                     </span>
                                     <span class="table-cell show-readonly inverse-readonly"></span>
                                 </div>
@@ -8320,18 +8308,16 @@
                             <span class="table-name" data-i18n="roll-adjustments">Roll adjustments</span>
                             <div class="table-group-head">
                                 <div class="table-row">
-                                    <span class="table-header" style="width:25%;" data-i18n="save-difficulty-class-misc-abbrv">Save DC Misc</span>
-                                    <span class="table-header" style="width:25%;" data-i18n="buff">Buff</span>
-                                    <span class="table-header" style="width:25%;" data-i18n="power-penetration-bonus-abbrv">Power Pen Bonus</span>
-                                    <span class="table-header" style="width:25%;" data-i18n="cast-defensive-bonus-abbrv">Cast Def. Bonus</span>
+                                    <span class="table-header" style="width:33.33%;" data-i18n="save-difficulty-class-misc-abbrv">Save DC Misc</span>
+                                    <span class="table-header" style="width:33.33%;" data-i18n="buff">Buff</span>
+                                    <span class="table-header" style="width:33.33%;" data-i18n="power-penetration-bonus-abbrv">Power Pen Bonus</span>
                                 </div>
                             </div>
                             <div class="table-group">
                                 <div class="table-row">
-                                    <span class="table-cell" style="width:25%;"><input type="number" name="attr_psionic-savedc-misc" value="0" /></span>
-                                    <span class="table-cell" style="width:25%;"><input type="number" name="attr_psionic-savedc-buff" value="0" /></span>
-                                    <span class="table-cell" style="width:25%;"><input type="number" name="attr_psionic-sp-misc" value="0" /></span>
-                                    <span class="table-cell" style="width:25%;"><input type="number" name="attr_psionic-cast-def" value="0" class="calc" readonly /></span>
+                                    <span class="table-cell" style="width:33.33%;"><input type="number" name="attr_psionic-savedc-misc" value="0" /></span>
+                                    <span class="table-cell" style="width:33.33%;"><input type="number" name="attr_psionic-savedc-buff" value="0" /></span>
+                                    <span class="table-cell" style="width:33.33%;"><input type="number" name="attr_psionic-sp-misc" value="0" /></span>
                                 </div>
                             </div>
                         </div>

@@ -204,34 +204,6 @@ export function updateRanges(callback, silently) {
   });
 }
 
-/** updateCastDef - espelha o total de Concentration no display Cast Def. da aba psionic.
- * @param {function} callback when done
- */
-export function updateCastDef(callback) {
-  var done = _.once(function () {
-    if (typeof callback === 'function') {
-      callback();
-    }
-  });
-  getAttrs(['Concentration', 'psionic-cast-def'], function (v) {
-    var setter = {};
-    try {
-      var conc = parseInt(v['Concentration'], 10) || 0;
-      if (conc !== (parseInt(v['psionic-cast-def'], 10) || 0)) {
-        setter['psionic-cast-def'] = conc;
-      }
-    } catch (err) {
-      TAS.error('PFPsionics.updateCastDef', err);
-    } finally {
-      if (_.size(setter) > 0) {
-        SWUtils.setWrapper(setter, PFConst.silentParams, done);
-      } else {
-        done();
-      }
-    }
-  });
-}
-
 /** updatePowerDC - DC da power = 10 + nivel da power + mod da habilidade-chave.
  * Campos: repeating_powers_<id>_power-level, _power-dc, _power-macro
  * @param {string} id row id
@@ -323,11 +295,9 @@ export var recalculate = TAS.callback(function PFPsionicsRecalculate(callback, s
   });
   updatePP(function () {
     updateRanges(function () {
-      updateCastDef(function () {
-        updatePowersSummary(function () {
-          updateAllPowers(function () {
-            updateAllPsiLike(done);
-          });
+      updatePowersSummary(function () {
+        updateAllPowers(function () {
+          updateAllPsiLike(done);
         });
       });
     }, silently);
@@ -348,12 +318,6 @@ function registerEventHandlers() {
       TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
       updatePP();
       updateAllPowers();
-    }
-  }));
-  on('change:concentration', TAS.callback(function eventUpdateCastDef(eventInfo) {
-    if (eventInfo.sourceType === 'sheetworker' || eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
-      TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
-      updateCastDef();
     }
   }));
   on('change:psionic-savedc-misc change:psionic-savedc-buff', TAS.callback(function eventUpdatePowerDCAdjust(eventInfo) {

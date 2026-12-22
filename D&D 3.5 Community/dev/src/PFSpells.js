@@ -910,7 +910,6 @@ export function updateSpellsCasterLevelRelated(classIdx, eventInfo, callback) {
       'Concentration-' + classIdx + '-misc-mod',
       'spellclass-' + classIdx + '-name',
       'spellclass-' + classIdx + '-SP-mod',
-      'Concentration-' + classIdx + '-def',
       'spellclass-' + classIdx + '-ability-mod',
       'Concentration',
       'use_metrics',
@@ -920,11 +919,11 @@ export function updateSpellsCasterLevelRelated(classIdx, eventInfo, callback) {
         classLevel = parseInt(vout['spellclass-' + classIdx + '-level-total'], 10) || 0,
         abilityMod = parseInt(vout['spellclass-' + classIdx + '-ability-mod'], 10) || 0,
         multiclassed = parseInt(vout['spellclasses_multiclassed'], 10) || 0,
-        defMod = parseInt(vout['Concentration-' + classIdx + '-def'], 10),
+        defMod = parseInt(vout['Concentration'], 10) || 0,
         classConcentrationMisc = parseInt(vout['Concentration-' + classIdx + '-misc-mod'], 10) || 0,
         classSPMisc = parseInt(vout['spellclass-' + classIdx + '-SP-mod'], 10) || 0,
         newClassName = vout['spellclass-' + classIdx + '-name'] || '',
-        updateDefensiveCasting = eventInfo ? /\-def$/i.test(eventInfo.sourceAttribute) : false;
+        updateDefensiveCasting = eventInfo ? /(\-def$|^concentration$)/i.test(eventInfo.sourceAttribute) : false;
       if (classLevel <= 0) {
         done();
         return;
@@ -1439,9 +1438,6 @@ function updateSpell(id, eventInfo, callback, doNotUpdateTotals) {
     'buff_SpellDC_0-total',
     'buff_SpellDC_1-total',
     'buff_SpellDC_2-total',
-    'Concentration-0-def',
-    'Concentration-1-def',
-    'Concentration-2-def',
     'spellclass-0-name',
     'spellclass-1-name',
     'spellclass-2-name',

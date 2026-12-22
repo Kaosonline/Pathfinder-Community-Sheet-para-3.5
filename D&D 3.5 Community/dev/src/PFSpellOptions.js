@@ -61,7 +61,7 @@ export var optionToggles = [
   optionTemplateRegexes = PFUtils.getOptionsCompiledRegexMap(optionTemplates);
 
 /* non repeating */
-var optionHelperAttrs = ['Concentration-0-def', 'Concentration-1-def', 'Concentration-2-def', 'spell-fail'],
+var optionHelperAttrs = ['Concentration', 'spell-fail'],
   optionTogglesPlusOptionAttrs = optionToggles.concat(optionHelperAttrs),
   /* repeating*/
   repeatingOptionAttrs = [
@@ -222,7 +222,7 @@ export function getOptionText(id, eventInfo, toggleValues, rowValues) {
     concentrationMod = parseInt(rowValues[prefix + 'Concentration-mod'], 10),
     levelForConcentrate = isNaN(spellSlot) || spellSlot === spellLevel ? spellLevel : spellSlot,
     defDC = 15 + levelForConcentrate, // D&D 3.5: cast defensively = DC 15 + spell level
-    defMod = parseInt(toggleValues['Concentration-' + classNum + '-def'], 10) || 0,
+    defMod = parseInt(toggleValues['Concentration'], 10) || 0,
     optionText = '{{condition_note=@{condition_spell_notes}}}',
     newValue = '';
   //TAS.debug("getOptionText, defMod: " + defMod);
@@ -397,9 +397,7 @@ export function resetOption(id, eventInfo) {
           return memo;
         }, {})
         .extend({
-          'Concentration-0-def': parseInt(v['Concentration-0-def'], 10) || 0,
-          'Concentration-1-def': parseInt(v['Concentration-1-def'], 10) || 0,
-          'Concentration-2-def': parseInt(v['Concentration-2-def'], 10) || 0,
+          'Concentration': parseInt(v['Concentration'], 10) || 0,
           'spell-fail': parseInt(v['spell-fail'], 10) || 0,
         })
         .value(),
@@ -435,9 +433,7 @@ export function resetOptions(callback, eventInfo) {
           return memo;
         }, {})
         .extend({
-          'Concentration-0-def': parseInt(tv['Concentration-0-def'], 10) || 0,
-          'Concentration-1-def': parseInt(tv['Concentration-1-def'], 10) || 0,
-          'Concentration-2-def': parseInt(tv['Concentration-2-def'], 10) || 0,
+          'Concentration': parseInt(tv['Concentration'], 10) || 0,
           'spell-fail': parseInt(tv['spell-fail'], 10) || 0,
         })
         .value();

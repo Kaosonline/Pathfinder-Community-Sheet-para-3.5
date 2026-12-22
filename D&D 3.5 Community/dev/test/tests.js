@@ -179,7 +179,7 @@ function run() {
       [prefix + 'SP-mod']: 0,
       [prefix + 'SP_misc']: 0,
     };
-    const toggles = {'Concentration-0-def': 8, 'showdc': 1, 'showconcentration': 1, 'showcasterlevel': 1};
+    const toggles = {'Concentration': 8, 'showdc': 1, 'showconcentration': 1, 'showcasterlevel': 1};
     const text = PFSpellOptions.getOptionText(id, null, toggles, rowValues);
     eq(text.indexOf('cast_defDC=[[ 17 ]]') >= 0, true, 'magia de nivel 2 -> DC 17');
   });

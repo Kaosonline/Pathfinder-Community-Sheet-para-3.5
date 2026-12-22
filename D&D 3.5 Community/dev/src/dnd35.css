@@ -6353,9 +6353,32 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     float: right;
 }
 
-.charsheet .pf-wrapper.is-editmode .spellclass-ranges .table-header {
-    height: 3.05rem;
-    /* exactly matches 2 rows from sheet-spellclass-level table.*/
+/* Spells expandido: tabelas de spellcasting ocupam a largura total (como no compacto) */
+.charsheet .pf-wrapper.is-editmode .section-spells .spellclass-level,
+.charsheet .pf-wrapper.is-editmode .section-spells .spellclass-concentration,
+.charsheet .pf-wrapper.is-editmode .section-spells .spellclass-roll-adj,
+.charsheet .pf-wrapper.is-editmode .section-spells .spellclass-ranges {
+    float: none;
+    max-width: none;
+    width: 100%;
+}
+
+.charsheet .pf-wrapper.is-editmode .section-spells .spellclass-ranges .table {
+    width: 100%;
+}
+
+.charsheet .pf-wrapper.is-editmode .section-spells .section-spellclass input[type="number"]:not(.linked-cellfield):not(.error-mshow):not(.highlight),
+.charsheet .pf-wrapper.is-editmode .section-spells .section-spellclass input[type="text"]:not(.linked-cellfield):not(.error-mshow):not(.highlight),
+.charsheet .pf-wrapper.is-editmode .section-spells .section-spellclass select {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+.charsheet .pf-wrapper.is-editmode .section-spells .section-spellclass .table-rightcell {
+    max-width: none;
+    width: auto;
 }
 
 .charsheet .pf-wrapper.is-readonly .section-spells .col.col1 .table .divider,

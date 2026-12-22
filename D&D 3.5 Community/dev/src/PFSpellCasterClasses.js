@@ -634,7 +634,7 @@ export var recalculate = TAS.callback(function PFSpellCasterClassesRecalculate(c
 var events = {
     // events for updates to top of class page, each one calls isSpellClassExists
     spellcastingClassEventsAuto: {
-        "change:concentration": [updateConcentration],
+        "change:concentration": [updateConcentration, PFSpells.updateSpellsCasterLevelRelated],
         "change:spellclass-REPLACE-ability-mod": [updateBonusSpells, updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated],
         "change:spellclass-REPLACE-ability": [updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated],
         "change:spellclass-REPLACE-bonus-ability": [updateBonusSpells],
@@ -645,7 +645,6 @@ var events = {
         "change:buff_SpellDC_REPLACE-total": [updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated]
     },
     spellcastingClassEventsPlayer: {
-        "change:concentration-REPLACE-def": [PFSpells.updateSpellsCasterLevelRelated],
         "change:spellclass-REPLACE-savedc-misc": [updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated]
     },
     // events for updates to top of class page even if no spellcasting class exists
