@@ -96,13 +96,13 @@ Espelhados da aba de magias:
 
 ## Redesenho completo (2026-12-22)
 
-- Layout em tres blocos: Manifesting (com **foco psionico**) | Power Points
+- Layout em tres blocos: Manifesting | Power Points
   (Total/Base/Bonus/**Spent automatico**/Misc manual/Remaining); Power Level
   Check | Power Ranges | Roll adjustments; Powers; Psi-like abilities.
 - **PP gastos automaticos**: `Spent = Misc + soma(powers: usados x (custo + augment))`,
   recalculado ao editar/adicionar/remover powers.
 - **Augment numerico** por power (`power-augment-cost`) somando no custo.
-- **Resumo de powers por nivel** (0-9): contadores readonly (`psionic-powers-known-N`).
+- **Resumo de powers por nivel** (1-9): contadores readonly (`psionic-powers-known-N`).
 - **Psi-like abilities**: secao repetivel com nome, usados, maximo, notas e macro
   gerada pelo worker.
 - Removido o bloco global "Macro Field Info".
