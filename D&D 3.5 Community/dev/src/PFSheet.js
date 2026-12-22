@@ -148,7 +148,6 @@ function expandAll() {
         'custom-attr-sect-b-show': 1,
         'custom-attr-sect-d-show': 1,
         'custom-attr-sect-n-show': 1,
-        'header-image-show': 1,
         'sheet-import-show': 1,
         'roll-template-info-show': 1,
         'macros-show': 1,
