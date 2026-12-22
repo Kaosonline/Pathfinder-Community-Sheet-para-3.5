@@ -83,6 +83,17 @@ pertencem ao psionismo, agora numa aba própria e opcional.
   a usar layout em bloco (labels e textareas com 100% de largura), sem
   sobreposicao dos campos.
 
+## Quarta rodada: Ranges, Power Level Check e Roll adjustments (2026-12-22)
+
+Espelhados da aba de magias:
+- **Power Level Check**: botao de rolagem (d20 + ML\) + exibicao do ML.
+- **Power Ranges**: Close =  + 5/2 niveis\, Medium = @ + 10/nivel\,
+  Long = Ā + 40/nivel\, calculados a partir do ML em \PFPsionics.updateRanges\.
+- **Roll adjustments**: Save DC Misc, Buff, Power Pen Bonus e Cast Def
+  Bonus (este ultimo le a pericia Concentration).
+- A DC das powers agora soma Save DC Misc + Buff.
+- 4 chaves i18n novas; harness com 66 asserts (inclui ML 10 -> 50/200/800).
+
 ## Pendente
 
 - Teste em jogo (fase 5): toggle ligado/desligado, PP, DC e macro das powers.

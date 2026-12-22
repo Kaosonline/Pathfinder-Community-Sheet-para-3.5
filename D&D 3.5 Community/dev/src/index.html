@@ -8274,6 +8274,65 @@
                         </div>
                     </div>
                 </div>
+                <div class="psionic-top">
+                    <div class="psionic-col">
+                        <div class="h3-section table psionic-level-check narrow-numbers">
+                            <span class="table-name" data-i18n="power-level-check">Power Level Check</span>
+                            <div class="table-group-head">
+                                <div class="table-row">
+                                    <span class="table-header" data-i18n="check">Check</span>
+                                    <span class="table-header" data-i18n="manifester-level-abbrv">ML</span>
+                                </div>
+                            </div>
+                            <div class="table-group">
+                                <div class="table-row">
+                                    <span class="table-cell"><button class="spellcaster-button" type="roll" name="roll_Power-Level-Check" title="%{selected|Power-Level-Check}" value="@{PC-whisper} &amp;{template:pf_generic} {{name=Power Level Check}} {{check=[[ 1d20 + [[ @{psionic-ml} ]] ]]}}"></button></span>
+                                    <span class="table-cell"><input type="number" name="attr_psionic-ml-display" value="@{psionic-ml}" class="calc" readonly /></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="psionic-col">
+                        <div class="h3-section table psionic-ranges narrow-numbers">
+                            <span class="table-name" data-i18n="power-ranges">Power Ranges</span>
+                            <div class="table-group-head">
+                                <div class="table-row">
+                                    <span class="table-header" data-i18n="close">Close</span>
+                                    <span class="table-header" data-i18n="medium">Medium</span>
+                                    <span class="table-header" data-i18n="long">Long</span>
+                                </div>
+                            </div>
+                            <div class="table-group">
+                                <div class="table-row">
+                                    <span class="table-cell"><input class="calc" type="number" name="attr_psionic-close" value="0" readonly /></span>
+                                    <span class="table-cell"><input class="calc" type="number" name="attr_psionic-medium" value="0" readonly /></span>
+                                    <span class="table-cell"><input class="calc" type="number" name="attr_psionic-long" value="0" readonly /></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="psionic-col">
+                        <div class="h3-section table psionic-roll-adj narrow-numbers">
+                            <span class="table-name" data-i18n="roll-adjustments">Roll adjustments</span>
+                            <div class="table-group-head">
+                                <div class="table-row">
+                                    <span class="table-header" data-i18n="save-difficulty-class-misc-abbrv">Save DC Misc</span>
+                                    <span class="table-header" data-i18n="buff">Buff</span>
+                                    <span class="table-header" data-i18n="power-penetration-bonus-abbrv">Power Pen Bonus</span>
+                                    <span class="table-header" data-i18n="cast-defensive-bonus-abbrv">Cast Def. Bonus</span>
+                                </div>
+                            </div>
+                            <div class="table-group">
+                                <div class="table-row">
+                                    <span class="table-cell"><input type="number" name="attr_psionic-savedc-misc" value="0" /></span>
+                                    <span class="table-cell"><input type="number" name="attr_psionic-savedc-buff" value="0" /></span>
+                                    <span class="table-cell"><input type="number" name="attr_psionic-sp-misc" value="0" /></span>
+                                    <span class="table-cell"><input type="number" name="attr_psionic-cast-def" value="@{Concentration}" class="calc" readonly /></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="cheat"></div>
                 <input class="showarrow h2arrow" type="checkbox" name="attr_powers-show" value="1" checked />
                 <h2 class="clickheader showsect"><label data-i18n="powers">Powers</label></h2>

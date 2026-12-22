@@ -53,6 +53,45 @@ export function updatePP(callback, silently) {
   );
 }
 
+/** updateRanges - alcances 3.5 a partir do ML:
+ * Close = 25 + 5/2 niveis; Medium = 100 + 10/nivel; Long = 400 + 40/nivel.
+ * @param {function} callback when done
+ * @param {boolean} silently if true call SWUtils.setWrapper with silent
+ */
+export function updateRanges(callback, silently) {
+  var done = _.once(function () {
+    if (typeof callback === 'function') {
+      callback();
+    }
+  });
+  getAttrs(['psionic-ml', 'psionic-close', 'psionic-medium', 'psionic-long'], function (v) {
+    var setter = {};
+    try {
+      var ml = parseInt(v['psionic-ml'], 10) || 0,
+        close = 25 + Math.floor(ml / 2) * 5,
+        medium = 100 + ml * 10,
+        long = 400 + ml * 40;
+      if (close !== (parseInt(v['psionic-close'], 10) || 0)) {
+        setter['psionic-close'] = close;
+      }
+      if (medium !== (parseInt(v['psionic-medium'], 10) || 0)) {
+        setter['psionic-medium'] = medium;
+      }
+      if (long !== (parseInt(v['psionic-long'], 10) || 0)) {
+        setter['psionic-long'] = long;
+      }
+    } catch (err) {
+      TAS.error('PFPsionics.updateRanges', err);
+    } finally {
+      if (_.size(setter) > 0) {
+        SWUtils.setWrapper(setter, silently ? PFConst.silentParams : {}, done);
+      } else {
+        done();
+      }
+    }
+  });
+}
+
 /** updatePowerDC - DC da power = 10 + nivel da power + mod da habilidade-chave.
  * Campos: repeating_powers_<id>_power-level, _power-dc, _power-macro
  * @param {string} id row id
@@ -68,14 +107,16 @@ export function updatePowerDC(id, callback) {
   getAttrs(
     [prefix + 'power-level', prefix + 'power-dc', prefix + 'power-name', prefix + 'power-pp-cost',
       prefix + 'power-used', prefix + 'power-augment', prefix + 'power-description', prefix + 'power-macro',
-      'psionic-ability', 'INT-mod', 'WIS-mod', 'CHA-mod'],
+      'psionic-ability', 'INT-mod', 'WIS-mod', 'CHA-mod', 'psionic-savedc-misc', 'psionic-savedc-buff'],
     function (v) {
       var setter = {};
       try {
         var ability = v['psionic-ability'] || 'INT-mod',
           mod = parseInt(v[ability], 10) || 0,
           lvl = parseInt(v[prefix + 'power-level'], 10) || 0,
-          dc = 10 + lvl + mod,
+          savedcMisc = parseInt(v['psionic-savedc-misc'], 10) || 0,
+          savedcBuff = parseInt(v['psionic-savedc-buff'], 10) || 0,
+          dc = 10 + lvl + mod + savedcMisc + savedcBuff,
           name = v[prefix + 'power-name'] || '',
           ppCost = v[prefix + 'power-pp-cost'] || 0,
           augment = v[prefix + 'power-augment'] || '',
@@ -141,7 +182,9 @@ export var recalculate = TAS.callback(function PFPsionicsRecalculate(callback, s
     }
   });
   updatePP(function () {
-    updateAllPowers(done);
+    updateRanges(function () {
+      updateAllPowers(done);
+    }, silently);
   }, silently);
 });
 
@@ -151,6 +194,7 @@ function registerEventHandlers() {
       TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
       if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
         updatePP();
+        updateRanges();
       }
     }));
   on('change:INT-mod change:WIS-mod change:CHA-mod', TAS.callback(function eventUpdatePPAbility(eventInfo) {

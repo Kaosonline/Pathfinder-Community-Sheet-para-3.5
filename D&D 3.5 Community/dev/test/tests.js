@@ -330,6 +330,14 @@ function run() {
     eq(/\{\{dc=15\}\}/.test(mock.state.writes['repeating_powers_abc_power-macro']), true, 'macro contem DC 15');
   });
 
+  test('psionico: ranges = Close 25+5/2 niveis, Medium 100+10/nivel, Long 400+40/nivel', () => {
+    mock.reset({'psionic-ml': 10});
+    PFPsionics.updateRanges();
+    eq(mock.state.writes['psionic-close'], 50, 'ML 10 -> Close 50');
+    eq(mock.state.writes['psionic-medium'], 200, 'ML 10 -> Medium 200');
+    eq(mock.state.writes['psionic-long'], 800, 'ML 10 -> Long 800');
+  });
+
   console.log('\n=================================');
   console.log(`${passes} ok, ${failures} falha(s)`);
   if (failures) {
