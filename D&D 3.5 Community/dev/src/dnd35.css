@@ -7327,9 +7327,9 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     display: none !important;
 }
 
-/* extras das powers: o details da ficha e um popup absoluto, mas o repitem
-   tem overflow:hidden e recorta o painel - na secao psionic ele expande inline */
-.charsheet .section-psionic .repeating-fields details.extra-sect[open] summary + .power-extras {
+/* extras da power: o details da ficha e um popup absoluto, mas o repitem tem
+   overflow:hidden e recorta o painel - na secao psionic ele expande inline */
+.charsheet .section-psionic .repeating-fields details.extra-sect[open] summary + * {
     background-color: transparent;
     border-radius: 0;
     box-shadow: none;
@@ -7340,21 +7340,9 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     position: static;
     width: 100%;
     z-index: auto;
-    padding: .25em;
 }
 
-.charsheet .section-psionic .repeating-fields details.extra-sect[open]:hover summary + .power-extras,
-.charsheet .section-psionic .repeating-fields details.extra-sect[open]:focus-within summary + .power-extras {
+.charsheet .section-psionic .repeating-fields details.extra-sect[open]:hover summary + *,
+.charsheet .section-psionic .repeating-fields details.extra-sect[open]:focus-within summary + * {
     box-shadow: none;
-}
-
-.charsheet .section-psionic .repeating-fields details.extra-sect .power-extras > label {
-    display: block;
-    margin: .25em 0;
-    width: 100%;
-}
-
-.charsheet .section-psionic .repeating-fields details.extra-sect .power-extras textarea {
-    display: block;
-    width: 100%;
 }

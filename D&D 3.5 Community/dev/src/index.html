@@ -8354,12 +8354,16 @@
                             <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-used" value="0" /><span data-i18n="used-abbrv">Used</span></label>
                             <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-dc" value="0" class="calc" readonly /><span data-i18n="dc-abbrv">DC</span></label>
                             <details class="extra-sect">
-                                <summary class="hide-readonly">...</summary>
-                                <div class="power-extras">
-                                    <label class="small-label2"><textarea class="notes" name="attr_power-augment" data-i18n-placeholder="power-augment-placeholder"></textarea><span data-i18n="power-augment">Augment</span></label>
-                                    <label class="small-label2"><textarea class="desc" name="attr_power-description" data-i18n-placeholder="description"></textarea><span data-i18n="description">Description</span></label>
-                                    <textarea class="macro-text" name="attr_power-macro" title="@{power-macro}"></textarea>
-                                </div>
+                                <summary class="hide-readonly" data-i18n="description">Description</summary>
+                                <textarea class="desc" name="attr_power-description" data-i18n-placeholder="description"></textarea>
+                            </details>
+                            <details class="extra-sect">
+                                <summary class="hide-readonly" data-i18n="power-augment">Augment</summary>
+                                <textarea class="notes" name="attr_power-augment" data-i18n-placeholder="power-augment-placeholder"></textarea>
+                            </details>
+                            <details class="extra-sect">
+                                <summary class="hide-readonly" data-i18n="macro-text">Macro Text</summary>
+                                <textarea class="macro-text" name="attr_power-macro" title="@{power-macro}"></textarea>
                             </details>
                         </div>
                     </fieldset>
