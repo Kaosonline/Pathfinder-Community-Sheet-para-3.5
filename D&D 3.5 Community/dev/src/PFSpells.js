@@ -25,15 +25,24 @@ export function resetCommandMacro(dummy, eventInfo, callback) {
       }
     }),
     repeatingSpellAttrs = ['spell_level', 'spellclass_number', 'name', 'school', 'slot', 'metamagic', 'used', 'cast', 'isDomain'],
-    makeClassBookBaseMacro = function (idx, npc) {
-      return '&{template:pf_block} @{toggle_spell_accessible} @{toggle_rounded_flag}{{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=' + (npc ? '^{npc} ' : '') + '@{spellclass-' + idx + '-name} ^{spells}}} {{concentration=@{Concentration-' + idx + '}}} {{casterlevel=@{spellclass-' + idx + '-level-total}}} {{row01=**^{checks}**}} {{row02=[^{caster-level-check}](~@{character_id}|Spell-Class-' + idx + '-CL-Check) [^{concentration-check}](~@{character_id}|Concentration-Check-' + idx + ') [^{spell-failure}](~@{character_id}|Spell-Fail-Check)}}';
-    },
-    pcBaseMacro = PFConst.spellClassIndexes.map(function (idx) { return makeClassBookBaseMacro(idx, false); }),
-    npcBaseMacro = PFConst.spellClassIndexes.map(function (idx) { return makeClassBookBaseMacro(idx, true); }),
+    class0BaseMacro =
+      '&{template:pf_block} @{toggle_spell_accessible} @{toggle_rounded_flag}{{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=@{spellclass-0-name} ^{spells}}} {{concentration=@{Concentration-0}}} {{casterlevel=@{spellclass-0-level-total}}} {{row01=**^{checks}**}} {{row02=[^{caster-level-check}](~@{character_id}|Spell-Class-0-CL-Check) [^{concentration-check}](~@{character_id}|Concentration-Check-0) [^{spell-failure}](~@{character_id}|Spell-Fail-Check)}}',
+    class1BaseMacro =
+      '&{template:pf_block} @{toggle_spell_accessible} @{toggle_rounded_flag}{{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=@{spellclass-1-name} ^{spells}}} {{concentration=@{Concentration-1}}} {{casterlevel=@{spellclass-1-level-total}}} {{row01=**^{checks}**}} {{row02=[^{caster-level-check}](~@{character_id}|Spell-Class-1-CL-Check) [^{concentration-check}](~@{character_id}|Concentration-Check-1) [^{spell-failure}](~@{character_id}|Spell-Fail-Check)}}',
+    class2BaseMacro =
+      '&{template:pf_block} @{toggle_spell_accessible} @{toggle_rounded_flag}{{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=@{spellclass-2-name} ^{spells}}} {{concentration=@{Concentration-2}}} {{casterlevel=@{spellclass-2-level-total}}} {{row01=**^{checks}**}} {{row02=[^{caster-level-check}](~@{character_id}|Spell-Class-2-CL-Check) [^{concentration-check}](~@{character_id}|Concentration-Check-2) [^{spell-failure}](~@{character_id}|Spell-Fail-Check)}}',
+    npcClass0BaseMacro =
+      '&{template:pf_block} @{toggle_spell_accessible} @{toggle_rounded_flag}{{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{npc} @{spellclass-0-name} ^{spells}}} {{concentration=@{Concentration-0}}} {{casterlevel=@{spellclass-0-level-total}}} {{row01=**^{checks}**}} {{row02=[^{caster-level-check}](~@{character_id}|Spell-Class-0-CL-Check) [^{concentration-check}](~@{character_id}|Concentration-Check-0) [^{spell-failure}](~@{character_id}|Spell-Fail-Check)}}',
+    npcClass1BaseMacro =
+      '&{template:pf_block} @{toggle_spell_accessible} @{toggle_rounded_flag}{{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{npc} @{spellclass-1-name} ^{spells}}} {{concentration=@{Concentration-1}}} {{casterlevel=@{spellclass-1-level-total}}} {{row01=**^{checks}**}} {{row02=[^{caster-level-check}](~@{character_id}|Spell-Class-1-CL-Check) [^{concentration-check}](~@{character_id}|Concentration-Check-1) [^{spell-failure}](~@{character_id}|Spell-Fail-Check)}}',
+    npcClass2BaseMacro =
+      '&{template:pf_block} @{toggle_spell_accessible} @{toggle_rounded_flag}{{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{npc} @{spellclass-2-name} ^{spells}}} {{concentration=@{Concentration-2}}} {{casterlevel=@{spellclass-2-level-total}}} {{row01=**^{checks}**}} {{row02=[^{caster-level-check}](~@{character_id}|Spell-Class-2-CL-Check) [^{concentration-check}](~@{character_id}|Concentration-Check-2) [^{spell-failure}](~@{character_id}|Spell-Fail-Check)}}',
+    pcBaseMacro = [class0BaseMacro, class1BaseMacro, class2BaseMacro],
+    npcBaseMacro = [npcClass0BaseMacro, npcClass1BaseMacro, npcClass2BaseMacro],
     resetToDefault = function (configV) {
       let attrs = [],
         i = 0;
-      for (i = 0; i < PFConst.spellClassIndexes.length; i++) {
+      for (i = 0; i < 3; i++) {
         if (configV['spellclass-' + i + '-book'].slice(13) !== pcBaseMacro[i].slice(13)) {
           attrs['spellclass-' + i + '-book'] = pcBaseMacro[i];
         }
@@ -48,19 +57,25 @@ export function resetCommandMacro(dummy, eventInfo, callback) {
       }
     };
   getAttrs(
-    _.reduce(
-      PFConst.spellClassIndexes,
-      function (memo, idx) {
-        return memo.concat(
-          'spellclass-' + idx + '-casting_type',
-          'spellclass-' + idx + '-hide_unprepared',
-          'spellclass-' + idx + '-book',
-          'spellclass-' + idx + '-book-npc',
-          'spellclass-' + idx + '-show_domain_spells',
-        );
-      },
-      ['spellmenu_groupby_school', 'spellmenu_show_uses'],
-    ),
+    [
+      'spellclass-0-casting_type',
+      'spellclass-1-casting_type',
+      'spellclass-2-casting_type',
+      'spellclass-0-hide_unprepared',
+      'spellclass-1-hide_unprepared',
+      'spellclass-2-hide_unprepared',
+      'spellclass-0-book',
+      'spellclass-1-book',
+      'spellclass-2-book',
+      'spellclass-0-book-npc',
+      'spellclass-1-book-npc',
+      'spellclass-2-book-npc',
+      'spellclass-0-show_domain_spells',
+      'spellclass-1-show_domain_spells',
+      'spellclass-2-show_domain_spells',
+      'spellmenu_groupby_school',
+      'spellmenu_show_uses',
+    ],
     function (configV) {
       let isPrepared = [],
         showDomain = [],
@@ -68,11 +83,21 @@ export function resetCommandMacro(dummy, eventInfo, callback) {
         groupBySchool = 0,
         showUses = 0;
       try {
-        _.each(PFConst.spellClassIndexes, function (idx) {
-          isPrepared.push(parseInt(configV['spellclass-' + idx + '-casting_type'], 10) === 2);
-          showDomain.push(parseInt(configV['spellclass-' + idx + '-show_domain_spells'], 10) || 0);
-          hideUnprepared.push(parseInt(configV['spellclass-' + idx + '-hide_unprepared'], 10) || 0);
-        });
+        isPrepared = [
+          parseInt(configV['spellclass-0-casting_type'], 10) === 2,
+          parseInt(configV['spellclass-1-casting_type'], 10) === 2,
+          parseInt(configV['spellclass-2-casting_type'], 10) === 2,
+        ];
+        showDomain = [
+          parseInt(configV['spellclass-0-show_domain_spells'], 10) || 0,
+          parseInt(configV['spellclass-1-show_domain_spells'], 10) || 0,
+          parseInt(configV['spellclass-2-show_domain_spells'], 10) || 0,
+        ];
+        hideUnprepared = [
+          parseInt(configV['spellclass-0-hide_unprepared'], 10) || 0,
+          parseInt(configV['spellclass-1-hide_unprepared'], 10) || 0,
+          parseInt(configV['spellclass-2-hide_unprepared'], 10) || 0,
+        ];
         groupBySchool = parseInt(configV['spellmenu_groupby_school'], 10) || 0;
         showUses = parseInt(configV['spellmenu_show_uses'], 10) || 0;
       } catch (outererr) {
@@ -262,7 +287,7 @@ export function resetCommandMacro(dummy, eventInfo, callback) {
               //TAS.debug(spellsPC,spellsNPC);
               //TAS.debug("#############################");
 
-              for (i = 0; i < PFConst.spellClassIndexes.length; i++) {
+              for (i = 0; i < 3; i++) {
                 tempstr = pcBaseMacro[i] + spellsPC['class' + i];
                 if (tempstr && configV['spellclass-' + i + '-book'].slice(13) !== tempstr.slice(13)) {
                   attrs['spellclass-' + i + '-book'] = tempstr;
@@ -392,7 +417,7 @@ function updateSpellsPerDay(dummy, eventInfo, callback, silently) {
 function getSpellTotals(ids, v, setter) {
   let doNotProcess = 0,
     casterTypeMap = {spontaneous: 1, prepared: 2},
-    casterTypes = _.map(PFConst.spellClassIndexes, function () { return 0; }),
+    casterTypes = [0, 0, 0],
     totalPrepped = [
       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -402,11 +427,8 @@ function getSpellTotals(ids, v, setter) {
     doNotProcess = parseInt(v.total_spells_manually, 10) || 0;
     casterTypes[0] = parseInt(v['spellclass-0-casting_type'], 10) || 0;
     if (parseInt(v.spellclasses_multiclassed, 10)) {
-      _.each(PFConst.spellClassIndexes, function (idx, n) {
-        if (n > 0) {
-          casterTypes[n] = parseInt(v['spellclass-' + idx + '-casting_type'], 10) || 0;
-        }
-      });
+      casterTypes[1] = parseInt(v['spellclass-1-casting_type'], 10) || 0;
+      casterTypes[2] = parseInt(v['spellclass-2-casting_type'], 10) || 0;
     }
     _.each(ids, function (id) {
       let prefix = 'repeating_spells_' + SWUtils.getRepeatingIDStr(id),
@@ -486,7 +508,7 @@ export function resetSpellsTotals(dummy, eventInfo, callback, silently) {
     }
   });
   getSectionIDs('repeating_spells', function (ids) {
-    let fields = ['total_spells_manually', 'spellclasses_multiclassed'].concat(_.map(PFConst.spellClassIndexes, function (idx) { return 'spellclass-' + idx + '-casting_type'; })),
+    let fields = ['total_spells_manually', 'spellclasses_multiclassed', 'spellclass-0-casting_type', 'spellclass-1-casting_type', 'spellclass-2-casting_type'],
       rowattrs = ['spellclass_number', 'spell_level', 'slot', 'metamagic', 'used'];
     try {
       _.each(ids, function (id) {
@@ -802,7 +824,9 @@ function updatePreparedSpellState(id, eventInfo) {
       'repeating_spells_used',
       'repeating_spells_spellclass_number',
       'repeating_spells_prepared_state',
-      ..._.map(PFConst.spellClassIndexes, function (idx) { return 'spellclass-' + idx + '-hide_unprepared'; }),
+      'spellclass-0-hide_unprepared',
+      'spellclass-1-hide_unprepared',
+      'spellclass-2-hide_unprepared',
     ],
     function (values) {
       let uses = parseInt(values.repeating_spells_used, 10) || 0,
@@ -932,7 +956,7 @@ export function updateSpellsCasterLevelRelated(classIdx, eventInfo, callback) {
               });
               return memo.concat(row);
             },
-            _.map(PFConst.spellClassIndexes, function (idx) { return 'spellclass-' + idx + '-name'; }),
+            ['spellclass-0-name', 'spellclass-1-name', 'spellclass-2-name'],
           );
         getAttrs(fields, function (v) {
           let doneOneRow = _.after(_.size(ids), done),
@@ -1397,20 +1421,32 @@ function updateSpell(id, eventInfo, callback, doNotUpdateTotals) {
     spellLevelRadioField,
     dcMiscField,
     currDCField,
+    'spellclass-0-level-total',
+    'spellclass-1-level-total',
+    'spellclass-2-level-total',
+    'spellclass-0-SP-mod',
+    'spellclass-1-SP-mod',
+    'spellclass-2-SP-mod',
+    'spellclass-0-ability-mod',
+    'spellclass-1-ability-mod',
+    'spellclass-2-ability-mod',
+    'Concentration-0-misc-mod',
+    'Concentration-1-misc-mod',
+    'Concentration-2-misc-mod',
+    'spellclass-0-savedc-misc',
+    'spellclass-1-savedc-misc',
+    'spellclass-2-savedc-misc',
+    'buff_SpellDC_0-total',
+    'buff_SpellDC_1-total',
+    'buff_SpellDC_2-total',
+    'Concentration-0-def',
+    'Concentration-1-def',
+    'Concentration-2-def',
+    'spellclass-0-name',
+    'spellclass-1-name',
+    'spellclass-2-name',
     'use_metrics',
   ];
-  _.each(PFConst.spellClassIndexes, function (classidx) {
-    fields.push(
-      'spellclass-' + classidx + '-level-total',
-      'spellclass-' + classidx + '-SP-mod',
-      'spellclass-' + classidx + '-ability-mod',
-      'Concentration-' + classidx + '-misc-mod',
-      'spellclass-' + classidx + '-savedc-misc',
-      'buff_SpellDC_' + classidx + '-total',
-      'Concentration-' + classidx + '-def',
-      'spellclass-' + classidx + '-name',
-    );
-  });
 
   //TAS.debug("PFSPells.updateSpell: getting fields",fields);
 
@@ -1655,15 +1691,15 @@ export function updateSpells(callback, silently, eventInfo) {
         callback();
       }
     }),
-    doneOne = _.after(PFConst.spellClassIndexes.length, done);
-  getAttrs(['use_spells'].concat(_.map(PFConst.spellClassIndexes, function (idx) { return 'spellclass-' + idx + '-exists'; })), function (v) {
+    doneOne = _.after(3, done);
+  getAttrs(['use_spells', 'spellclass-0-exists', 'spellclass-1-exists', 'spellclass-2-exists'], function (v) {
     //TAS.debug"at PFSpells.updateSpells. Existing classes:",v);
     if (parseInt(v.use_spells, 10)) {
-      _.each(PFConst.spellClassIndexes, function (idx) {
-        //TAS.debug("###############", "PFSpells.updateSpells index is: "+idx);
-        if (parseInt(v['spellclass-' + idx + '-exists'], 10)) {
-          updateSpellsCasterAbilityRelated(idx, null, function () {
-            updateSpellsCasterLevelRelated(idx, null, doneOne);
+      _.times(3, function (n) {
+        //TAS.debug("###############", "PFSpells.updateSpells index is: "+n);
+        if (parseInt(v['spellclass-' + n + '-exists'], 10)) {
+          updateSpellsCasterAbilityRelated(n, null, function () {
+            updateSpellsCasterLevelRelated(n, null, doneOne);
           });
         } else {
           doneOne();
@@ -1713,7 +1749,9 @@ export function importFromCompendium(id, eventInfo) {
     [
       'repeating_spells_compendium_category',
       'repeating_spells_spell_lvlstr',
-      ..._.map(PFConst.spellClassIndexes, function (idx) { return 'spellclass-' + idx + '-name'; }),
+      'spellclass-0-name',
+      'spellclass-1-name',
+      'spellclass-2-name',
       'repeating_spells_range_from_compendium',
       'repeating_spells_target_from_compendium',
       'repeating_spells_area_from_compendium',
@@ -1728,7 +1766,7 @@ export function importFromCompendium(id, eventInfo) {
           (v['repeating_spells_target_from_compendium'] || '') + (v['repeating_spells_area_from_compendium'] || '') + (v['repeating_spells_effect_from_compendium'] || ''),
         classesInital = [],
         classes = [],
-        originalClasses = _.map(PFConst.spellClassIndexes, function () { return ''; }),
+        originalClasses = ['', '', ''],
         classMatch = '',
         level = 0,
         idx = -1,
@@ -1793,45 +1831,6 @@ export function importFromCompendium(id, eventInfo) {
             if (/hunter/.test(tempclassname)) {
               hasHunter = true;
               hunterIdx = 2;
-            } else if (/druid/.test(tempclassname)) {
-              hasDruid = true;
-            } else if (/ranger/.test(tempclassname)) {
-              hasRanger = true;
-            }
-          }
-          if (v['spellclass-3-name']) {
-            tempclassname = v['spellclass-3-name'].toLowerCase().replace(/^\s+/, '').match(/\w+/)[0];
-            classesToMatch[tempclassname] = 3;
-            originalClasses[3] = tempclassname;
-            if (/hunter/.test(tempclassname)) {
-              hasHunter = true;
-              hunterIdx = 3;
-            } else if (/druid/.test(tempclassname)) {
-              hasDruid = true;
-            } else if (/ranger/.test(tempclassname)) {
-              hasRanger = true;
-            }
-          }
-          if (v['spellclass-4-name']) {
-            tempclassname = v['spellclass-4-name'].toLowerCase().replace(/^\s+/, '').match(/\w+/)[0];
-            classesToMatch[tempclassname] = 4;
-            originalClasses[4] = tempclassname;
-            if (/hunter/.test(tempclassname)) {
-              hasHunter = true;
-              hunterIdx = 4;
-            } else if (/druid/.test(tempclassname)) {
-              hasDruid = true;
-            } else if (/ranger/.test(tempclassname)) {
-              hasRanger = true;
-            }
-          }
-          if (v['spellclass-5-name']) {
-            tempclassname = v['spellclass-5-name'].toLowerCase().replace(/^\s+/, '').match(/\w+/)[0];
-            classesToMatch[tempclassname] = 5;
-            originalClasses[5] = tempclassname;
-            if (/hunter/.test(tempclassname)) {
-              hasHunter = true;
-              hunterIdx = 5;
             } else if (/druid/.test(tempclassname)) {
               hasDruid = true;
             } else if (/ranger/.test(tempclassname)) {
@@ -2016,14 +2015,22 @@ function updateIncludeLink() {
 export function setCasterTypeSpells(eventInfo) {
   getSectionIDs('repeating_spells', (idArray) => {
     const fieldnames = idArray.reduce((fields, id) => [...fields, `repeating_spells_${id}_spellclass_number`], []);
-    getAttrs(['spellclass_number'].concat(_.map(PFConst.spellClassIndexes, (idx) => 'spellclass-' + idx + '-casting_type'), fieldnames), (v) => {
+    getAttrs(['spellclass_number', 'spellclass-0-casting_type', 'spellclass-1-casting_type', 'spellclass-2-casting_type', ...fieldnames], (v) => {
       const output = {};
-      const spellClassTypes = _.map(PFConst.spellClassIndexes, (idx) => +v['spellclass-' + idx + '-casting_type']);
+      const spellClass0 = +v['spellclass-0-casting_type'];
+      const spellClass1 = +v['spellclass-1-casting_type'];
+      const spellClass2 = +v['spellclass-2-casting_type'];
       idArray.forEach((id) => {
         let thisCastingType = '';
         const thisSpellClass = +v[`repeating_spells_${id}_spellclass_number`];
-        if (thisSpellClass >= 0 && thisSpellClass < spellClassTypes.length) {
-          thisCastingType = spellClassTypes[thisSpellClass];
+        if (thisSpellClass === 0) {
+          thisCastingType = spellClass0;
+        }
+        if (thisSpellClass === 1) {
+          thisCastingType = spellClass1;
+        }
+        if (thisSpellClass === 2) {
+          thisCastingType = spellClass2;
         }
         thisCastingType === 1 ? (thisCastingType = 0) : (thisCastingType = 1);
         TAS.debug(`Casting Type Set for: ${id}`);
@@ -2037,13 +2044,21 @@ export function setCasterTypeSpells(eventInfo) {
 }
 function setCasterTypeRow(eventInfo) {
   const id = eventInfo.sourceAttribute.split('_')[2] || '';
-  getAttrs(['repeating_spells_spellclass_number'].concat(_.map(PFConst.spellClassIndexes, (idx) => 'spellclass-' + idx + '-casting_type')), (v) => {
+  getAttrs(['repeating_spells_spellclass_number', 'spellclass-0-casting_type', 'spellclass-1-casting_type', 'spellclass-2-casting_type'], (v) => {
     const output = {};
-    const spellClassTypes = _.map(PFConst.spellClassIndexes, (idx) => +v['spellclass-' + idx + '-casting_type']);
+    const spellClass0 = +v['spellclass-0-casting_type'];
+    const spellClass1 = +v['spellclass-1-casting_type'];
+    const spellClass2 = +v['spellclass-2-casting_type'];
     const thisSpellClass = +v.repeating_spells_spellclass_number;
     let thisCastingType = '';
-    if (thisSpellClass >= 0 && thisSpellClass < spellClassTypes.length) {
-      thisCastingType = spellClassTypes[thisSpellClass];
+    if (thisSpellClass === 0) {
+      thisCastingType = spellClass0;
+    }
+    if (thisSpellClass === 1) {
+      thisCastingType = spellClass1;
+    }
+    if (thisSpellClass === 2) {
+      thisCastingType = spellClass2;
     }
     thisCastingType === 1 ? (thisCastingType = 0) : (thisCastingType = 1);
     TAS.debug(`Casting Type Set for: ${id}`);
@@ -2176,7 +2191,7 @@ function registerEventHandlers() {
     }),
   );
   on(
-    'change:spellmenu_groupby_school change:spellmenu_show_uses ' + _.map(PFConst.spellClassIndexes, function (idx) { return 'change:spellclass-' + idx + '-hide_unprepared change:spellclass-' + idx + '-show_domain_spells'; }).join(' '),
+    'change:spellmenu_groupby_school change:spellmenu_show_uses change:spellclass-0-hide_unprepared change:spellclass-1-hide_unprepared change:spellclass-2-hide_unprepared change:spellclass-0-show_domain_spells change:spellclass-1-show_domain_spells change:spellclass-2-show_domain_spells',
     TAS.callback(function eventOptionChange(eventInfo) {
       if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
         TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
@@ -2238,7 +2253,7 @@ function registerEventHandlers() {
     }
   });
   // sync repeating_spells locally to match the spellclass caster type
-  on(_.map(PFConst.spellClassIndexes, function (idx) { return 'change:spellclass-' + idx + '-casting_type'; }).join(' '), function (eventInfo) {
+  on('change:spellclass-0-casting_type change:spellclass-1-casting_type change:spellclass-2-casting_type', function (eventInfo) {
     if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
       TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
       setCasterTypeSpells(eventInfo);

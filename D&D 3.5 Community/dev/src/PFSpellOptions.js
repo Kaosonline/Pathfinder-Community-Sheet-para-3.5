@@ -61,7 +61,7 @@ export var optionToggles = [
   optionTemplateRegexes = PFUtils.getOptionsCompiledRegexMap(optionTemplates);
 
 /* non repeating */
-var optionHelperAttrs = ['Concentration-0-def', 'Concentration-1-def', 'Concentration-2-def', 'Concentration-3-def', 'Concentration-4-def', 'Concentration-5-def', 'spell-fail'],
+var optionHelperAttrs = ['Concentration-0-def', 'Concentration-1-def', 'Concentration-2-def', 'spell-fail'],
   optionTogglesPlusOptionAttrs = optionToggles.concat(optionHelperAttrs),
   /* repeating*/
   repeatingOptionAttrs = [
@@ -400,9 +400,6 @@ export function resetOption(id, eventInfo) {
           'Concentration-0-def': parseInt(v['Concentration-0-def'], 10) || 0,
           'Concentration-1-def': parseInt(v['Concentration-1-def'], 10) || 0,
           'Concentration-2-def': parseInt(v['Concentration-2-def'], 10) || 0,
-          'Concentration-3-def': parseInt(v['Concentration-3-def'], 10) || 0,
-          'Concentration-4-def': parseInt(v['Concentration-4-def'], 10) || 0,
-          'Concentration-5-def': parseInt(v['Concentration-5-def'], 10) || 0,
           'spell-fail': parseInt(v['spell-fail'], 10) || 0,
         })
         .value(),
@@ -441,9 +438,6 @@ export function resetOptions(callback, eventInfo) {
           'Concentration-0-def': parseInt(tv['Concentration-0-def'], 10) || 0,
           'Concentration-1-def': parseInt(tv['Concentration-1-def'], 10) || 0,
           'Concentration-2-def': parseInt(tv['Concentration-2-def'], 10) || 0,
-          'Concentration-3-def': parseInt(tv['Concentration-3-def'], 10) || 0,
-          'Concentration-4-def': parseInt(tv['Concentration-4-def'], 10) || 0,
-          'Concentration-5-def': parseInt(tv['Concentration-5-def'], 10) || 0,
           'spell-fail': parseInt(tv['spell-fail'], 10) || 0,
         })
         .value();

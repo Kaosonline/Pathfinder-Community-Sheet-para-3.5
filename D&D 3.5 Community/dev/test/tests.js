@@ -126,13 +126,6 @@ function run() {
     eq(mock.state.writes['class-display'], 'Fighter 5 / Wizard 2', 'junta nome e nivel das classes ativas');
   });
 
-  test('power points: bonus = floor(mod x nivel / 2)', () => {
-    mock.reset({'use_spells': 1, 'spellclass-0-exists': 1, 'spellclass-0-level-total': 5, 'spellclass-0-pp-ability': 'INT-mod', 'INT-mod': 4, 'spellclass-0-pp-base': 2});
-    mock.fire('change:spellclass-0-level-total', 'sheetworker');
-    eq(mock.state.writes['spellclass-0-pp-bonus'], 10, '+4 x 5 / 2 = 10');
-    eq(mock.state.writes['spellclass-0-pp-total'], 12, 'base 2 + 10');
-  });
-
   test('max ranks por pericia recalcula quando o nivel muda', () => {
     mock.reset({'level': 1, 'Balance-cs': 1, 'Tumble-cs': 0});
     mock.fire('change:level', 'sheetworker');

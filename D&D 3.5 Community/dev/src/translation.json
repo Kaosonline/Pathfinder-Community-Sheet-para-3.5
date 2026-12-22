@@ -2040,13 +2040,5 @@
   "nobility-royalty": "Nobility and Royalty",
   "always-compact": "Always open in Compact mode",
   "cast-defensive-bonus": "Bonus when casting defensively",
-  "cast-defensive-bonus-abbrv": "Cast Def. Bonus",
-  "spell-class-three": "Spell Class 3",
-  "spell-class-four": "Spell Class 4",
-  "spell-class-five": "Spell Class 5",
-  "4-ordinal-spellclass": "4th Spellcasting Class",
-  "5-ordinal-spellclass": "5th Spellcasting Class",
-  "6-ordinal-spellclass": "6th Spellcasting Class",
-  "power-points": "Power Points",
-  "manifester-level-abbrv": "ML"
+  "cast-defensive-bonus-abbrv": "Cast Def. Bonus"
 }

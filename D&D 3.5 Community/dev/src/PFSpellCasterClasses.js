@@ -52,14 +52,9 @@ export function updateMultiClassedCasterFlag (dummy, eventInfo, callback) {
             callback();
         }
     });
-    getAttrs(_.map(PFConst.spellClassIndexes, function (idx) { return "spellclass-" + idx + "-exists"; }), function (v) {
-        var multiclassed = parseInt(v["spellclasses_multiclassed"], 10) || 0,
-            existsCount = 0,
-            setter = {};
-        _.each(PFConst.spellClassIndexes, function (idx) {
-            existsCount += parseInt(v["spellclass-" + idx + "-exists"], 10) || 0;
-        });
-        if (existsCount > 1) {
+    getAttrs(["spellclass-0-exists", "spellclass-1-exists", "spellclass-2-exists"], function (v) {
+        var multiclassed = parseInt(v["spellclasses_multiclassed"], 10) || 0, setter={};
+        if (((parseInt(v["spellclass-0-exists"], 10) || 0) + (parseInt(v["spellclass-1-exists"], 10) || 0) + (parseInt(v["spellclass-2-exists"], 10) || 0)) > 1) {
             if (!multiclassed) {
                 setter.spellclasses_multiclassed= 1;
             }
@@ -75,19 +70,24 @@ export function updateMultiClassedCasterFlag (dummy, eventInfo, callback) {
 }
 
 function updateAllSpellMenu (callback, eventInfo){
-    var fields = ['allspells_macro','NPC-allspells_macro'];
-    _.each(PFConst.spellClassIndexes, function (idx) {
-        fields.push('spellclass-' + idx + '-exists', 'spellclass-' + idx + '-name');
-    });
-    getAttrs(fields,function(v){
+    getAttrs(['spellclass-0-exists','spellclass-1-exists','spellclass-2-exists',
+        'spellclass-0-name','spellclass-1-name','spellclass-2-name','allspells_macro','NPC-allspells_macro'],function(v){
         var macroStr='',npcMacroStr='',tempStr='';
-        _.each(PFConst.spellClassIndexes, function (idx, n) {
-            if(parseInt(v['spellclass-' + idx + '-exists'],10)){
-                tempStr = "{{row" + (10 + n) + "=[" + SWUtils.escapeForChatLinkButton(v['spellclass-' + idx + '-name']) + " ^{spellbook}](~@{character_id}|";
-                macroStr += tempStr + "spellbook-" + idx + ") }} ";
-                npcMacroStr += tempStr + "NPC-spellbook-" + idx + ") }} ";
-            }
-        });
+        if(parseInt(v['spellclass-0-exists'],10)){
+            tempStr = "{{row10=[" + SWUtils.escapeForChatLinkButton(v['spellclass-0-name']) + " ^{spellbook}](~@{character_id}|";
+            macroStr += tempStr + "spellbook-0) }} ";
+            npcMacroStr += tempStr + "NPC-spellbook-0) }} ";
+        }
+        if(parseInt(v['spellclass-1-exists'],10)){
+            tempStr = "{{row11=[" + SWUtils.escapeForChatLinkButton(v['spellclass-1-name']) + " ^{spellbook}](~@{character_id}|";
+            macroStr += tempStr + "spellbook-1) }} ";
+            npcMacroStr += tempStr + "NPC-spellbook-1) }} ";
+        }
+        if(parseInt(v['spellclass-2-exists'],10)){
+            tempStr = "{{row12=[" + SWUtils.escapeForChatLinkButton(v['spellclass-2-name']) + " ^{spellbook}](~@{character_id}|";
+            macroStr += tempStr + "spellbook-2) }} ";
+            npcMacroStr += tempStr + "NPC-spellbook-2) }} ";
+        }
         if(macroStr !== v.allspells_macro){
             SWUtils.setWrapper({'allspells_macro':macroStr,'NPC-allspells_macro':npcMacroStr},PFConst.silentParams,callback);
         } else if (typeof callback === "function") {
@@ -342,44 +342,6 @@ export function applyConditions (callback, silently) {
     });
 }
 
-/** updatePowerPoints - power points 3.5: bonus = floor(mod da habilidade-chave x nivel de manifestador / 2)
- * (Tabela SRD "Ability Modifiers and Bonus Power Points"), total = base + bonus.
- */
-function updatePowerPoints (classidx, eventInfo, callback, silently) {
-    var done = _.once(function () {
-        if (typeof callback === "function") {
-            callback();
-        }
-    }),
-    prefix = "spellclass-" + classidx;
-    getAttrs([prefix + "-pp-ability", prefix + "-level-total", prefix + "-pp-base", prefix + "-pp-bonus", prefix + "-pp-total",
-        "STR-mod", "DEX-mod", "CON-mod", "INT-mod", "WIS-mod", "CHA-mod"], function (v) {
-        var setter = {};
-        try {
-            var ability = v[prefix + "-pp-ability"] || "INT-mod",
-                mod = parseInt(v[ability], 10) || 0,
-                ml = parseInt(v[prefix + "-level-total"], 10) || 0,
-                bonus = Math.max(0, Math.floor((mod * ml) / 2)),
-                base = parseInt(v[prefix + "-pp-base"], 10) || 0,
-                total = base + bonus;
-            if (bonus !== (parseInt(v[prefix + "-pp-bonus"], 10) || 0)) {
-                setter[prefix + "-pp-bonus"] = bonus;
-            }
-            if (total !== (parseInt(v[prefix + "-pp-total"], 10) || 0)) {
-                setter[prefix + "-pp-total"] = total;
-            }
-        } catch (err) {
-            TAS.error("PFSpellCasterClasses.updatePowerPoints", err);
-        } finally {
-            if (_.size(setter) > 0) {
-                SWUtils.setWrapper(setter, silently ? PFConst.silentParams : {}, done);
-            } else {
-                done();
-            }
-        }
-    });
-}
-
 function recalcOneClass (spellClassIdx, callback, silently) {
     var done = _.once(function () {
         //TAS.debug("leaving PFSpells.recalculate.recalcOneClass");
@@ -387,7 +349,7 @@ function recalcOneClass (spellClassIdx, callback, silently) {
             callback();
         }
     }),
-    doneOne = _.after(6, done),
+    doneOne = _.after(5, done),
     doneOneLevel = _.after(10,doneOne);
 
     //TAS.debug("at PFSpellCasterClasses.recalcOneClass");
@@ -399,7 +361,6 @@ function recalcOneClass (spellClassIdx, callback, silently) {
     updateSaveDCs(spellClassIdx, null, doneOne, silently);
     updateCasterRanges(spellClassIdx, null, false, doneOne, silently);
     updateBonusSpells(spellClassIdx, null, doneOne, silently);
-    updatePowerPoints(spellClassIdx, null, doneOne, silently);
 }
 
 /** updates {spellclass-X-level-total}, sets minimum of 1 if {spellclass-X-level} is > 0
@@ -572,25 +533,27 @@ export function updateCasterFromClassLevel (classidx, eventInfo, force, callback
             callback();
         }
     }),
-    spellclassdropdowns = _.map(PFConst.spellClassIndexes, function (idx) { return "spellclass-" + idx; });
+    spellclassdropdown0 = "spellclass-0",
+    spellclassdropdown1 = "spellclass-1",
+    spellclassdropdown2 = "spellclass-2";
     if (classidx === "npc-hd-num") {
         classidx = 6;
     } else {
         classidx = parseInt(classidx, 10) || 0;
     }
-    getAttrs(spellclassdropdowns, function (va) {
+    getAttrs([spellclassdropdown0, spellclassdropdown1, spellclassdropdown2], function (va) {
         var spellclassidx,
         spellclasslevelField,
         classlevelField,
         prefix,
         classNameField;
-        spellclassidx = -1;
-        _.each(spellclassdropdowns, function (dropdown, idx) {
-            if (spellclassidx < 0 && parseInt(va[dropdown], 10) === classidx) {
-                spellclassidx = idx;
-            }
-        });
-        if (spellclassidx < 0) {
+        if (parseInt(va[spellclassdropdown0], 10) === classidx) {
+            spellclassidx = 0;
+        } else if (parseInt(va[spellclassdropdown1], 10) === classidx) {
+            spellclassidx = 1;
+        } else if (parseInt(va[spellclassdropdown2], 10) === classidx) {
+            spellclassidx = 2;
+        } else {
             return;
         }
         prefix = "spellclass-" + spellclassidx;
@@ -675,15 +638,13 @@ var events = {
         "change:spellclass-REPLACE-ability-mod": [updateBonusSpells, updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated],
         "change:spellclass-REPLACE-ability": [updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated],
         "change:spellclass-REPLACE-bonus-ability": [updateBonusSpells],
-        "change:spellclass-REPLACE-level-total": [updateSaveDCs, updateConcentration, updateCasterRanges, updatePowerPoints, PFSpells.updateSpellsCasterLevelRelated],
-        "change:INT-mod change:WIS-mod change:CHA-mod": [updatePowerPoints],
+        "change:spellclass-REPLACE-level-total": [updateSaveDCs, updateConcentration, updateCasterRanges, PFSpells.updateSpellsCasterLevelRelated],
         "change:concentration-REPLACE-misc-mod": [updateConcentration, PFSpells.updateSpellsCasterLevelRelated],
         "change:spellclass-REPLACE-SP-mod": [PFSpells.updateSpellsCasterLevelRelated],
         "change:spellclass-REPLACE-level-misc-mod": [updateCasterLevel],
         "change:buff_SpellDC_REPLACE-total": [updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated]
     },
     spellcastingClassEventsPlayer: {
-        "change:spellclass-REPLACE-pp-ability change:spellclass-REPLACE-pp-base": [updatePowerPoints],
         "change:concentration-REPLACE-def": [PFSpells.updateSpellsCasterLevelRelated],
         "change:spellclass-REPLACE-savedc-misc": [updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated]
     },
@@ -751,7 +712,7 @@ function registerEventHandlers () {
                 });
             }));
         });
-        on(_.map(PFConst.spellClassIndexes, function (idx) { return "change:spellclass-" + idx + "-exists"; }).join(" "),TAS.callback(function eventSpellClassExists(eventInfo){
+        on("change:spellclass-0-exists change:spellclass-1-exists change:spellclass-2-exists",TAS.callback(function eventSpellClassExists(eventInfo){
             if (eventInfo.sourceType === "sheetworker" || eventInfo.sourceType === "api") {
                 TAS.debug("caught " + eventInfo.sourceAttribute + " event: " + eventInfo.sourceType);
                 updateAllSpellMenu(null,eventInfo);
