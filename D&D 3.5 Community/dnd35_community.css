@@ -7322,14 +7322,18 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     width: auto;
 }
 
-/* segunda linha psionic: tabelas preenchem a coluna e os campos esticam na celula
+/* linhas psionic: tabelas preenchem a coluna e os campos esticam na celula
    (vence o width:auto das regras acima e o teto dos narrow-numbers) */
+.charsheet .section-psionic .psionic-top .psionic-manifesting,
+.charsheet .section-psionic .psionic-top .psionic-pp,
 .charsheet .section-psionic .psionic-top .psionic-level-check,
 .charsheet .section-psionic .psionic-top .psionic-ranges,
 .charsheet .section-psionic .psionic-top .psionic-roll-adj {
     width: 100%;
 }
 
+.charsheet .pf-wrapper.is-readonly .section-psionic .psionic-top .psionic-manifesting,
+.charsheet .pf-wrapper.is-readonly .section-psionic .psionic-top .psionic-pp,
 .charsheet .pf-wrapper.is-readonly .section-psionic .psionic-top .psionic-level-check,
 .charsheet .pf-wrapper.is-readonly .section-psionic .psionic-top .psionic-ranges,
 .charsheet .pf-wrapper.is-readonly .section-psionic .psionic-top .psionic-roll-adj {
@@ -7344,6 +7348,66 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     max-width: none;
     min-width: 0;
     width: 100%;
+}
+
+/* primeira linha psionic: campos esticam na celula (checkbox do foco fica como esta) */
+.charsheet .section-psionic .psionic-manifesting input[type="text"],
+.charsheet .section-psionic .psionic-manifesting input[type="number"],
+.charsheet .section-psionic .psionic-manifesting select,
+.charsheet .section-psionic .psionic-pp input[type="number"] {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+/* linha da power: campos esticam na largura total (nome cresce, numeros dividem o resto) */
+.charsheet .section-psionic .repeating_powers .custrepeating-border {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15em .35em;
+}
+
+.charsheet .section-psionic .repeating_powers .repeating-rollbutton {
+    flex: 0 0 2em;
+}
+
+.charsheet .section-psionic .repeating_powers .custrepeating-border .small-label2 {
+    align-items: stretch;
+    margin: 0;
+    place-items: stretch;
+}
+
+.charsheet .section-psionic .repeating_powers .custrepeating-border .entry-25p {
+    flex: 3 1 10em;
+    width: auto;
+}
+
+.charsheet .section-psionic .repeating_powers .custrepeating-border .entry-short {
+    flex: 0 1 5em;
+    width: auto;
+}
+
+.charsheet .section-psionic .repeating_powers .custrepeating-border .narrow-numbers {
+    flex: 1 1 3.5em;
+    min-width: 3.5em;
+}
+
+.charsheet .section-psionic .repeating_powers .custrepeating-border .small-label2 input,
+.charsheet .section-psionic .repeating_powers .custrepeating-border .small-label2 select {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+.charsheet .section-psionic .repeating_powers .custrepeating-border .small-label2 span {
+    align-self: center;
+}
+
+.charsheet .section-psionic .repeating_powers .custrepeating-border details.extra-sect {
+    flex: 1 1 100%;
 }
 
 /* compacto: powers mostram so os campos essenciais */
