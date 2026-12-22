@@ -7327,19 +7327,20 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     display: none !important;
 }
 
-/* extras das powers: layout em bloco para nao sobrepor os campos */
-.charsheet .section-psionic .repeating-fields details.extra-sect {
+/* extras das powers: o details da ficha e um popup (primeiro filho apos o
+   summary vira painel absoluto) - o conteudo fica num unico wrapper em bloco */
+.charsheet .section-psionic .repeating-fields details.extra-sect .power-extras {
     display: block;
-    width: 100%;
+    padding: .25em;
 }
 
-.charsheet .section-psionic .repeating-fields details.extra-sect > label {
+.charsheet .section-psionic .repeating-fields details.extra-sect .power-extras > label {
     display: block;
     margin: .25em 0;
     width: 100%;
 }
 
-.charsheet .section-psionic .repeating-fields details.extra-sect textarea {
+.charsheet .section-psionic .repeating-fields details.extra-sect .power-extras textarea {
     display: block;
     width: 100%;
 }
