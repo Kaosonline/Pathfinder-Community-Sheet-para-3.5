@@ -62,6 +62,18 @@ pertencem ao psionismo, agora numa aba própria e opcional.
   específicas anulam o empilhamento do modo compacto.
 - Chave i18n `power-augment` adicionada; harness com 63 asserts.
 
+## Segunda rodada de ajustes (2026-12-22)
+
+- **Manifesting** virou tabela de 3 colunas no padrão da ficha (cabeçalho
+  Class Name / ML / Ability + linha de dados), sem o rótulo duplicado; PP
+  ao lado, também como tabela (Total / Base / Bonus / Spent / Remaining
+  sem divisores apertados).
+- **Powers**: linha única inline no molde das magias (botão, nome, nível,
+  PP, usados, DC) e augment/descrição/macro recolhidos em
+  `details.extra-sect` (summary "..."), que some de vez no modo Compacto
+  (regra CSS específica da seção).
+- Layout lado a lado de Manifesting/PP mantido via `.psionic-top` (flex).
+
 ## Pendente
 
 - Teste em jogo (fase 5): toggle ligado/desligado, PP, DC e macro das powers.

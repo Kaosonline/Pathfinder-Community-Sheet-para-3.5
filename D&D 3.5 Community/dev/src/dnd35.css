@@ -7321,3 +7321,8 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     float: none;
     width: auto;
 }
+
+/* compacto: powers mostram so os campos essenciais */
+.charsheet .pf-wrapper.is-readonly .section-psionic .repeating-fields details.extra-sect {
+    display: none !important;
+}
