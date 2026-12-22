@@ -8236,16 +8236,18 @@
                             <span class="table-name" data-i18n="manifesting">Manifesting</span>
                             <div class="table-group-head">
                                 <div class="table-row">
-                                    <span class="table-header" style="width:55%;" data-i18n="class-name">Class Name</span>
-                                    <span class="table-header" style="width:15%;" data-i18n="manifester-level-abbrv">ML</span>
-                                    <span class="table-header" style="width:30%;" data-i18n="ability">Ability</span>
+                                    <span class="table-header" style="width:45%;" data-i18n="class-name">Class Name</span>
+                                    <span class="table-header" style="width:12%;" data-i18n="manifester-level-abbrv">ML</span>
+                                    <span class="table-header" style="width:23%;" data-i18n="ability">Ability</span>
+                                    <span class="table-header" style="width:20%;" data-i18n="focus">Focus</span>
                                 </div>
                             </div>
                             <div class="table-group">
                                 <div class="table-row">
-                                    <span class="table-cell left" style="width:55%;"><input type="text" name="attr_psionic-class-name" data-i18n-placeholder="class-name" /></span>
-                                    <span class="table-cell" style="width:15%;"><input type="number" name="attr_psionic-ml" value="0" /></span>
-                                    <span class="table-cell" style="width:30%;"><select name="attr_psionic-ability" class="select-small"><option value="INT-mod" selected>INT</option><option value="WIS-mod">WIS</option><option value="CHA-mod">CHA</option></select></span>
+                                    <span class="table-cell left" style="width:45%;"><input type="text" name="attr_psionic-class-name" data-i18n-placeholder="class-name" /></span>
+                                    <span class="table-cell" style="width:12%;"><input type="number" name="attr_psionic-ml" value="0" /></span>
+                                    <span class="table-cell" style="width:23%;"><select name="attr_psionic-ability" class="select-small"><option value="INT-mod" selected>INT</option><option value="WIS-mod">WIS</option><option value="CHA-mod">CHA</option></select></span>
+                                    <span class="table-cell" style="width:20%;"><input type="checkbox" name="attr_psionic-focus" value="1" /></span>
                                 </div>
                             </div>
                         </div>
@@ -8255,20 +8257,22 @@
                             <span class="table-name" data-i18n="power-points">Power Points</span>
                             <div class="table-group-head">
                                 <div class="table-row">
-                                    <span class="table-header" style="width:20%;" data-i18n="total">Total</span>
-                                    <span class="table-header" style="width:20%;" data-i18n="base">Base</span>
-                                    <span class="table-header" style="width:20%;" data-i18n="bonus">Bonus</span>
-                                    <span class="table-header" style="width:20%;" data-i18n="spent">Spent</span>
-                                    <span class="table-header" style="width:20%;" data-i18n="remaining">Remaining</span>
+                                    <span class="table-header" style="width:16.6%;" data-i18n="total">Total</span>
+                                    <span class="table-header" style="width:16.6%;" data-i18n="base">Base</span>
+                                    <span class="table-header" style="width:16.6%;" data-i18n="bonus">Bonus</span>
+                                    <span class="table-header" style="width:16.6%;" data-i18n="spent">Spent</span>
+                                    <span class="table-header" style="width:16.6%;" data-i18n="miscellaneous-abbrv">Misc</span>
+                                    <span class="table-header" style="width:16.6%;" data-i18n="remaining">Remaining</span>
                                 </div>
                             </div>
                             <div class="table-group">
                                 <div class="table-row">
-                                    <span class="table-cell" style="width:20%;"><input title="@{psionic-pp-total}" type="number" name="attr_psionic-pp-total" value="0" class="calc bigger-total" readonly /></span>
-                                    <span class="table-cell" style="width:20%;"><input title="@{psionic-pp-base}" type="number" name="attr_psionic-pp-base" value="0" /></span>
-                                    <span class="table-cell" style="width:20%;"><input title="@{psionic-pp-bonus}" type="number" name="attr_psionic-pp-bonus" value="0" class="calc" readonly /></span>
-                                    <span class="table-cell" style="width:20%;"><input title="@{psionic-pp-spent}" type="number" name="attr_psionic-pp-spent" value="0" /></span>
-                                    <span class="table-cell" style="width:20%;"><input title="@{psionic-pp-remaining}" type="number" name="attr_psionic-pp-remaining" value="0" class="calc bigger-total" readonly /></span>
+                                    <span class="table-cell" style="width:16.6%;"><input title="@{psionic-pp-total}" type="number" name="attr_psionic-pp-total" value="0" class="calc bigger-total" readonly /></span>
+                                    <span class="table-cell" style="width:16.6%;"><input title="@{psionic-pp-base}" type="number" name="attr_psionic-pp-base" value="0" /></span>
+                                    <span class="table-cell" style="width:16.6%;"><input title="@{psionic-pp-bonus}" type="number" name="attr_psionic-pp-bonus" value="0" class="calc" readonly /></span>
+                                    <span class="table-cell" style="width:16.6%;"><input title="@{psionic-pp-spent}" type="number" name="attr_psionic-pp-spent" value="0" class="calc" readonly /></span>
+                                    <span class="table-cell" style="width:16.6%;"><input title="@{psionic-pp-misc}" type="number" name="attr_psionic-pp-misc" value="0" /></span>
+                                    <span class="table-cell" style="width:16.6%;"><input title="@{psionic-pp-remaining}" type="number" name="attr_psionic-pp-remaining" value="0" class="calc bigger-total" readonly /></span>
                                 </div>
                             </div>
                         </div>
@@ -8346,6 +8350,7 @@
                                 <span data-i18n="level">Level</span>
                             </label>
                             <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-pp-cost" value="1" /><span data-i18n="pp-abbrv">PP</span></label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-augment-cost" value="0" /><span data-i18n="augment-abbrv">Aug</span></label>
                             <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-used" value="0" /><span data-i18n="used-abbrv">Used</span></label>
                             <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-dc" value="0" class="calc" readonly /><span data-i18n="dc-abbrv">DC</span></label>
                             <details class="extra-sect">
@@ -8360,8 +8365,59 @@
                     <span class="repeating-tooltip edit-tooltip" data-i18n="modify-existing-rows">Modify existing rows.</span>
                     <span class="repeating-tooltip done-tooltip" data-i18n="done-modifying-rows">Done modifying rows.</span>
                 </div>
+            
+                <div class="cheat"></div>
+                <div class="h3-section table psionic-powers-summary narrow-numbers">
+                    <span class="table-name" data-i18n="powers-known-by-level">Powers Known by Level</span>
+                    <div class="table-group-head">
+                        <div class="table-row">
+                            <span class="table-header">0</span>
+                            <span class="table-header">1</span>
+                            <span class="table-header">2</span>
+                            <span class="table-header">3</span>
+                            <span class="table-header">4</span>
+                            <span class="table-header">5</span>
+                            <span class="table-header">6</span>
+                            <span class="table-header">7</span>
+                            <span class="table-header">8</span>
+                            <span class="table-header">9</span>
+                        </div>
+                    </div>
+                    <div class="table-group">
+                        <div class="table-row">
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-0" value="0" class="calc" readonly /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-1" value="0" class="calc" readonly /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-2" value="0" class="calc" readonly /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-3" value="0" class="calc" readonly /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-4" value="0" class="calc" readonly /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-5" value="0" class="calc" readonly /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-6" value="0" class="calc" readonly /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-7" value="0" class="calc" readonly /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-8" value="0" class="calc" readonly /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-9" value="0" class="calc" readonly /></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cheat"></div>
+                <input class="showarrow h2arrow" type="checkbox" name="attr_psi-like-show" value="1" checked />
+                <h2 class="clickheader showsect"><label data-i18n="psi-like-abilities">Psi-like Abilities</label></h2>
+                <div class="h2-section repeating-fields">
+                    <fieldset class="repeating_psi-like">
+                        <div class="custrepeating-border nontable-repeating background-color1">
+                            <span class="repeating-rollbutton"><button type="roll" name="attr_roll" value="@{psilike-macro}" title="%{selected|psi-like}"></button></span>
+                            <label class="small-label2 entry-25p"><input type="text" name="attr_psilike-name" data-i18n-placeholder="name" /><span data-i18n="name">Name</span></label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_psilike-uses" value="0" /><span data-i18n="used-abbrv">Used</span></label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_psilike-max" value="0" /><span data-i18n="max-abbrv">Max</span></label>
+                            <label class="small-label2 entry-med"><textarea class="notes" name="attr_psilike-notes"></textarea><span data-i18n="notes">Notes</span></label>
+                            <textarea class="macro-text" name="attr_psilike-macro" title="@{psilike-macro}"></textarea>
+                        </div>
+                    </fieldset>
+                    <span class="repeating-tooltip add-tooltip" data-i18n="add-new-row">Add a new row.</span>
+                    <span class="repeating-tooltip edit-tooltip" data-i18n="modify-existing-rows">Modify existing rows.</span>
+                    <span class="repeating-tooltip done-tooltip" data-i18n="done-modifying-rows">Done modifying rows.</span>
+                </div>
             </div>
-            <div class="section6 section section-equipment" role="region" aria-label="Equipment" data-i18n-aria-label="equipment">
+<div class="section6 section section-equipment" role="region" aria-label="Equipment" data-i18n-aria-label="equipment">
                 <div class="cheat show-readonly inverse-readonly"></div>
                 <h1 class="selected-tabtitle" data-i18n="equipment">Equipment</h1>
                 <input type="checkbox" class="use-metrics noshow" name="attr_use_metrics" value="1" />
@@ -12154,15 +12210,6 @@
 
     <div data-i18n-aria-label="footnotes-aria" class="left" aria-label="Footnote information">
         <hr style="border-color:#a9a9a9;">
-        <details>
-            <summary><span data-i18n="footnote-macro-info" data-i18n-title="footnote-macro-info-title">Macro Field Info...</span></summary>
-            <span>
-                <p data-i18n="footnote-a" class="footnotes">(a) Evaluated at edit time. Must evaluate to number. No queries or rolls. Extended Expressions allowed. Must use ID number to refer to row value. Can refer to (a) expressions or number attributes only.</p>
-                <p data-i18n="footnote-b" class="footnotes">(b) Evaluated at roll time. May output string or number. Queries and rolls allowed. Must put [[brackets]] around rolls. Can refer to (a),(b),(c) expressions.</p>
-                <p data-i18n="footnote-c" class="footnotes">(c) Evaluated at roll time. Must evaluate to number. Queries and rolls allowed. [[Brackets]] automatically placed around expression. Can refer to (a) or (c) expressions or number attributes only (or (b) if it evaluates to a number).</p>
-                <p data-i18n="footnote-d" class="footnotes">(d) The actual roll. Sent to chat. Evaluated at roll time. Can refer to any of above.</p>
-            </span>
-        </details>
     </div>
     <div role="contentinfo" aria-label="rolltemplates" class="section-roll_templates">
         <!-- Spell Roll Templates -->

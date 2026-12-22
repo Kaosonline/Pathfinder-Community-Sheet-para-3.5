@@ -300,11 +300,40 @@ function run() {
   });
 
   test('psionico: PP total = base + bonus (mod x ML / 2) e restantes', () => {
-    mock.reset({'psionic-pp-base': 2, 'psionic-ml': 5, 'psionic-ability': 'INT-mod', 'INT-mod': 2, 'psionic-pp-spent': 3});
+    mock.state.sections = {};
+    mock.reset({'psionic-pp-base': 2, 'psionic-ml': 5, 'psionic-ability': 'INT-mod', 'INT-mod': 2, 'psionic-pp-misc': 3});
     PFPsionics.updatePP();
     eq(mock.state.writes['psionic-pp-bonus'], 5, 'bonus = floor(2 x 5 / 2)');
     eq(mock.state.writes['psionic-pp-total'], 7, 'total = 2 + 5');
+    eq(mock.state.writes['psionic-pp-spent'], 3, 'gastos = ajuste manual (sem powers)');
     eq(mock.state.writes['psionic-pp-remaining'], 4, 'restantes = 7 - 3');
+  });
+
+  test('psionico: gastos automaticos = soma das powers usadas x (custo + augment)', () => {
+    mock.state.sections = {powers: ['aaa', 'bbb']};
+    mock.reset({
+      'psionic-pp-base': 20, 'psionic-ml': 0, 'psionic-pp-misc': 1,
+      'repeating_powers_aaa_power-used': 2, 'repeating_powers_aaa_power-pp-cost': 3, 'repeating_powers_aaa_power-augment-cost': 1,
+      'repeating_powers_bbb_power-used': 1, 'repeating_powers_bbb_power-pp-cost': 2, 'repeating_powers_bbb_power-augment-cost': 0,
+    });
+    PFPsionics.updatePP();
+    eq(mock.state.writes['psionic-pp-spent'], 11, 'misc 1 + 2x4 + 1x2');
+    eq(mock.state.writes['psionic-pp-remaining'], 9, '20 - 11');
+    mock.state.sections = {};
+  });
+
+  test('psionico: resumo de powers conhecidas por nivel', () => {
+    mock.state.sections = {powers: ['a', 'b', 'c', 'd']};
+    mock.reset({
+      'repeating_powers_a_power-level': 1, 'repeating_powers_b_power-level': 1,
+      'repeating_powers_c_power-level': 3, 'repeating_powers_d_power-level': 5,
+    });
+    PFPsionics.updatePowersSummary();
+    eq(mock.state.writes['psionic-powers-known-1'], 2, '2 powers de nivel 1');
+    eq(mock.state.writes['psionic-powers-known-3'], 1, '1 de nivel 3');
+    eq(mock.state.writes['psionic-powers-known-5'], 1, '1 de nivel 5');
+    eq(mock.state.writes['psionic-powers-known-0'], undefined, 'nivel 0 sem escrita (0)');
+    mock.state.sections = {};
   });
 
   test('psionico: PP bonus nunca negativo e usa a habilidade escolhida', () => {

@@ -7,6 +7,7 @@ import PFConst from './PFConst';
 
 /** updatePP - Power Points da aba Psionic.
  * total = base + bonus ; bonus = max(0, floor(mod da habilidade-chave * ML / 2))
+ * gastos = misc manual + soma das powers (usados x (custo + augment))
  * restantes = total - gastos
  * @param {function} callback when done
  * @param {boolean} silently if true call SWUtils.setWrapper with silent
@@ -17,25 +18,42 @@ export function updatePP(callback, silently) {
       callback();
     }
   });
-  getAttrs(
-    ['psionic-pp-base', 'psionic-pp-bonus', 'psionic-pp-total', 'psionic-pp-spent', 'psionic-pp-remaining',
-      'psionic-ml', 'psionic-ability', 'STR-mod', 'DEX-mod', 'CON-mod', 'INT-mod', 'WIS-mod', 'CHA-mod'],
-    function (v) {
+  getSectionIDs('powers', function (ids) {
+    var fields = ['psionic-pp-base', 'psionic-pp-bonus', 'psionic-pp-total', 'psionic-pp-spent',
+      'psionic-pp-misc', 'psionic-pp-remaining', 'psionic-ml', 'psionic-ability',
+      'STR-mod', 'DEX-mod', 'CON-mod', 'INT-mod', 'WIS-mod', 'CHA-mod'];
+    _.each(ids, function (id) {
+      var prefix = 'repeating_powers_' + SWUtils.getRepeatingIDStr(id);
+      fields.push(prefix + 'power-used', prefix + 'power-pp-cost', prefix + 'power-augment-cost');
+    });
+    getAttrs(fields, function (v) {
       var setter = {};
       try {
         var ability = v['psionic-ability'] || 'INT-mod',
           mod = parseInt(v[ability], 10) || 0,
           ml = parseInt(v['psionic-ml'], 10) || 0,
           base = parseInt(v['psionic-pp-base'], 10) || 0,
-          spent = parseInt(v['psionic-pp-spent'], 10) || 0,
+          misc = parseInt(v['psionic-pp-misc'], 10) || 0,
+          spent = misc,
           bonus = Math.max(0, Math.floor((mod * ml) / 2)),
           total = base + bonus,
-          remaining = total - spent;
+          remaining = 0;
+        _.each(ids, function (id) {
+          var prefix = 'repeating_powers_' + SWUtils.getRepeatingIDStr(id),
+            used = parseInt(v[prefix + 'power-used'], 10) || 0,
+            cost = parseInt(v[prefix + 'power-pp-cost'], 10) || 0,
+            aug = parseInt(v[prefix + 'power-augment-cost'], 10) || 0;
+          spent += used * (cost + aug);
+        });
+        remaining = total - spent;
         if (bonus !== (parseInt(v['psionic-pp-bonus'], 10) || 0)) {
           setter['psionic-pp-bonus'] = bonus;
         }
         if (total !== (parseInt(v['psionic-pp-total'], 10) || 0)) {
           setter['psionic-pp-total'] = total;
+        }
+        if (spent !== (parseInt(v['psionic-pp-spent'], 10) || 0)) {
+          setter['psionic-pp-spent'] = spent;
         }
         if (remaining !== (parseInt(v['psionic-pp-remaining'], 10) || 0)) {
           setter['psionic-pp-remaining'] = remaining;
@@ -49,8 +67,93 @@ export function updatePP(callback, silently) {
           done();
         }
       }
-    },
-  );
+    });
+  });
+}
+
+/** updatePowersSummary - conta powers conhecidas por nivel (0-9).
+ * @param {function} callback when done
+ */
+export function updatePowersSummary(callback) {
+  var done = _.once(function () {
+    if (typeof callback === 'function') {
+      callback();
+    }
+  });
+  getSectionIDs('powers', function (ids) {
+    var fields = _.map(ids, function (id) {
+      return 'repeating_powers_' + SWUtils.getRepeatingIDStr(id) + 'power-level';
+    });
+    fields = fields.concat(_.map(_.range(10), function (n) { return 'psionic-powers-known-' + n; }));
+    getAttrs(fields, function (v) {
+      var counts = _.range(10).map(function () { return 0; }),
+        setter = {};
+      _.each(ids, function (id) {
+        var lvl = parseInt(v['repeating_powers_' + SWUtils.getRepeatingIDStr(id) + 'power-level'], 10) || 0;
+        counts[lvl] += 1;
+      });
+      _.each(_.range(10), function (n) {
+        if (counts[n] !== (parseInt(v['psionic-powers-known-' + n], 10) || 0)) {
+          setter['psionic-powers-known-' + n] = counts[n];
+        }
+      });
+      if (_.size(setter) > 0) {
+        SWUtils.setWrapper(setter, PFConst.silentParams, done);
+      } else {
+        done();
+      }
+    });
+  });
+}
+
+/** updatePsiLikeMacro - monta a macro de uma psi-like ability.
+ * @param {string} id row id
+ * @param {function} callback when done
+ */
+export function updatePsiLikeMacro(id, callback) {
+  var done = _.once(function () {
+    if (typeof callback === 'function') {
+      callback();
+    }
+  });
+  var prefix = 'repeating_psi-like_' + SWUtils.getRepeatingIDStr(id);
+  getAttrs([prefix + 'psilike-name', prefix + 'psilike-uses', prefix + 'psilike-max',
+    prefix + 'psilike-notes', prefix + 'psilike-macro'], function (v) {
+    var name = SWUtils.escapeForRollTemplate(v[prefix + 'psilike-name'] || ''),
+      uses = v[prefix + 'psilike-uses'] || 0,
+      max = v[prefix + 'psilike-max'] || 0,
+      notes = SWUtils.escapeForRollTemplate(v[prefix + 'psilike-notes'] || ''),
+      macro = '@{PC-whisper} &{template:pf_generic} ' +
+        '{{name=' + (name || 'Psi-like') + '}} ' +
+        '{{Uses=' + uses + '/' + max + '}} ' +
+        (notes ? '{{notes=' + notes + '}}' : ''),
+      setter = {};
+    if (macro !== (v[prefix + 'psilike-macro'] || '')) {
+      setter[prefix + 'psilike-macro'] = macro;
+      SWUtils.setWrapper(setter, PFConst.silentParams, done);
+    } else {
+      done();
+    }
+  });
+}
+
+function updateAllPsiLike(callback) {
+  getSectionIDs('psi-like', function (ids) {
+    if (!ids || ids.length === 0) {
+      if (typeof callback === 'function') {
+        callback();
+      }
+      return;
+    }
+    var doneOne = _.after(ids.length, function () {
+      if (typeof callback === 'function') {
+        callback();
+      }
+    });
+    _.each(ids, function (id) {
+      updatePsiLikeMacro(id, doneOne);
+    });
+  });
 }
 
 /** updateRanges - alcances 3.5 a partir do ML:
@@ -183,13 +286,17 @@ export var recalculate = TAS.callback(function PFPsionicsRecalculate(callback, s
   });
   updatePP(function () {
     updateRanges(function () {
-      updateAllPowers(done);
+      updatePowersSummary(function () {
+        updateAllPowers(function () {
+          updateAllPsiLike(done);
+        });
+      });
     }, silently);
   }, silently);
 });
 
 function registerEventHandlers() {
-  on('change:psionic-pp-base change:psionic-pp-spent change:psionic-ml change:psionic-ability',
+  on('change:psionic-pp-base change:psionic-pp-misc change:psionic-ml change:psionic-ability',
     TAS.callback(function eventUpdatePP(eventInfo) {
       TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
       if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
@@ -204,17 +311,33 @@ function registerEventHandlers() {
       updateAllPowers();
     }
   }));
-  on('change:repeating_powers:power-level change:repeating_powers:power-name change:repeating_powers:power-pp-cost change:repeating_powers:power-augment change:repeating_powers:power-description',
+  on('change:psionic-savedc-misc change:psionic-savedc-buff', TAS.callback(function eventUpdatePowerDCAdjust(eventInfo) {
+    if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
+      updateAllPowers();
+    }
+  }));
+  on('change:repeating_powers:power-level change:repeating_powers:power-name change:repeating_powers:power-pp-cost change:repeating_powers:power-augment-cost change:repeating_powers:power-used change:repeating_powers:power-augment change:repeating_powers:power-description',
     TAS.callback(function eventUpdatePower(eventInfo) {
       TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
       if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
         var id = eventInfo.sourceAttribute.split('_')[2];
         updatePowerDC(id);
+        updatePP();
+        updatePowersSummary();
       }
     }));
   on('remove:repeating_powers', TAS.callback(function eventRemovePower() {
     updatePP();
+    updatePowersSummary();
   }));
+  on('change:repeating_psi-like:psilike-name change:repeating_psi-like:psilike-uses change:repeating_psi-like:psilike-max change:repeating_psi-like:psilike-notes',
+    TAS.callback(function eventUpdatePsiLike(eventInfo) {
+      TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
+      if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
+        var id = eventInfo.sourceAttribute.split('_')[2];
+        updatePsiLikeMacro(id);
+      }
+    }));
 }
 registerEventHandlers();
 //PFConsole.log('   PFPsionics module loaded       ');
