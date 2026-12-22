@@ -80,20 +80,21 @@ export function updatePowerDC(id, callback) {
           ppCost = v[prefix + 'power-pp-cost'] || 0,
           augment = v[prefix + 'power-augment'] || '',
           description = v[prefix + 'power-description'] || '',
+          // mesmo template de rolagem das magias (pf_spell)
           macro =
-            '@{PC-whisper} &{template:pf_generic} ' +
+            '@{PC-whisper} &{template:pf_spell} ' +
             '{{name=' +
-            (name || 'Power') +
+            SWUtils.escapeForRollTemplate(name || 'Power') +
             '}} {{subtitle=@{psionic-class-name}}} ' +
-            '{{Level=' +
+            '{{spellclass=Power}} {{level=' +
             lvl +
-            '}} {{PP Cost=' +
-            ppCost +
-            '}} {{DC=[[ ' +
+            '}} {{dc=' +
             dc +
-            ' ]]}} ' +
-            (augment ? '{{Augment=' + augment + '}} ' : '') +
-            (description ? '{{Description=' + description + '}}' : '');
+            '}} {{description=**PP Cost:** ' +
+            ppCost +
+            (augment ? ' | **Augment:** ' + SWUtils.escapeForRollTemplate(augment) : '') +
+            (description ? ' | ' + SWUtils.escapeForRollTemplate(description) : '') +
+            '}}';
         if (dc !== (parseInt(v[prefix + 'power-dc'], 10) || 0)) {
           setter[prefix + 'power-dc'] = dc;
         }

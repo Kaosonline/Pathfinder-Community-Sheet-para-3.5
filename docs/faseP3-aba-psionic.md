@@ -45,7 +45,24 @@ pertencem ao psionismo, agora numa aba própria e opcional.
 - `final-check.py`: "psionic" deixou de ser tratado como subsistema removido
   (é feature agora).
 
+## Ajustes pós-teste do usuário (2026-12-22)
+
+- **Linha de powers quebrada:** o layout de tabela (`.table-row`/`.table-cell`
+  com contagens de células diferentes entre as linhas) foi trocado pelo
+  molde inline das magias (`custrepeating-border nontable-repeating
+  background-color1` + `label.small-label2`), com botão de rolagem,
+  nome, nível, custo PP, usados, DC, augment, descrição e macro.
+- **Template da power:** a macro gerada agora usa `pf_spell` (o mesmo das
+  magias), com `spellclass=Power`, `level`, `dc` e `description`
+  agregando PP/augment/descrição (textos escapados com
+  `SWUtils.escapeForRollTemplate`). Antes usava `pf_generic`.
+- **Manifesting e Power Points lado a lado** (Compact e Expanded): os dois
+  blocos foram envolvidos em `.psionic-top` (flex) com `.psionic-col`
+  flexíveis; a classe `wide-readonly` saiu do bloco de Manifesting e regras
+  específicas anulam o empilhamento do modo compacto.
+- Chave i18n `power-augment` adicionada; harness com 63 asserts.
+
 ## Pendente
 
 - Teste em jogo (fase 5): toggle ligado/desligado, PP, DC e macro das powers.
-- Dark mode e ajustes visuais da tabela de powers no jogo.
+- Dark mode e conferência visual dos ajustes no jogo.

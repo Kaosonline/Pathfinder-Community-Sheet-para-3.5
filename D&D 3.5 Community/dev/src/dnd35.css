@@ -7295,3 +7295,29 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     font-weight: bold;
     z-index: 0;
 }
+
+/* aba psionic: manifesting e power points lado a lado (compact e expanded) */
+.charsheet .section-psionic .psionic-top {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5em;
+}
+
+.charsheet .section-psionic .psionic-top > .psionic-col {
+    flex: 1 1 0;
+    min-width: 280px;
+}
+
+.charsheet .section-psionic .psionic-top .h2-section,
+.charsheet .section-psionic .psionic-top .h3-section {
+    float: none;
+    margin: 0;
+    width: auto;
+}
+
+.charsheet .pf-wrapper.is-readonly .section-psionic .psionic-top .h2-section,
+.charsheet .pf-wrapper.is-readonly .section-psionic .psionic-top .h3-section {
+    float: none;
+    width: auto;
+}

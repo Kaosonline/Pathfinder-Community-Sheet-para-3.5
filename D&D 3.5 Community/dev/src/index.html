@@ -8231,14 +8231,18 @@
             <div class="section11 section section-psionic" role="region" aria-label="Psionic" data-i18n-aria-label="psionic">
                 <h1 class="selected-tabtitle" data-i18n="psionic">Psionic</h1>
                 <div class="cheat"></div>
-                <input class="showarrow h2arrow" type="checkbox" name="attr_psionic-manifesting-show" value="1" checked />
-                <h2 class="clickheader showsect"><label data-i18n="manifesting">Manifesting</label></h2>
-                <div class="h2-section nontable psionic-manifesting wide-readonly">
-                    <span class="nontable-name secondary-table-name" data-i18n="manifesting">Manifesting</span>
-                    <label class="small-label2 autoexpand"><input type="text" name="attr_psionic-class-name" data-i18n-placeholder="class-name" /><span data-i18n="class">Class</span></label>
-                    <label class="small-label2 narrow-numbers"><input type="number" name="attr_psionic-ml" value="0" /><span data-i18n="manifester-level-abbrv">ML</span></label>
-                    <label class="small-label2"><select name="attr_psionic-ability" class="select-small"><option value="INT-mod" selected>INT</option><option value="WIS-mod">WIS</option><option value="CHA-mod">CHA</option></select><span data-i18n="ability">Ability</span></label>
-                </div>
+                <div class="psionic-top">
+                    <div class="psionic-col">
+                        <input class="showarrow h2arrow" type="checkbox" name="attr_psionic-manifesting-show" value="1" checked />
+                        <h2 class="clickheader showsect"><label data-i18n="manifesting">Manifesting</label></h2>
+                        <div class="h2-section nontable psionic-manifesting">
+                            <span class="nontable-name secondary-table-name" data-i18n="manifesting">Manifesting</span>
+                            <label class="small-label2 autoexpand"><input type="text" name="attr_psionic-class-name" data-i18n-placeholder="class-name" /><span data-i18n="class">Class</span></label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_psionic-ml" value="0" /><span data-i18n="manifester-level-abbrv">ML</span></label>
+                            <label class="small-label2"><select name="attr_psionic-ability" class="select-small"><option value="INT-mod" selected>INT</option><option value="WIS-mod">WIS</option><option value="CHA-mod">CHA</option></select><span data-i18n="ability">Ability</span></label>
+                        </div>
+                    </div>
+                    <div class="psionic-col">
                 <div class="h3-section table psionic-pp narrow-numbers">
                     <span class="table-name" data-i18n="power-points">Power Points</span>
                     <div class="table-group-head">
@@ -8268,30 +8272,27 @@
                         </div>
                     </div>
                 </div>
+                    </div>
+                </div>
                 <div class="cheat"></div>
                 <input class="showarrow h2arrow" type="checkbox" name="attr_powers-show" value="1" checked />
                 <h2 class="clickheader showsect"><label data-i18n="powers">Powers</label></h2>
                 <div class="h2-section repeating-fields">
                     <span class="nontable-name secondary-table-name" data-i18n="powers">Powers</span>
                     <fieldset class="repeating_powers">
-                        <div class="nontable-repeating">
-                            <div class="table">
-                                <div class="table-row">
-                                    <span class="table-cell"><button type="roll" name="roll_power" value="@{PC-whisper} @{power-macro}" title="%{selected|power}"></button></span>
-                                    <span class="table-cell left"><input type="text" name="attr_power-name" data-i18n-placeholder="name" /></span>
-                                    <span class="table-cell"><select name="attr_power-level" class="select-small"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select><span class="super" data-i18n="level-abbrv">Lvl</span></span>
-                                    <span class="table-cell narrow-numbers"><input type="number" name="attr_power-pp-cost" value="1" /><span class="super" data-i18n="pp-abbrv">PP</span></span>
-                                    <span class="table-cell narrow-numbers"><input type="number" name="attr_power-used" value="0" /><span class="super" data-i18n="used-abbrv">Used</span></span>
-                                    <span class="table-cell narrow-numbers"><input type="number" name="attr_power-dc" value="0" class="calc" readonly /><span class="super" data-i18n="dc-abbrv">DC</span></span>
-                                </div>
-                                <div class="table-row">
-                                    <span class="table-cell left extra-sect"><textarea class="notes" name="attr_power-augment" data-i18n-placeholder="power-augment-placeholder"></textarea></span>
-                                    <span class="table-cell left"><textarea class="desc" name="attr_power-description" data-i18n-placeholder="description"></textarea></span>
-                                </div>
-                                <div class="table-row extra-sect">
-                                    <span class="table-cell left"><textarea class="macro-text" name="attr_power-macro" title="@{power-macro}"></textarea></span>
-                                </div>
-                            </div>
+                        <div class="custrepeating-border nontable-repeating background-color1">
+                            <span class="repeating-rollbutton"><button type="roll" name="attr_roll" value="@{power-macro}" title="%{selected|power}"></button></span>
+                            <label class="small-label2 entry-25p"><input type="text" name="attr_power-name" data-i18n-placeholder="name" /><span data-i18n="name">Name</span></label>
+                            <label class="small-label2 entry-short">
+                                <select name="attr_power-level" class="select-small"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select>
+                                <span data-i18n="level">Level</span>
+                            </label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-pp-cost" value="1" /><span data-i18n="pp-abbrv">PP</span></label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-used" value="0" /><span data-i18n="used-abbrv">Used</span></label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-dc" value="0" class="calc" readonly /><span data-i18n="dc-abbrv">DC</span></label>
+                            <label class="small-label2 entry-med"><textarea class="notes" name="attr_power-augment" data-i18n-placeholder="power-augment-placeholder"></textarea><span data-i18n="power-augment">Augment</span></label>
+                            <label class="small-label2 entry-25p"><textarea class="desc" name="attr_power-description" data-i18n-placeholder="description"></textarea><span data-i18n="description">Description</span></label>
+                            <textarea class="macro-text" name="attr_power-macro" title="@{power-macro}"></textarea>
                         </div>
                     </fieldset>
                     <span class="repeating-tooltip add-tooltip" data-i18n="add-new-row">Add a new row.</span>
