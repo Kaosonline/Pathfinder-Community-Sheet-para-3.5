@@ -74,6 +74,15 @@ pertencem ao psionismo, agora numa aba própria e opcional.
   (regra CSS específica da seção).
 - Layout lado a lado de Manifesting/PP mantido via `.psionic-top` (flex).
 
+## Terceira rodada de ajustes (2026-12-22)
+
+- **Larguras das tabelas**: colunas do Manifesting (55/15/30%) e do Power
+  Points (20% cada) agora tem largura fixa tanto no cabecalho quanto na
+  linha de dados, entao os campos esticam ate o fim da celula nos dois modos.
+- **Extras das powers**: augment/descricao/macro dentro do details passaram
+  a usar layout em bloco (labels e textareas com 100% de largura), sem
+  sobreposicao dos campos.
+
 ## Pendente
 
 - Teste em jogo (fase 5): toggle ligado/desligado, PP, DC e macro das powers.

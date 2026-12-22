@@ -7326,3 +7326,20 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 .charsheet .pf-wrapper.is-readonly .section-psionic .repeating-fields details.extra-sect {
     display: none !important;
 }
+
+/* extras das powers: layout em bloco para nao sobrepor os campos */
+.charsheet .section-psionic .repeating-fields details.extra-sect {
+    display: block;
+    width: 100%;
+}
+
+.charsheet .section-psionic .repeating-fields details.extra-sect > label {
+    display: block;
+    margin: .25em 0;
+    width: 100%;
+}
+
+.charsheet .section-psionic .repeating-fields details.extra-sect textarea {
+    display: block;
+    width: 100%;
+}
