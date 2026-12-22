@@ -173,7 +173,7 @@ export function updateRanges(callback, silently) {
       callback();
     }
   });
-  getAttrs(['psionic-ml', 'psionic-close', 'psionic-medium', 'psionic-long'], function (v) {
+  getAttrs(['psionic-ml', 'psionic-ml-display', 'psionic-close', 'psionic-medium', 'psionic-long'], function (v) {
     var setter = {};
     try {
       var ml = parseInt(v['psionic-ml'], 10) || 0,
@@ -189,11 +189,42 @@ export function updateRanges(callback, silently) {
       if (long !== (parseInt(v['psionic-long'], 10) || 0)) {
         setter['psionic-long'] = long;
       }
+      if (ml !== (parseInt(v['psionic-ml-display'], 10) || 0)) {
+        setter['psionic-ml-display'] = ml;
+      }
     } catch (err) {
       TAS.error('PFPsionics.updateRanges', err);
     } finally {
       if (_.size(setter) > 0) {
         SWUtils.setWrapper(setter, silently ? PFConst.silentParams : {}, done);
+      } else {
+        done();
+      }
+    }
+  });
+}
+
+/** updateCastDef - espelha o total de Concentration no display Cast Def. da aba psionic.
+ * @param {function} callback when done
+ */
+export function updateCastDef(callback) {
+  var done = _.once(function () {
+    if (typeof callback === 'function') {
+      callback();
+    }
+  });
+  getAttrs(['Concentration', 'psionic-cast-def'], function (v) {
+    var setter = {};
+    try {
+      var conc = parseInt(v['Concentration'], 10) || 0;
+      if (conc !== (parseInt(v['psionic-cast-def'], 10) || 0)) {
+        setter['psionic-cast-def'] = conc;
+      }
+    } catch (err) {
+      TAS.error('PFPsionics.updateCastDef', err);
+    } finally {
+      if (_.size(setter) > 0) {
+        SWUtils.setWrapper(setter, PFConst.silentParams, done);
       } else {
         done();
       }
@@ -292,9 +323,11 @@ export var recalculate = TAS.callback(function PFPsionicsRecalculate(callback, s
   });
   updatePP(function () {
     updateRanges(function () {
-      updatePowersSummary(function () {
-        updateAllPowers(function () {
-          updateAllPsiLike(done);
+      updateCastDef(function () {
+        updatePowersSummary(function () {
+          updateAllPowers(function () {
+            updateAllPsiLike(done);
+          });
         });
       });
     }, silently);
@@ -315,6 +348,12 @@ function registerEventHandlers() {
       TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
       updatePP();
       updateAllPowers();
+    }
+  }));
+  on('change:Concentration', TAS.callback(function eventUpdateCastDef(eventInfo) {
+    if (eventInfo.sourceType === 'sheetworker' || eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
+      TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
+      updateCastDef();
     }
   }));
   on('change:psionic-savedc-misc change:psionic-savedc-buff', TAS.callback(function eventUpdatePowerDCAdjust(eventInfo) {
