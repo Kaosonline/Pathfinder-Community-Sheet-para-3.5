@@ -7832,7 +7832,47 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 }
 
 .charsheet .pf-wrapper.is-readonly .main .section-core .row.row2.flex-col {
+    align-items: flex-start !important;
     flex-flow: row wrap !important;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.hit-points {
+    min-height: 0;
+}
+
+/* iniciativa compacta em grade para caber nos 3 quadrados */
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table span.table-cell {
+    max-height: none;
+    padding: .1rem .15rem;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table span.table-cell input,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table span.table-cell select {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative span.show-readonly {
+    font-size: .8em;
+    line-height: 1;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-row {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-row > * {
+    flex: 1 1 30%;
+    min-width: 0;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-row > .divider,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-row > .table-rightcell {
+    display: none;
 }
 
 .charsheet .pf-wrapper.is-readonly .main .section-core .row.row2.flex-col > .flex-row {
