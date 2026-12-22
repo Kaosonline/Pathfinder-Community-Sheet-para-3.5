@@ -350,7 +350,7 @@ function registerEventHandlers() {
       updateAllPowers();
     }
   }));
-  on('change:Concentration', TAS.callback(function eventUpdateCastDef(eventInfo) {
+  on('change:concentration', TAS.callback(function eventUpdateCastDef(eventInfo) {
     if (eventInfo.sourceType === 'sheetworker' || eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
       TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
       updateCastDef();

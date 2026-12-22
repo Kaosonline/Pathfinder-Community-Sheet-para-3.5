@@ -1347,6 +1347,29 @@ also need 1 more level in selector or base css will override border */
     z-index: 3;
 }
 
+/* a linha de settings (engrenagem) fica acima do painel da Configuration,
+   que sobe -4em sobre ela; e ha um "fechar" dentro do proprio painel */
+.charsheet .pf-wrapper .announcements-row {
+    position: relative;
+    z-index: 4;
+}
+
+.charsheet .section-config .config-close-row {
+    display: block;
+    padding: .2em .5em .4em;
+    position: relative;
+    text-align: right;
+    z-index: 5;
+}
+
+.charsheet .section-config .config-close-row span {
+    background-color: #5a4632;
+    border-radius: 4px;
+    color: #f5d67b;
+    cursor: pointer;
+    padding: .2em .6em;
+}
+
 .charsheet .section-config > h2 {
     margin-left: .4rem;
 }
