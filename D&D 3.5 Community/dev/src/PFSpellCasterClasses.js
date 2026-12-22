@@ -169,12 +169,12 @@ function updateSaveDCs (classidx, eventInfo, callback, silently) {
             callback();
         }
     });
-    getAttrs(["use_spells", "spellclass-"+classidx+"-exists", "Concentration-" + classidx + "-ability", "Concentration-" + classidx + "-mod", "spellclass-" + classidx + "-level-0-savedc", "spellclass-" + classidx + "-savedc-misc", "buff_SpellDC_" + classidx + "-total"], function (v) {
-        var mod = parseInt(v["Concentration-" + classidx + "-mod"], 10) || 0,
+    getAttrs(["use_spells", "spellclass-"+classidx+"-exists", "spellclass-" + classidx + "-ability", "spellclass-" + classidx + "-ability-mod", "spellclass-" + classidx + "-level-0-savedc", "spellclass-" + classidx + "-savedc-misc", "buff_SpellDC_" + classidx + "-total"], function (v) {
+        var mod = parseInt(v["spellclass-" + classidx + "-ability-mod"], 10) || 0,
         dcMisc = parseInt(v["spellclass-" + classidx + "-savedc-misc"], 10) || 0,
         dcBuff = parseInt(v["buff_SpellDC_" + classidx + "-total"], 10) || 0,
         dcMod = dcMisc + dcBuff,
-        currAbility = v["Concentration-" + classidx + "-ability"],
+        currAbility = v["spellclass-" + classidx + "-ability"],
         dcLvlZero = 10 + mod + dcMod,
         currDC = parseInt(v["spellclass-" + classidx + "-level-0-savedc"], 10) || 0,
         setter = {},
@@ -216,8 +216,9 @@ function updateBonusSpells (classidx, eventInfo, callback, silently) {
             callback();
         }
     }),
-    conAbility = "Concentration-" + classidx + "-ability";
-    getAttrs([conAbility, "INT", "WIS", "CHA", "STR", "DEX", "CON",
+    conAbility = "spellclass-" + classidx + "-bonus-ability",
+    castAbility = "spellclass-" + classidx + "-ability";
+    getAttrs([conAbility, castAbility, "INT", "WIS", "CHA", "STR", "DEX", "CON",
     "spellclass-" + classidx + "-level-0-bonus",
     "spellclass-" + classidx + "-level-1-bonus","spellclass-" + classidx + "-level-2-bonus",
     "spellclass-" + classidx + "-level-3-bonus","spellclass-" + classidx + "-level-4-bonus",
@@ -225,7 +226,7 @@ function updateBonusSpells (classidx, eventInfo, callback, silently) {
     "spellclass-" + classidx + "-level-7-bonus","spellclass-" + classidx + "-level-8-bonus",
     "spellclass-" + classidx + "-level-9-bonus" ], function (v) {
         //eliminate the modifier, we just want @{INT} not @{INT-mod}
-        var abilityName = PFUtils.findAbilityInString(v[conAbility]).replace("-mod", ""),
+        var abilityName = PFUtils.findAbilityInString(v[conAbility] || v[castAbility] || '').replace("-mod", ""),
         abilityVal = parseInt(v[abilityName], 10),
         setter = {},
         params = {
@@ -634,8 +635,9 @@ var events = {
     // events for updates to top of class page, each one calls isSpellClassExists
     spellcastingClassEventsAuto: {
         "change:concentration": [updateConcentration],
-        "change:concentration-REPLACE-mod": [updateBonusSpells, updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated],
-        "change:concentration-REPLACE-ability": [updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated],
+        "change:spellclass-REPLACE-ability-mod": [updateBonusSpells, updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated],
+        "change:spellclass-REPLACE-ability": [updateSaveDCs, PFSpells.updateSpellsCasterAbilityRelated],
+        "change:spellclass-REPLACE-bonus-ability": [updateBonusSpells],
         "change:spellclass-REPLACE-level-total": [updateSaveDCs, updateConcentration, updateCasterRanges, PFSpells.updateSpellsCasterLevelRelated],
         "change:concentration-REPLACE-misc-mod": [updateConcentration, PFSpells.updateSpellsCasterLevelRelated],
         "change:spellclass-REPLACE-SP-mod": [PFSpells.updateSpellsCasterLevelRelated],
@@ -661,7 +663,7 @@ function registerEventHandlers () {
         var numberIdx = parseInt(spellClassIdx, 10) || 0;
         on("change:Concentration-" + numberIdx + "-ability", TAS.callback(function eventChangeSpellDropdown(eventInfo) {
             TAS.debug("caught " + eventInfo.sourceAttribute + " event: " + eventInfo.sourceType);
-            PFUtilsAsync.setDropdownValue("Concentration-" + numberIdx + "-ability", "Concentration-" + numberIdx + "-mod");
+            PFUtilsAsync.setDropdownValue("spellclass-" + numberIdx + "-ability", "spellclass-" + numberIdx + "-ability-mod");
         }));
         _.each(events.spellcastingClassEventsPlayer, function (functions, event) {
             var eventToWatch = event.replace(/REPLACE/g, numberIdx);

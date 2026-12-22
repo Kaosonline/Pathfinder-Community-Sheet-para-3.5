@@ -1624,8 +1624,6 @@
                                         <span class="table-header" data-i18n="ability">Ability</span>
                                         <span class="table-header" data-i18n="modifier-abbrv">Mod</span>
                                         <span class="table-header"></span>
-                                        <span class="table-header" data-i18n="trait">Trait</span>
-                                        <span class="table-header"></span>
                                         <span class="table-header extra-sect super note-a" data-i18n="miscellaneous-abbrv">Misc</span>
                                         <span class="table-header extra-sect"></span>
                                         <span class="table-header" data-i18n-title="condition-description" data-i18n-aria-label="condition-description" data-i18n="condition-abbrv">Cond</span>
@@ -1661,7 +1659,6 @@
                                             <span class="show-readonly inverse-readonly"><br><span data-i18n="modifier-abbrv">Mod</span></span>
                                         </span>
                                         <span class="divider hide-readonly">+</span>
-                                        <span class="table-cell hide-readonly"><input type="number" title="@{init-trait}" name="attr_init-trait" value="0"></span>
                                         <span class="divider hide-readonly">+</span>
                                         <span class="table-cell linked-tablecell hide-readonly">
                                             <input type="checkbox" name="attr_init-misc-mod_error" class="error-mshow" value="1">
@@ -1812,8 +1809,6 @@
                             <span class="table-header ability-column" data-i18n="ability">Ability</span>
                             <span class="table-header" data-i18n="modifier-abbrv">Mod</span>
                             <span class="table-header divider"></span>
-                            <span class="table-header" data-i18n="trait">Trait</span>
-                            <span class="table-header divider"></span>
                             <span class="table-header" data-i18n="resistance-abbrv">Resistance</span>
                             <span class="table-header divider"></span>
                             <span class="table-header entry-10p-shrink extra-sect"><span class="super note-a" data-i18n="miscellaneous-abbrv">Misc</span></span>
@@ -1844,7 +1839,6 @@
                                 </span>
                                 <span class="table-cell"><input title="@{Fort-ability-mod}" type="number" name="attr_Fort-ability-mod" value="0" class="calc narrow-numbers" readonly /></span>
                                 <span class="divider">+</span>
-                                <span class="table-cell"><input title="@{Fort-trait}" type="number" name="attr_Fort-trait" value="0" /></span>
                                 <span class="divider">+</span>
                                 <span class="table-cell"><input title="@{Fort-resist}" type="number" name="attr_Fort-resist" value="0" /></span>
                                 <span class="divider">+</span>
@@ -1889,7 +1883,6 @@
                                 </span>
                                 <span class="table-cell"><input title="@{Ref-ability-mod}" type="number" name="attr_Ref-ability-mod" value="0" class="calc narrow-numbers" readonly /></span>
                                 <span class="divider">+</span>
-                                <span class="table-cell"><input title="@{Ref-trait}" type="number" name="attr_Ref-trait" value="0" /></span>
                                 <span class="divider">+</span>
                                 <span class="table-cell"><input title="@{Ref-resist}" type="number" name="attr_Ref-resist" value="0" /></span>
                                 <span class="divider">+</span>
@@ -1934,7 +1927,6 @@
                                 </span>
                                 <span class="table-cell"><input title="@{Will-ability-mod}" type="number" name="attr_Will-ability-mod" value="0" class="calc narrow-numbers" readonly /></span>
                                 <span class="divider">+</span>
-                                <span class="table-cell"><input title="@{Will-trait}" type="number" name="attr_Will-trait" value="0" /></span>
                                 <span class="divider">+</span>
                                 <span class="table-cell"><input title="@{Will-resist}" type="number" name="attr_Will-resist" value="0" /></span>
                                 <span class="divider">+</span>
@@ -2299,7 +2291,7 @@
                 <h1 class="selected-tabtitle" data-i18n="attacks">Attacks</h1>
                 <div class="cheat show-readonly"></div>
                 <input class="showarrow h2arrow" type="checkbox" name="attr_attack-bonuses-show" data-i18n-aria-label="attack-and-combat-maneuver-bonuses" data-i18n-title="showsect-cmd" value="1" checked />
-                <h2 class="clickheader showsect attack-grid"><label data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" data-i18n="attack-and-combat-maneuver-bonuses">Attack and Combat Maneuver Bonuses</label></h2>
+                <h2 class="clickheader showsect attack-grid"><label data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" data-i18n="attack-and-combat-maneuver-bonuses">Attack and Grapple Bonuses</label></h2>
                 <div class="cheat"></div>
                 <div class="h2-section attack-grid hasexpandrows narrow-numbers">
                     <label class="hide-readonly">
@@ -2307,7 +2299,7 @@
                     </label>
                     <div class="cheat"></div>
                     <div class="table">
-                        <span class="table-name" data-i18n="attack-and-combat-maneuver-bonuses">Attack and Combat Maneuver Bonuses</span>
+                        <span class="table-name" data-i18n="attack-and-combat-maneuver-bonuses">Attack and Grapple Bonuses</span>
                         <div class="table-group-head">
                             <span class="table-header" style="width:11em;" data-i18n="attack-type">Attack Type</span>
                             <span class="table-header" data-i18n="total">Total</span>
@@ -6016,7 +6008,6 @@
                                 <button type="roll" name="roll_sp_button" class="command-button" value="/w &quot;@{character_name}&quot; @{sp_buttons_macro} {{whisper=@{PC-whisper}}} {{switch=~@{character_id}|NPC-sp_button}}" title="%{selected|sp_button}"><span data-i18n="spell-like-abilities-menu">Sp</span></button>
                                 <button type="roll" name="roll_su_button" class="command-button" value="/w &quot;@{character_name}&quot; @{su_buttons_macro} {{whisper=@{PC-whisper}}} {{switch=~@{character_id}|NPC-su_button}}" title="%{selected|su_button}"><span data-i18n="supernatural-abilities-menu">Su</span></button>
                                 <button type="roll" name="roll_class-ability_button" class="command-button section-classfeatureslist" value="/w &quot;@{character_name}&quot; @{class-ability_buttons_macro}" title="%{selected|class-ability_button}"><span data-i18n="original-class-features-list">Orig Class Features</span></button>
-                                <button type="roll" name="roll_feat_button" class="command-button section-featlist" value="/w &quot;@{character_name}&quot; @{feat_buttons_macro} {{whisper=@{PC-whisper}}} {{switch=~@{character_id}|NPC-feat_button}}" title="%{selected|feat_button}"><span data-i18n="original-feats-list">Orig Feats</span></button>
                                 <button type="roll" name="roll_racial-trait_button" class="command-button section-racial-traits" value="/w &quot;@{character_name}&quot; @{racial-trait_buttons_macro} {{whisper=@{PC-whisper}}} {{switch=~@{character_id}|NPC-racial-trait_button}}" title="%{selected|racial-trait_button}"><span data-i18n="original-racial-traits-list">Orig Racial Traits</span></button>
                                 <button type="roll" name="roll_spell-like-abilities_button" class="command-button section-oldslas" value="/w &quot;@{character_name}&quot; @{npc-spell-like-abilities_buttons_macro}" title="%{selected|spell-like-abilities_button}"><span data-i18n="original-spell-like-abilities-list">Orig spell-like abilities</span></button>
                                 <input type="hidden" name="attr_ability_buttons_macro" value="&{template:pf_block} @{toggle_attack_accessible} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{abilities}}} @{orig_ability_header_macro} {{description=^{none-available} }}" />
@@ -6125,6 +6116,7 @@
                     <label role="menuitem" class="tab tab11 narrow-tab" data-i18n="supernatural-abbrv">Su</label>
                     <div class="cheat"></div>
                     <span class="tab0 nontable-name selected-tabtitle" data-i18n="class-features">Features</span>
+                    <span class="tab1 nontable-name selected-tabtitle" data-i18n="feats">Feats</span>
                     <span class="tab4 nontable-name selected-tabtitle" data-i18n="special-attacks-abbrv">Spec Atk</span>
                     <span class="tab5 nontable-name selected-tabtitle" data-i18n="special-abilities-abbrv">Spec Abil</span>
                     <span class="tab6 nontable-name selected-tabtitle" data-i18n="spell-like-abilities-abbrv">Spell-like</span>
@@ -6545,56 +6537,6 @@
                             <span class="repeating-tooltip done-tooltip" data-i18n="done-modifying-rows">Done modifying rows.</span>
                         </div>
                     </div>
-                    <input type="checkbox" class="featlist-show" name="attr_use_feats" value="1" role="presentation" />
-                    <div class="repeating-sect section1 section-featlist">
-                        <span class="nontable-name selected-tabtitle secondary-table-name" data-i18n="original-feats-list">Feats</span>
-                        <input type="checkbox" class="minimize-show cssbutton" data-i18n-title="minimize-all-cmd" data-i18n-aria-label="minimize-all-cmd" title="Minimize all rows." name="attr_feat-min-show" value="1" /><span></span>
-                        <input type="checkbox" class="lock-show cssbutton" data-i18n-title="expand-cmd" data-i18n-aria-label="expand-cmd" title="Collapse or expand all rows." name="attr_feat-expand-show" value="1" /><span></span>
-                        <input type="checkbox" class="split-column-show cssbutton" data-i18n-title="column-cmd" data-i18n-aria-label="column-cmd" title="Split into two columns" name="attr_feat-column-show" value="1" /><span></span>
-                        <input class="deletebutton cssbutton deletesect-show" type="checkbox" name="attr_delete_rep_feat_btn" value="1" data-i18n-title="delete-feat" data-i18n-aria-label="delete-feat-must-confirm-next-checkbox" /><span></span><label class="deletesect allrows-note"><input type="checkbox" class="selectedlabel-check" name="attr_delete_rep_feat" data-i18n-aria-label="confirm-delete-feat" data-i18n-title="confirm-delete-feat" value="1" /><b data-i18n="delete-all-rows-are-you-sure">Deletes ALL rows, are you sure?</b></label>
-                        <div class="repeating-fields table">
-                            <fieldset class="repeating_feat">
-                                <span class="error"><span class="pictos">!</span><span data-i18n="error-msg1">Error! You must delete this row before editing any items in this section.</span></span>
-                                <div class="table-repeating">
-                                    <input type="checkbox" class="counted sect-show" data-i18n-title="minimize-cmd" data-i18n-aria-label="minimize-cmd" title="Minimize Row" name="attr_row-show" value="1" checked /><span class="table-cell"></span>
-                                    <span class="table-cell repeating-rollbutton"><button type="roll" name="attr_roll" title="%{selected|repeating_feat_$X_roll}" value="@{macro-text}"></button></span>
-                                    <span class="noshow table-cell repeating-rollbutton"><button type="roll" name="attr_npc-roll" title="%{selected|repeating_feat_$X_npc-roll" value="@{npc-macro-text}"></button></span>
-                                    <span class="table-cell small-label hide-readonly" style="width:2.5em;"><input type="checkbox" name="attr_showinmenu" title="@{repeating_feat_$X_showinmenu}" value="1" /><span data-i18n="show-in-menu" data-i18n-title="show-in-menu-title" data-i18n-aria-label="show-in-menu-title">Show</span></span>
-                                    <input type="hidden" value="" name="attr_ability_type" />
-                                    <input type="hidden" value="feats" name="attr_rule_category" />
-                                    <span class="table-cell small-label"><input title="@{repeating_feat_$X_name}" type="text" name="attr_name" data-i18n-placeholder="feat-name" accept="Name"><br><span data-i18n="name">Name</span></span>
-                                    <span class="table-cell small-label entry-30p-shrink"><textarea class="inline-textarea" title="@{repeating_feat_$X_short-description}" name="attr_short-description" data-i18n-placeholder="short-description"></textarea><br><span data-i18n="short-description-abbrv">Short Desc</span></span>
-                                    <span class="table-cell small-label" style="width:0.1%;"><input title="@{repeating_feat_$X_used}" type="number" name="attr_used" value="0" /><br><span data-i18n="used">Used</span></span>
-                                    <span class="divider-lg" style="width:0.1%;">/</span>
-                                    <input type="checkbox" name="attr_used_max_error" class="error-mshow" value="1" />
-                                    <span class="table-cell small-label highlight" style="width:0.1%;"><input title="@{repeating_feat_$X_used|max}" type="text" name="attr_used_max" value="0" class="calc" readonly /><br><span data-i18n="maximum-abbrv">Max</span></span>
-                                    <span class="table-cell small-label sect highlight hide-readonly" style="width:7%;"><textarea class="macro-text-inline both" title="@{repeating_feat_$X_max-calculation}" name="attr_max-calculation" data-i18n-placeholder="equation-macro-place"></textarea><br><span data-i18n="calculation-abbrv">Calc</span></span>
-                                    <div class="sect expand hide-readonly">
-                                        <input type="checkbox" class="showarrow desc-show" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" aria-label="Show Description" name="attr_description-show" value="1" />
-                                        <label class="showsect desc-showlabel" data-i18n="description">Description</label>
-                                        <input type="checkbox" class="showarrow macro-text-show" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" aria-label="Show Macro Text" name="attr_macro-text-show" value="1" />
-                                        <label class="showsect macro-text-showlabel" data-i18n="macro-text">Macro Text</label>
-                                        <input type="checkbox" class="showarrow id-show" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" aria-label="Show Row ID" name="attr_ids-show" value="1" />
-                                        <label class="showsect id-showlabel" data-i18n="identification-abbrv">ID</label>
-                                        <hr class="subnav-hr">
-                                        <div class="cheat"></div>
-                                        <textarea class="desc" title="@{repeating_feat_$X_description}" name="attr_description" accept="Content"></textarea>
-                                        <textarea class="macro-text" title="@{repeating_feat_$X_macro-text}" name="attr_macro-text">@{PC-whisper} &{template:pf_block} @{toggle_accessible_flag} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=@{name}}} {{description=@{short-description}}}</textarea>
-                                        <textarea class="macro-text noshow" title="@{repeating_feat_$X_npc-macro-text}" name="attr_npc-macro-text">@{NPC-whisper} &{template:pf_block} @{toggle_accessible_flag} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=@{name}}} {{description=@{short-description}}}</textarea>
-                                        <div class="repeating-id">
-                                            <label class="small-label2 nextitem">
-                                                <input class="selectable calc" name="attr_row_id" readonly />
-                                                <span class="not-selectable" data-i18n="row-identification-for-macros">Row ID for macros</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </fieldset>
-                            <span class="repeating-tooltip add-tooltip" data-i18n="add-new-row">Add a new row.</span>
-                            <span class="repeating-tooltip edit-tooltip" data-i18n="modify-existing-rows">Modify existing rows.</span>
-                            <span class="repeating-tooltip done-tooltip" data-i18n="done-modifying-rows">Done modifying rows.</span>
-                        </div>
-                    </div>
                     <input type="checkbox" class="racial-traits-show" name="attr_use_racial_traits" value="1" role="presentation" />
                     <div class="repeating-sect section2 section-racial-traits">
                         <span class="nontable-name selected-tabtitle secondary-table-name" data-i18n="original-racial-traits-list">Racial Traits</span>
@@ -6828,6 +6770,7 @@
                                         <span class="table-header" data-i18n="concentration">Concentration</span>
                                         <span class="divider table-header advanced-spell-option"></span>
                                         <span class="table-header advanced-spell-option"><span class="super note-a" data-i18n="miscellaneous-abbrv">Misc</span></span>
+                                        <span class="table-header" data-i18n="ability">Ability</span>
                                         <span class="table-header table-rightcell" aria-label="empty spacer cell" role="presentation"></span>
                                     </div>
                                 </div>
@@ -6843,7 +6786,18 @@
                                             <input type="text" title="@{Concentration-0-misc}" type="number" name="attr_Concentration-0-misc" class="macro-text-inline linked-cellfield highlight" data-i18n-placeholder="equation-macro-place" />
                                             <input type="number" name="attr_Concentration-0-misc-mod" title="@{Concentration-0-misc-mod}" value="0" class="calc narrow-numbers highlight" readonly />
                                         </span>
-                                        <span class="table-cell"></span>
+                                        <span class="divider">|</span>
+                                        <span class="table-cell ability-column">
+                                            <select class="select-small" title="@{spellclass-0-ability}" name="attr_spellclass-0-ability">
+                                            <option value="0" data-i18n="select-one-default" selected>&#8226;Select One</option>
+                                            <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
+                                            <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
+                                            <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
+                                            <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
+                                            <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
+                                            <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
+                                            </select>
+                                        </span>
                                     </div>
                                 </div>
                             </div>
@@ -6854,7 +6808,7 @@
                                     <span class="table-header divider"></span>
                                     <span class="table-header" data-i18n="buff">Buff</span>
                                     <span class="table-header entry-30p-shrink super note-a" data-i18n-aria-label="spell-penetration-bonus-label" data-i18n="spell-penetration-bonus-abbrv" style="padding-right:1em;">Spell Pen Bonus</span>
-                                    <span class="table-header nowrap-readonly" data-i18n-title="spellcasting-ability" data-i18n-aria-label="spellcasting-ability" style="word-wrap:normal;" data-i18n="spellcasting-ability">Casting Ability</span>
+                                    <span class="table-header nowrap-readonly" data-i18n-title="cast-defensive-bonus" data-i18n-aria-label="cast-defensive-bonus" style="word-wrap:normal;" data-i18n="cast-defensive-bonus-abbrv">Cast Def. Bonus</span>
                                     <span class="table-header table-rightcell show-readonly inverse-readonly" aria-label="empty spacer cell" role="presentation"></span>
                                 </div>
                                 <div class="table-row">
@@ -6868,16 +6822,7 @@
                                         <input class="calc number highlight narrow-numbers" type="number" title="@{spellclass-0-SP-mod}" name="attr_spellclass-0-SP-mod" value="0" readonly />
                                     </span>
                                     <span class="table-cell ability-column nowrap-readonly">
-                                        <input type="hidden" name="attr_Concentration-0-def" value="@{Concentration}" />
-                                        <select class="select-small" title="@{Concentration-0-ability}" name="attr_Concentration-0-ability">
-                                            <option value="0" data-i18n="select-one-default" selected>&#8226;Select One</option>
-                                            <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
-                                            <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
-                                            <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
-                                            <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
-                                            <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
-                                            <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
-                                        </select>
+                                        <input title="@{Concentration-0-def} (Concentration skill total)" type="number" name="attr_Concentration-0-def" value="@{Concentration}" class="calc" readonly />
                                     </span>
                                     <span class="table-cell show-readonly inverse-readonly"></span>
                                 </div>
@@ -6933,10 +6878,7 @@
                                             <span class="table-header divider"></span>
                                             <span class="table-header" data-i18n="bonus-spells">Bonus Spells</span>
                                             <span class="table-header advanced-spell-option divider"></span>
-                                            <span class="table-header advanced-spell-option entry-med entry-custom-header"><input class="entry-custom-header entry-med" name="attr_spellclass-0-user_defined_column" title="@{spellclass-0-user_defined_column}" type="text" value="" data-i18n-placeholder="user-defined" /></span>
                                             <span class="table-header sect2 left-border" data-i18n="spells-known">Spells Known</span>
-                                            <span class="table-header sect2" data-i18n="total-listed">Total spells in list</span>
-                                            <span class="table-header advanced-spell-option entry-med entry-custom-header left-border"><input class="entry-custom-header entry-med" name="attr_spellclass-0-user_defined_column2" title="@{spellclass-0-user_defined_column2}" type="text" value="" data-i18n-placeholder="user-defined" /></span>
                                         </div>
                                     </div>
                                     <div class="table-group">
@@ -6952,7 +6894,7 @@
                                             <span class="table-cell"><input title="@{spellclass-0-level-0-class}" type="text" name="attr_spellclass-0-level-0-class" value="" placeholder="-" class="number" /></span>
                                             <span class="divider">+</span>
                                             <span class="table-cell ability-column">
-                                                <select class="select-small" title="@{Concentration-0-ability}" name="attr_Concentration-0-ability">
+                                                <select class="select-small" title="@{spellclass-0-bonus-ability}" name="attr_spellclass-0-bonus-ability">
                                                     <option value="0" data-i18n="select-one-default" selected>&#8226;Select One</option>
                                                     <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
                                                     <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
@@ -6965,8 +6907,6 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-0-level-0-misc}" type="number" name="attr_spellclass-0-level-0-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-0-level-0-spells-known}" type="number" name="attr_spellclass-0-level-0-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-0-level-0-total-listed}" type="number" name="attr_spellclass-0-level-0-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-0-level-0-user}" type="number" name="attr_spellclass-0-level-0-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
                                             <span class="table-cell"><input title="@{spellclass-0-level-1-savedc}" type="number" name="attr_spellclass-0-level-1-savedc" value="11" class="calc" readonly /></span>
@@ -6983,11 +6923,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-0-level-1-misc}" type="number" name="attr_spellclass-0-level-1-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-0-level-1-spells-known}" type="number" name="attr_spellclass-0-level-1-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-0-level-1-total-listed}" type="number" name="attr_spellclass-0-level-1-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-0-level-1-user}" type="number" name="attr_spellclass-0-level-1-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-0-level-2-savedc}" type="number" name="attr_spellclass-0-level-2-savedc" value="22" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-0-level-2-savedc}" type="number" name="attr_spellclass-0-level-2-savedc" value="12" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="2-ordinal">2nd</span>
                                             <span class="table-cell sect"><input title="@{spellclass-0-level-2-spells-per-day}" type="number" name="attr_spellclass-0-level-2-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-0-level-2-spells-per-day}" type="number" name="attr_spellclass-0-level-2-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7001,11 +6939,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-0-level-2-misc}" type="number" name="attr_spellclass-0-level-2-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-0-level-2-spells-known}" type="number" name="attr_spellclass-0-level-2-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-0-level-2-total-listed}" type="number" name="attr_spellclass-0-level-2-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-0-level-2-user}" type="number" name="attr_spellclass-0-level-2-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-0-level-3-savedc}" type="number" name="attr_spellclass-0-level-3-savedc" value="33" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-0-level-3-savedc}" type="number" name="attr_spellclass-0-level-3-savedc" value="13" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="3-ordinal">3rd</span>
                                             <span class="table-cell sect"><input title="@{spellclass-0-level-3-spells-per-day}" type="number" name="attr_spellclass-0-level-3-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-0-level-3-spells-per-day}" type="number" name="attr_spellclass-0-level-3-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7019,11 +6955,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-0-level-3-misc}" type="number" name="attr_spellclass-0-level-3-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-0-level-3-spells-known}" type="number" name="attr_spellclass-0-level-3-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-0-level-3-total-listed}" type="number" name="attr_spellclass-0-level-3-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-0-level-3-user}" type="number" name="attr_spellclass-0-level-3-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-0-level-4-savedc}" type="number" name="attr_spellclass-0-level-4-savedc" value="44" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-0-level-4-savedc}" type="number" name="attr_spellclass-0-level-4-savedc" value="14" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="4-ordinal">4th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-0-level-4-spells-per-day}" type="number" name="attr_spellclass-0-level-4-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-0-level-4-spells-per-day}" type="number" name="attr_spellclass-0-level-4-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7037,11 +6971,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-0-level-4-misc}" type="number" name="attr_spellclass-0-level-4-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-0-level-4-spells-known}" type="number" name="attr_spellclass-0-level-4-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-0-level-4-total-listed}" type="number" name="attr_spellclass-0-level-4-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-0-level-4-user}" type="number" name="attr_spellclass-0-level-4-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-0-level-5-savedc}" type="number" name="attr_spellclass-0-level-5-savedc" value="55" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-0-level-5-savedc}" type="number" name="attr_spellclass-0-level-5-savedc" value="15" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="5-ordinal">5th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-0-level-5-spells-per-day}" type="number" name="attr_spellclass-0-level-5-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-0-level-5-spells-per-day}" type="number" name="attr_spellclass-0-level-5-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7055,11 +6987,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-0-level-5-misc}" type="number" name="attr_spellclass-0-level-5-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-0-level-5-spells-known}" type="number" name="attr_spellclass-0-level-5-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-0-level-5-total-listed}" type="number" name="attr_spellclass-0-level-5-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-0-level-5-user}" type="number" name="attr_spellclass-0-level-5-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-0-level-6-savedc}" type="number" name="attr_spellclass-0-level-6-savedc" value="66" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-0-level-6-savedc}" type="number" name="attr_spellclass-0-level-6-savedc" value="16" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="6-ordinal">6th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-0-level-6-spells-per-day}" type="number" name="attr_spellclass-0-level-6-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-0-level-6-spells-per-day}" type="number" name="attr_spellclass-0-level-6-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7073,11 +7003,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-0-level-6-misc}" type="number" name="attr_spellclass-0-level-6-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-0-level-6-spells-known}" type="number" name="attr_spellclass-0-level-6-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-0-level-6-total-listed}" type="number" name="attr_spellclass-0-level-6-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-0-level-6-user}" type="number" name="attr_spellclass-0-level-6-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-0-level-7-savedc}" type="number" name="attr_spellclass-0-level-7-savedc" value="77" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-0-level-7-savedc}" type="number" name="attr_spellclass-0-level-7-savedc" value="17" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="7-ordinal">7th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-0-level-7-spells-per-day}" type="number" name="attr_spellclass-0-level-7-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-0-level-7-spells-per-day}" type="number" name="attr_spellclass-0-level-7-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7091,11 +7019,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-0-level-7-misc}" type="number" name="attr_spellclass-0-level-7-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-0-level-7-spells-known}" type="number" name="attr_spellclass-0-level-7-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-0-level-7-total-listed}" type="number" name="attr_spellclass-0-level-7-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-0-level-7-user}" type="number" name="attr_spellclass-0-level-7-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-0-level-8-savedc}" type="number" name="attr_spellclass-0-level-8-savedc" value="88" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-0-level-8-savedc}" type="number" name="attr_spellclass-0-level-8-savedc" value="18" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="8-ordinal">8th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-0-level-8-spells-per-day}" type="number" name="attr_spellclass-0-level-8-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-0-level-8-spells-per-day}" type="number" name="attr_spellclass-0-level-8-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7109,11 +7035,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-0-level-8-misc}" type="number" name="attr_spellclass-0-level-8-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-0-level-8-spells-known}" type="number" name="attr_spellclass-0-level-8-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-0-level-8-total-listed}" type="number" name="attr_spellclass-0-level-8-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-0-level-8-user}" type="number" name="attr_spellclass-0-level-8-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-0-level-9-savedc}" type="number" name="attr_spellclass-0-level-9-savedc" value="99" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-0-level-9-savedc}" type="number" name="attr_spellclass-0-level-9-savedc" value="19" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="9-ordinal">9th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-0-level-9-spells-per-day}" type="number" name="attr_spellclass-0-level-9-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-0-level-9-spells-per-day}" type="number" name="attr_spellclass-0-level-9-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7127,8 +7051,6 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-0-level-9-misc}" type="number" name="attr_spellclass-0-level-9-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-0-level-9-spells-known}" type="number" name="attr_spellclass-0-level-9-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-0-level-9-total-listed}" type="number" name="attr_spellclass-0-level-9-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-0-level-9-user}" type="number" name="attr_spellclass-0-level-9-user" value="0" /></span>
                                         </div>
                                     </div>
                                 </div>
@@ -7270,6 +7192,7 @@
                                         <span class="table-header" data-i18n="concentration">Concentration</span>
                                         <span class="divider table-header advanced-spell-option"></span>
                                         <span class="table-header advanced-spell-option"><span class="super note-a" data-i18n="miscellaneous-abbrv">Misc</span></span>
+                                        <span class="table-header" data-i18n="ability">Ability</span>
                                         <span class="table-header table-rightcell" aria-label="empty spacer cell" role="presentation"></span>
                                     </div>
                                 </div>
@@ -7285,7 +7208,18 @@
                                             <input type="text" title="@{Concentration-1-misc}" type="number" name="attr_Concentration-1-misc" class="macro-text-inline linked-cellfield highlight" data-i18n-placeholder="equation-macro-place" />
                                             <input type="number" name="attr_Concentration-1-misc-mod" title="@{Concentration-1-misc-mod}" value="0" class="calc narrow-numbers highlight" readonly />
                                         </span>
-                                        <span class="table-cell"></span>
+                                        <span class="divider">|</span>
+                                        <span class="table-cell ability-column">
+                                            <select class="select-small" title="@{spellclass-1-ability}" name="attr_spellclass-1-ability">
+                                            <option value="0" data-i18n="select-one-default" selected>&#8226;Select One</option>
+                                            <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
+                                            <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
+                                            <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
+                                            <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
+                                            <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
+                                            <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
+                                            </select>
+                                        </span>
                                     </div>
                                 </div>
                             </div>
@@ -7296,7 +7230,7 @@
                                     <span class="table-header divider"></span>
                                     <span class="table-header" data-i18n="buff">Buff</span>
                                     <span class="table-header entry-30p-shrink super note-a" data-i18n-aria-label="spell-penetration-bonus-label" data-i18n="spell-penetration-bonus-abbrv" style="padding-right:1em;">Spell Pen Bonus</span>
-                                    <span class="table-header nowrap-readonly" data-i18n-title="spellcasting-ability" data-i18n-aria-label="spellcasting-ability" style="word-wrap:normal;" data-i18n="spellcasting-ability">Casting Ability</span>
+                                    <span class="table-header nowrap-readonly" data-i18n-title="cast-defensive-bonus" data-i18n-aria-label="cast-defensive-bonus" style="word-wrap:normal;" data-i18n="cast-defensive-bonus-abbrv">Cast Def. Bonus</span>
                                     <span class="table-header table-rightcell show-readonly inverse-readonly" aria-label="empty spacer cell" role="presentation"></span>
                                 </div>
                                 <div class="table-row">
@@ -7310,16 +7244,7 @@
                                         <input class="calc number highlight narrow-numbers" type="number" title="@{spellclass-1-SP-mod}" name="attr_spellclass-1-SP-mod" value="0" readonly />
                                     </span>
                                     <span class="table-cell ability-column nowrap-readonly">
-                                        <input type="hidden" name="attr_Concentration-1-def" value="@{Concentration}" />
-                                        <select class="select-small" title="@{Concentration-1-ability}" name="attr_Concentration-1-ability">
-                                            <option value="0" data-i18n="select-one-default" selected>&#8226;Select One</option>
-                                            <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
-                                            <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
-                                            <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
-                                            <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
-                                            <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
-                                            <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
-                                        </select>
+                                        <input title="@{Concentration-1-def} (Concentration skill total)" type="number" name="attr_Concentration-1-def" value="@{Concentration}" class="calc" readonly />
                                     </span>
                                     <span class="table-cell show-readonly inverse-readonly"></span>
                                 </div>
@@ -7375,10 +7300,7 @@
                                             <span class="table-header divider"></span>
                                             <span class="table-header" data-i18n="bonus-spells">Bonus Spells</span>
                                             <span class="table-header divider advanced-spell-option"></span>
-                                            <span class="table-header advanced-spell-option entry-med entry-custom-header"><input class="entry-custom-header entry-med" name="attr_spellclass-1-user_defined_column" title="@{spellclass-1-user_defined_column}" type="text" value="" data-i18n-placeholder="user-defined" /></span>
                                             <span class="table-header sect2 left-border" data-i18n="spells-known">Spells Known</span>
-                                            <span class="table-header sect2" data-i18n="total-listed">Total spells in list</span>
-                                            <span class="table-header advanced-spell-option entry-med entry-custom-header left-border"><input class="entry-custom-header entry-med" name="attr_spellclass-1-user_defined_column2" title="@{spellclass-1-user_defined_column2}" type="text" value="" data-i18n-placeholder="user-defined" /></span>
                                         </div>
                                     </div>
                                     <div class="table-group">
@@ -7394,7 +7316,7 @@
                                             <span class="table-cell"><input title="@{spellclass-1-level-0-class}" type="text" name="attr_spellclass-1-level-0-class" value="" placeholder="-" class="number" /></span>
                                             <span class="divider">+</span>
                                             <span class="table-cell ability-column">
-                                                <select class="select-small" title="@{Concentration-1-ability}" name="attr_Concentration-1-ability">
+                                                <select class="select-small" title="@{spellclass-1-bonus-ability}" name="attr_spellclass-1-bonus-ability">
                                                     <option value="0" data-i18n="select-one-default" selected>&#8226;Select One</option>
                                                     <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
                                                     <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
@@ -7407,8 +7329,6 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-1-level-0-misc}" type="number" name="attr_spellclass-1-level-0-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-1-level-0-spells-known}" type="number" name="attr_spellclass-1-level-0-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-1-level-0-total-listed}" type="number" name="attr_spellclass-1-level-0-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-1-level-0-user}" type="number" name="attr_spellclass-1-level-0-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
                                             <span class="table-cell"><input title="@{spellclass-1-level-1-savedc}" type="number" name="attr_spellclass-1-level-1-savedc" value="11" class="calc" readonly /></span>
@@ -7425,11 +7345,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-1-level-1-misc}" type="number" name="attr_spellclass-1-level-1-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-1-level-1-spells-known}" type="number" name="attr_spellclass-1-level-1-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-1-level-1-total-listed}" type="number" name="attr_spellclass-1-level-1-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-1-level-1-user}" type="number" name="attr_spellclass-1-level-1-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-1-level-2-savedc}" type="number" name="attr_spellclass-1-level-2-savedc" value="22" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-1-level-2-savedc}" type="number" name="attr_spellclass-1-level-2-savedc" value="12" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="2-ordinal">2nd</span>
                                             <span class="table-cell sect"><input title="@{spellclass-1-level-2-spells-per-day}" type="number" name="attr_spellclass-1-level-2-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-1-level-2-spells-per-day}" type="number" name="attr_spellclass-1-level-2-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7443,11 +7361,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-1-level-2-misc}" type="number" name="attr_spellclass-1-level-2-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-1-level-2-spells-known}" type="number" name="attr_spellclass-1-level-2-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-1-level-2-total-listed}" type="number" name="attr_spellclass-1-level-2-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-1-level-2-user}" type="number" name="attr_spellclass-1-level-2-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-1-level-3-savedc}" type="number" name="attr_spellclass-1-level-3-savedc" value="33" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-1-level-3-savedc}" type="number" name="attr_spellclass-1-level-3-savedc" value="13" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="3-ordinal">3rd</span>
                                             <span class="table-cell sect"><input title="@{spellclass-1-level-3-spells-per-day}" type="number" name="attr_spellclass-1-level-3-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-1-level-3-spells-per-day}" type="number" name="attr_spellclass-1-level-3-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7461,11 +7377,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-1-level-3-misc}" type="number" name="attr_spellclass-1-level-3-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-1-level-3-spells-known}" type="number" name="attr_spellclass-1-level-3-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-1-level-3-total-listed}" type="number" name="attr_spellclass-1-level-3-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-1-level-3-user}" type="number" name="attr_spellclass-1-level-3-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-1-level-4-savedc}" type="number" name="attr_spellclass-1-level-4-savedc" value="44" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-1-level-4-savedc}" type="number" name="attr_spellclass-1-level-4-savedc" value="14" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="4-ordinal">4th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-1-level-4-spells-per-day}" type="number" name="attr_spellclass-1-level-4-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-1-level-4-spells-per-day}" type="number" name="attr_spellclass-1-level-4-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7479,11 +7393,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-1-level-4-misc}" type="number" name="attr_spellclass-1-level-4-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-1-level-4-spells-known}" type="number" name="attr_spellclass-1-level-4-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-1-level-4-total-listed}" type="number" name="attr_spellclass-1-level-4-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-1-level-4-user}" type="number" name="attr_spellclass-1-level-4-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-1-level-5-savedc}" type="number" name="attr_spellclass-1-level-5-savedc" value="55" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-1-level-5-savedc}" type="number" name="attr_spellclass-1-level-5-savedc" value="15" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="5-ordinal">5th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-1-level-5-spells-per-day}" type="number" name="attr_spellclass-1-level-5-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-1-level-5-spells-per-day}" type="number" name="attr_spellclass-1-level-5-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7497,11 +7409,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-1-level-5-misc}" type="number" name="attr_spellclass-1-level-5-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-1-level-5-spells-known}" type="number" name="attr_spellclass-1-level-5-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-1-level-5-total-listed}" type="number" name="attr_spellclass-1-level-5-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-1-level-5-user}" type="number" name="attr_spellclass-1-level-5-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-1-level-6-savedc}" type="number" name="attr_spellclass-1-level-6-savedc" value="66" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-1-level-6-savedc}" type="number" name="attr_spellclass-1-level-6-savedc" value="16" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="6-ordinal">6th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-1-level-6-spells-per-day}" type="number" name="attr_spellclass-1-level-6-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-1-level-6-spells-per-day}" type="number" name="attr_spellclass-1-level-6-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7515,11 +7425,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-1-level-6-misc}" type="number" name="attr_spellclass-1-level-6-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-1-level-6-spells-known}" type="number" name="attr_spellclass-1-level-6-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-1-level-6-total-listed}" type="number" name="attr_spellclass-1-level-6-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-1-level-6-user}" type="number" name="attr_spellclass-1-level-6-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-1-level-7-savedc}" type="number" name="attr_spellclass-1-level-7-savedc" value="77" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-1-level-7-savedc}" type="number" name="attr_spellclass-1-level-7-savedc" value="17" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="7-ordinal">7th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-1-level-7-spells-per-day}" type="number" name="attr_spellclass-1-level-7-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-1-level-7-spells-per-day}" type="number" name="attr_spellclass-1-level-7-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7533,11 +7441,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-1-level-7-misc}" type="number" name="attr_spellclass-1-level-7-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-1-level-7-spells-known}" type="number" name="attr_spellclass-1-level-7-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-1-level-7-total-listed}" type="number" name="attr_spellclass-1-level-7-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-1-level-7-user}" type="number" name="attr_spellclass-1-level-7-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-1-level-8-savedc}" type="number" name="attr_spellclass-1-level-8-savedc" value="88" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-1-level-8-savedc}" type="number" name="attr_spellclass-1-level-8-savedc" value="18" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="8-ordinal">8th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-1-level-8-spells-per-day}" type="number" name="attr_spellclass-1-level-8-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-1-level-8-spells-per-day}" type="number" name="attr_spellclass-1-level-8-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7551,11 +7457,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-1-level-8-misc}" type="number" name="attr_spellclass-1-level-8-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-1-level-8-spells-known}" type="number" name="attr_spellclass-1-level-8-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-1-level-8-total-listed}" type="number" name="attr_spellclass-1-level-8-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-1-level-8-user}" type="number" name="attr_spellclass-1-level-8-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-1-level-9-savedc}" type="number" name="attr_spellclass-1-level-9-savedc" value="99" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-1-level-9-savedc}" type="number" name="attr_spellclass-1-level-9-savedc" value="19" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="9-ordinal">9th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-1-level-9-spells-per-day}" type="number" name="attr_spellclass-1-level-9-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-1-level-9-spells-per-day}" type="number" name="attr_spellclass-1-level-9-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7569,8 +7473,6 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-1-level-9-misc}" type="number" name="attr_spellclass-1-level-9-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-1-level-9-spells-known}" type="number" name="attr_spellclass-1-level-9-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-1-level-9-total-listed}" type="number" name="attr_spellclass-1-level-9-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-1-level-9-user}" type="number" name="attr_spellclass-1-level-9-user" value="0" /></span>
                                         </div>
                                     </div>
                                 </div>
@@ -7712,6 +7614,7 @@
                                         <span class="table-header" data-i18n="concentration">Concentration</span>
                                         <span class="divider table-header advanced-spell-option"></span>
                                         <span class="table-header advanced-spell-option"><span class="super note-a" data-i18n="miscellaneous-abbrv">Misc</span></span>
+                                        <span class="table-header" data-i18n="ability">Ability</span>
                                         <span class="table-header table-rightcell" aria-label="empty spacer cell" role="presentation"></span>
                                     </div>
                                 </div>
@@ -7727,7 +7630,18 @@
                                             <input type="text" title="@{Concentration-2-misc}" type="number" name="attr_Concentration-2-misc" class="macro-text-inline linked-cellfield highlight" data-i18n-placeholder="equation-macro-place" />
                                             <input type="number" name="attr_Concentration-2-misc-mod" title="@{Concentration-2-misc-mod}" value="0" class="calc narrow-numbers highlight" readonly />
                                         </span>
-                                        <span class="table-cell"></span>
+                                        <span class="divider">|</span>
+                                        <span class="table-cell ability-column">
+                                            <select class="select-small" title="@{spellclass-2-ability}" name="attr_spellclass-2-ability">
+                                            <option value="0" data-i18n="select-one-default" selected>&#8226;Select One</option>
+                                            <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
+                                            <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
+                                            <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
+                                            <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
+                                            <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
+                                            <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
+                                            </select>
+                                        </span>
                                     </div>
                                 </div>
                             </div>
@@ -7738,7 +7652,7 @@
                                     <span class="table-header divider"></span>
                                     <span class="table-header" data-i18n="buff">Buff</span>
                                     <span class="table-header entry-30p-shrink super note-a" data-i18n-aria-label="spell-penetration-bonus-label" data-i18n="spell-penetration-bonus-abbrv" style="padding-right:1em;">Spell Pen Bonus</span>
-                                    <span class="table-header nowrap-readonly" data-i18n-title="spellcasting-ability" data-i18n-aria-label="spellcasting-ability" style="word-wrap:normal;" data-i18n="spellcasting-ability">Casting Ability</span>
+                                    <span class="table-header nowrap-readonly" data-i18n-title="cast-defensive-bonus" data-i18n-aria-label="cast-defensive-bonus" style="word-wrap:normal;" data-i18n="cast-defensive-bonus-abbrv">Cast Def. Bonus</span>
                                     <span class="table-header table-rightcell show-readonly inverse-readonly" aria-label="empty spacer cell" role="presentation"></span>
                                 </div>
                                 <div class="table-row">
@@ -7752,16 +7666,7 @@
                                         <input class="calc number highlight narrow-numbers" type="number" title="@{spellclass-2-SP-mod}" name="attr_spellclass-2-SP-mod" value="0" readonly />
                                     </span>
                                     <span class="table-cell ability-column nowrap-readonly">
-                                        <input type="hidden" name="attr_Concentration-2-def" value="@{Concentration}" />
-                                        <select class="select-small" title="@{Concentration-2-ability}" name="attr_Concentration-2-ability">
-                                            <option value="0" data-i18n="select-one-default" selected>&#8226;Select One</option>
-                                            <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
-                                            <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
-                                            <option value="CON-mod" data-i18n="constitution-abbrv">CON</option>
-                                            <option value="INT-mod" data-i18n="intelligence-abbrv">INT</option>
-                                            <option value="WIS-mod" data-i18n="wisdom-abbrv">WIS</option>
-                                            <option value="CHA-mod" data-i18n="charisma-abbrv">CHA</option>
-                                        </select>
+                                        <input title="@{Concentration-2-def} (Concentration skill total)" type="number" name="attr_Concentration-2-def" value="@{Concentration}" class="calc" readonly />
                                     </span>
                                     <span class="table-cell show-readonly inverse-readonly"></span>
                                 </div>
@@ -7817,10 +7722,7 @@
                                             <span class="table-header divider"></span>
                                             <span class="table-header" data-i18n="bonus-spells">Bonus Spells</span>
                                             <span class="table-header divider advanced-spell-option"></span>
-                                            <span class="table-header advanced-spell-option entry-med entry-custom-header"><input class="entry-custom-header entry-med" name="attr_spellclass-2-user_defined_column" title="@{spellclass-2-user_defined_column}" type="text" value="" data-i18n-placeholder="user-defined" /></span>
                                             <span class="table-header sect2 left-border" data-i18n="spells-known">Spells Known</span>
-                                            <span class="table-header sect2" data-i18n="total-listed">Total spells in list</span>
-                                            <span class="table-header advanced-spell-option entry-med entry-custom-header left-border"><input class="entry-custom-header entry-med" name="attr_spellclass-2-user_defined_column2" title="@{spellclass-2-user_defined_column2}" type="text" value="" data-i18n-placeholder="user-defined" /></span>
                                         </div>
                                     </div>
                                     <div class="table-group">
@@ -7836,7 +7738,7 @@
                                             <span class="table-cell"><input title="@{spellclass-2-level-0-class}" type="text" name="attr_spellclass-2-level-0-class" value="" placeholder="-" class="number" /></span>
                                             <span class="divider">+</span>
                                             <span class="table-cell ability-column">
-                                                <select class="select-small" title="@{Concentration-2-ability}" name="attr_Concentration-2-ability">
+                                                <select class="select-small" title="@{spellclass-2-bonus-ability}" name="attr_spellclass-2-bonus-ability">
                                                     <option value="0" data-i18n="select-one-default" selected>&#8226;None</option>
                                                     <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
                                                     <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
@@ -7849,8 +7751,6 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-2-level-0-misc}" type="number" name="attr_spellclass-2-level-0-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-2-level-0-spells-known}" type="number" name="attr_spellclass-2-level-0-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-2-level-0-total-listed}" type="number" name="attr_spellclass-2-level-0-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-2-level-0-user}" type="number" name="attr_spellclass-2-level-0-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
                                             <span class="table-cell"><input title="@{spellclass-2-level-1-savedc}" type="number" name="attr_spellclass-2-level-1-savedc" value="11" class="calc" readonly /></span>
@@ -7867,11 +7767,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-2-level-1-misc}" type="number" name="attr_spellclass-2-level-1-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-2-level-1-spells-known}" type="number" name="attr_spellclass-2-level-1-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-2-level-1-total-listed}" type="number" name="attr_spellclass-2-level-1-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-2-level-1-user}" type="number" name="attr_spellclass-2-level-1-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-2-level-2-savedc}" type="number" name="attr_spellclass-2-level-2-savedc" value="22" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-2-level-2-savedc}" type="number" name="attr_spellclass-2-level-2-savedc" value="12" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="2-ordinal">2nd</span>
                                             <span class="table-cell sect"><input title="@{spellclass-2-level-2-spells-per-day}" type="number" name="attr_spellclass-2-level-2-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-2-level-2-spells-per-day}" type="number" name="attr_spellclass-2-level-2-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7885,11 +7783,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-2-level-2-misc}" type="number" name="attr_spellclass-2-level-2-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-2-level-2-spells-known}" type="number" name="attr_spellclass-2-level-2-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-2-level-2-total-listed}" type="number" name="attr_spellclass-2-level-2-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-2-level-2-user}" type="number" name="attr_spellclass-2-level-2-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-2-level-3-savedc}" type="number" name="attr_spellclass-2-level-3-savedc" value="33" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-2-level-3-savedc}" type="number" name="attr_spellclass-2-level-3-savedc" value="13" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="3-ordinal">3rd</span>
                                             <span class="table-cell sect"><input title="@{spellclass-2-level-3-spells-per-day}" type="number" name="attr_spellclass-2-level-3-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-2-level-3-spells-per-day}" type="number" name="attr_spellclass-2-level-3-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7903,11 +7799,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-2-level-3-misc}" type="number" name="attr_spellclass-2-level-3-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-2-level-3-spells-known}" type="number" name="attr_spellclass-2-level-3-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-2-level-3-total-listed}" type="number" name="attr_spellclass-2-level-3-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-2-level-3-user}" type="number" name="attr_spellclass-2-level-3-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-2-level-4-savedc}" type="number" name="attr_spellclass-2-level-4-savedc" value="44" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-2-level-4-savedc}" type="number" name="attr_spellclass-2-level-4-savedc" value="14" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="4-ordinal">4th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-2-level-4-spells-per-day}" type="number" name="attr_spellclass-2-level-4-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-2-level-4-spells-per-day}" type="number" name="attr_spellclass-2-level-4-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7921,11 +7815,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-2-level-4-misc}" type="number" name="attr_spellclass-2-level-4-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-2-level-4-spells-known}" type="number" name="attr_spellclass-2-level-4-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-2-level-4-total-listed}" type="number" name="attr_spellclass-2-level-4-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-2-level-4-user}" type="number" name="attr_spellclass-2-level-4-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-2-level-5-savedc}" type="number" name="attr_spellclass-2-level-5-savedc" value="55" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-2-level-5-savedc}" type="number" name="attr_spellclass-2-level-5-savedc" value="15" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="5-ordinal">5th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-2-level-5-spells-per-day}" type="number" name="attr_spellclass-2-level-5-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-2-level-5-spells-per-day}" type="number" name="attr_spellclass-2-level-5-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7939,11 +7831,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-2-level-5-misc}" type="number" name="attr_spellclass-2-level-5-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-2-level-5-spells-known}" type="number" name="attr_spellclass-2-level-5-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-2-level-5-total-listed}" type="number" name="attr_spellclass-2-level-5-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-2-level-5-user}" type="number" name="attr_spellclass-2-level-5-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-2-level-6-savedc}" type="number" name="attr_spellclass-2-level-6-savedc" value="66" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-2-level-6-savedc}" type="number" name="attr_spellclass-2-level-6-savedc" value="16" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="6-ordinal">6th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-2-level-6-spells-per-day}" type="number" name="attr_spellclass-2-level-6-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-2-level-6-spells-per-day}" type="number" name="attr_spellclass-2-level-6-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7957,11 +7847,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-2-level-6-misc}" type="number" name="attr_spellclass-2-level-6-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-2-level-6-spells-known}" type="number" name="attr_spellclass-2-level-6-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-2-level-6-total-listed}" type="number" name="attr_spellclass-2-level-6-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-2-level-6-user}" type="number" name="attr_spellclass-2-level-6-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-2-level-7-savedc}" type="number" name="attr_spellclass-2-level-7-savedc" value="77" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-2-level-7-savedc}" type="number" name="attr_spellclass-2-level-7-savedc" value="17" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="7-ordinal">7th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-2-level-7-spells-per-day}" type="number" name="attr_spellclass-2-level-7-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-2-level-7-spells-per-day}" type="number" name="attr_spellclass-2-level-7-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7975,11 +7863,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-2-level-7-misc}" type="number" name="attr_spellclass-2-level-7-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-2-level-7-spells-known}" type="number" name="attr_spellclass-2-level-7-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-2-level-7-total-listed}" type="number" name="attr_spellclass-2-level-7-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-2-level-7-user}" type="number" name="attr_spellclass-2-level-7-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-2-level-8-savedc}" type="number" name="attr_spellclass-2-level-8-savedc" value="88" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-2-level-8-savedc}" type="number" name="attr_spellclass-2-level-8-savedc" value="18" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="8-ordinal">8th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-2-level-8-spells-per-day}" type="number" name="attr_spellclass-2-level-8-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-2-level-8-spells-per-day}" type="number" name="attr_spellclass-2-level-8-spells-per-day" value="0" class="calc" readonly /></span>
@@ -7993,11 +7879,9 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-2-level-8-misc}" type="number" name="attr_spellclass-2-level-8-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-2-level-8-spells-known}" type="number" name="attr_spellclass-2-level-8-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-2-level-8-total-listed}" type="number" name="attr_spellclass-2-level-8-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-2-level-8-user}" type="number" name="attr_spellclass-2-level-8-user" value="0" /></span>
                                         </div>
                                         <div class="table-row">
-                                            <span class="table-cell"><input title="@{spellclass-2-level-9-savedc}" type="number" name="attr_spellclass-2-level-9-savedc" value="99" class="calc" readonly /></span>
+                                            <span class="table-cell"><input title="@{spellclass-2-level-9-savedc}" type="number" name="attr_spellclass-2-level-9-savedc" value="19" class="calc" readonly /></span>
                                             <span class="table-cell right-border" data-i18n="9-ordinal">9th</span>
                                             <span class="table-cell sect"><input title="@{spellclass-2-level-9-spells-per-day}" type="number" name="attr_spellclass-2-level-9-spells-per-day" value="0" /></span>
                                             <span class="table-cell sect3 sect-inverse"><input title="@{spellclass-2-level-9-spells-per-day}" type="number" name="attr_spellclass-2-level-9-spells-per-day" value="0" class="calc" readonly /></span>
@@ -8011,8 +7895,6 @@
                                             <span class="divider advanced-spell-option">+</span>
                                             <span class="table-cell advanced-spell-option"><input title="@{spellclass-2-level-9-misc}" type="number" name="attr_spellclass-2-level-9-misc" value="0" /></span>
                                             <span class="table-cell sect2 left-border"><input title="@{spellclass-2-level-9-spells-known}" type="number" name="attr_spellclass-2-level-9-spells-known" value="0" /></span>
-                                            <span class="table-cell sect2"><input title="@{spellclass-2-level-9-total-listed}" type="number" name="attr_spellclass-2-level-9-total-listed" value="0" class="calc" readonly /></span>
-                                            <span class="table-cell advanced-spell-option left-border"><input title="@{spellclass-2-level-9-user}" type="number" name="attr_spellclass-2-level-9-user" value="0" /></span>
                                         </div>
                                     </div>
                                 </div>
@@ -9866,7 +9748,7 @@
                                 <span class="table-cell"><input title="@{Concentration-0-misc}" type="text" name="attr_Concentration-0-misc" value="" /></span>
                                 <span class="divider">|</span>
                                 <span class="table-cell ability-column">
-                                    <select class="select-small" title="@{Concentration-0-ability}" name="attr_Concentration-0-ability">
+                                    <select class="select-small" title="@{spellclass-0-ability}" name="attr_spellclass-0-ability">
                                         <option value="0" data-i18n="select-one-default" selected>&#8226;Select One</option>
                                         <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
                                         <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
@@ -9910,7 +9792,7 @@
                                 <span class="table-cell"><input title="@{Concentration-1-misc}" type="text" name="attr_Concentration-1-misc" value="" /></span>
                                 <span class="divider">|</span>
                                 <span class="table-cell ability-column">
-                                    <select class="select-small" title="@{Concentration-1-ability}" name="attr_Concentration-1-ability">
+                                    <select class="select-small" title="@{spellclass-1-ability}" name="attr_spellclass-1-ability">
                                         <option value="0" data-i18n="select-one-default" selected>&#8226;Select One</option>
                                         <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
                                         <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
@@ -9954,7 +9836,7 @@
                                 <span class="table-cell"><input title="@{Concentration-2-misc}" type="text" name="attr_Concentration-2-misc" value="" /></span>
                                 <span class="divider">|</span>
                                 <span class="table-cell ability-column">
-                                    <select class="select-small" title="@{Concentration-2-ability}" name="attr_Concentration-2-ability">
+                                    <select class="select-small" title="@{spellclass-2-ability}" name="attr_spellclass-2-ability">
                                         <option value="0" data-i18n="select-one-default" selected>&#8226;Select One</option>
                                         <option value="STR-mod" data-i18n="strength-abbrv">STR</option>
                                         <option value="DEX-mod" data-i18n="dexterity-abbrv">DEX</option>
@@ -11715,6 +11597,13 @@
                     </label>
                 </div>
                 <div class="table-row">
+                    <span class="table-config-row-name" data-i18n="mode">Mode</span>
+                    <label class="table-cell">
+                        <input type="checkbox" class="selectedlabel-check" name="attr_always_compact" value="1" title="@{always_compact}" checked />
+                        <span data-i18n="always-compact">Always open in Compact mode</span>
+                    </label>
+                </div>
+                <div class="table-row">
                     <span class="table-config-row-name" data-i18n="accessibility">Accessibility</span>
                     <input type="hidden" name="attr_var_accessible_flag" value="{{accessible=true}}" />
                     <label class="table-cell">
@@ -11795,8 +11684,6 @@
                         <input type="checkbox" class="selectedlabel-check" name="attr_use_spells" value="1" title="@{use_spells}" data-i18n-aria-label="uses-spells-title" />
                         <span data-i18n-title="uses-spells-title" data-i18n="uses-spells">Uses Spells</span>
                     </label>
-                    <span class="table-cell"></span>
-                    <span class="table-config-row-name">&nbsp;</span>
                     <label class="table-cell">
                         <input type="checkbox" class="selectedlabel-check" name="attr_spellclasses_multiclassed" title="True if more than one spellcasting class" value="1" role="presentation">
                         <span data-i18n="multiple-spellclasses">Has multiple spellcasting classes</span>
@@ -11814,7 +11701,6 @@
                             <span class="sect2" data-i18n-title="merge-race-traits" data-i18n="merge">Merge</span>
                         </label>
                     </span>
-                    <span class="table-config-row-name">&nbsp;</span>
                     <span class="table-cell">
                         <label class="table-cell">
                             <input type="checkbox" title="@{use_feats}" name="attr_use_feats" value="1" class="selectedlabel-check sect2-show" />
@@ -11825,6 +11711,7 @@
                             <span class="sect2" data-i18n-title="merge-feats" data-i18n="merge">Merge</span>
                         </label>
                     </span>
+                    <span class="table-config-row-name">&nbsp;</span>
                     <span class="table-cell">
                         <label class="table-cell">
                             <input type="checkbox" title="@{use_class_features}" name="attr_use_class_features" value="1" class="selectedlabel-check sect2-show" />
@@ -11835,7 +11722,6 @@
                             <span class="sect2" data-i18n-title="merge-class-features" data-i18n="merge">Merge</span>
                         </label>
                     </span>
-                    <span class="table-config-row-name">&nbsp;</span>
                     <span class="table-cell">
                         <label class="table-cell">
                             <input type="checkbox" title="@{use_spell-like-abilities}" name="attr_use_spell-like-abilities" value="1" class="selectedlabel-check sect2-show" />

@@ -38,33 +38,7 @@ export default {
 		bard: 'cha',
 		druid: 'wis',
 		paladin: 'cha',
-		ranger: 'wis',
-		oracle: 'cha',
-		witch: 'int',
-		alchemist: 'int',
-		summoner: 'cha',
-		inquisitor: 'wis',
-		magus: 'int'
-	},
-	creatureTypeClassSkills : {
-		aberration: ['Acrobatics', 'Climb', 'Escape-Artist', 'Fly', 'Intimidate', 'Knowledge', 'Perception', 'Spellcraft', 'Stealth', 'Survival', 'Swim'],
-		animal: ['Acrobatics', 'Climb', 'Fly', 'Perception', 'Stealth', 'Swim'],
-		dragon: ['Appraise', 'Bluff', 'Climb', 'Craft', 'Diplomacy', 'Fly', 'Heal', 'Intimidate', 'Linguistics', 'Knowledge', 'Perception', 'Sense-Motive', 'Spellcraft', 'Stealth', 'Survival', 'Swim', 'Use-Magic-Device'],
-		fey: ['Appraise', 'Bluff', 'Climb', 'Craft', 'Diplomacy', 'Disguise', 'Escape-Artist', 'Fly', 'Knowledge-Geography', 'Knowledge-Local', 'Knowledge-Nature', 'Perception', 'Perform', 'Sense-Motive', 'Sleight-of-Hand', 'Stealth', 'Swim', 'Use-Magic-Device'],
-		monstrous: ['Climb', 'Craft', 'Fly', 'Intimidate', 'Perception', 'Ride', 'Stealth', 'Survival', 'Swim'],
-		humanoid: ['Climb', 'Craft', 'Handle-Animal', 'Heal', 'Profession', 'Ride', 'Survival'],
-		magicalbeast: ['Acrobatics', 'Climb', 'Fly', 'Perception', 'Stealth', 'Swim'],
-		outsider: ['Bluff', 'Craft', 'Knowledge-Planes', 'Perception', 'Sense-Motive', 'Stealth'],
-		plant: ['Perception', 'Stealth'],
-		undead: ['Climb', 'Disguise', 'Fly', 'Intimidate', 'Knowledge-Arcana', 'Knowledge-Religion', 'Perception', 'Sense-Motive', 'Spellcraft', 'Stealth']
-	},
-	creatureSubtypeClassSkills :{
-		air: ['Fly'],
-		giant: ['Intimidate', 'Perception'],
-		goblinoid: ['Stealth'],
-		inevitable: ['Acrobatics', 'Diplomacy', 'Intimidate', 'Survival'],
-		water: ['Swim'],
-		robot: ['Climb', 'Disable-Device', 'Fly', 'Knowledge', 'Linguistics', 'Perception', 'Sense-Motive']
+		ranger: 'wis'
 	},
 	specialAttackDCAbilityBase : {
 		'breathweapon': 'CON',

@@ -164,7 +164,6 @@ export var //values in the bonus dropdown
     'resistance',
     'sacred',
     'size',
-    'trait',
     'untyped',
   ];
 
@@ -234,10 +233,10 @@ var armorcols = ['armor', 'shield', 'natural'],
     int: {inherent: 'INT-inherent', enhancement: 'INT-enhance'},
     wis: {inherent: 'WIS-inherent', enhancement: 'WIS-enhance'},
     cha: {inherent: 'CHA-inherent', enhancement: 'CHA-enhance'},
-    initiative: {trait: 'init-trait'},
-    fort: {resistance: 'Fort-resist', trait: 'Fort-trait'},
-    ref: {resistance: 'Ref-resist', trait: 'Ref-trait'},
-    will: {resistance: 'Will-resist', trait: 'Will-trait'},
+    initiative: {},
+    fort: {resistance: 'Fort-resist'},
+    ref: {resistance: 'Ref-resist'},
+    will: {resistance: 'Will-resist'},
     ac: {deflection: 'AC-deflect'},
     armor: {armor: 'armor3-acbonus', enhancement: 'armor3-enhance'},
     shield: {shield: 'shield3-acbonus', enhancement: 'shield3-enhance'},
@@ -892,7 +891,7 @@ function updateBuffTotal(col, rows, v, setter) {
                 sheetVal = parseInt(v[charBonuses[matchKey]], 10) || 0;
               }
             }
-            // handle non-stacking types (ie trait, resistance)
+            // handle non-stacking types (ie resistance)
             // offset formula: max(child, parent, sheet) - ParentContribution - SheetValue
             bonuses[type] = Math.max(childMax, parentMaxOfType, sheetVal) - parentMaxOfType - sheetVal;
           });

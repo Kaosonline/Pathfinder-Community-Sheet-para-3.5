@@ -172,7 +172,7 @@
   "attack-8": "Attack 8",
   "attack-9-ordinal": "9th Attack",
   "attack-9": "Attack 9",
-  "attack-and-combat-maneuver-bonuses": "Attack and Combat Maneuver Bonuses",
+  "attack-and-combat-maneuver-bonuses": "Attack and Grapple Bonuses",
   "attack-and-damage": "Attack & dmg",
   "attack-bonus-dropdowns": " Attack bonus dropdowns",
   "attack-grid-rows-migrated": "Attack grid extra rows",
@@ -2040,5 +2040,8 @@
   "Yes": "Yes",
   "young": "Young",
   "architecture-engineering": "Architecture and Engineering",
-  "nobility-royalty": "Nobility and Royalty"
+  "nobility-royalty": "Nobility and Royalty",
+  "always-compact": "Always open in Compact mode",
+  "cast-defensive-bonus": "Bonus when casting defensively",
+  "cast-defensive-bonus-abbrv": "Cast Def. Bonus"
 }

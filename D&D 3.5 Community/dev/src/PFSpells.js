@@ -14,14 +14,8 @@ import * as PFAttacks from './PFAttacks';
 // import on from '../stubs/on/index';
 export let //spell levels for repeating spell sections
   spellLevels = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
-  //for parsing: classes without their own spell lists plus bloodrager as sorcerer, whose list is not in compendium - hunter handled special
-  classesUsingOtherSpellLists = {
-    arcanist: 'wizard',
-    investigator: 'alchemist',
-    warpriest: 'cleric',
-    skald: 'bard',
-    bloodrager: 'sorcerer',
-  };
+  //classes sem lista de magias propria (3.5 nao tem classes alias)
+  classesUsingOtherSpellLists = {};
 
 export function resetCommandMacro(dummy, eventInfo, callback) {
   //TAS.debug("at PFSpells.resetCommandMacro");
@@ -428,11 +422,6 @@ function getSpellTotals(ids, v, setter) {
       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ],
-    totalListed = [
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     ];
   try {
     doNotProcess = parseInt(v.total_spells_manually, 10) || 0;
@@ -466,7 +455,6 @@ function getSpellTotals(ids, v, setter) {
           slot = spellLevel;
           setter[prefix + 'slot'] = spellLevel;
         }
-        totalListed[classNum][spellLevel] += 1;
         if (!doNotProcess) {
           // updated to handle #cast
           used = parseInt(v[prefix + 'used'], 10) || 0;
@@ -484,13 +472,8 @@ function getSpellTotals(ids, v, setter) {
     _.each(PFConst.spellClassIndexes, function (classidx) {
       _.each(spellLevels, function (spellLevel) {
         let prefix = 'spellclass-' + classidx + '-level-' + spellLevel,
-          total = 0,
           prepped = 0,
           perday = 0;
-        total = parseInt(v[prefix + '-total-listed'], 10) || 0;
-        if (total !== totalListed[classidx][spellLevel]) {
-          setter[prefix + '-total-listed'] = totalListed[classidx][spellLevel];
-        }
         //prepped  = parseInt(v[prefix + "-spells-prepared"], 10) || 0;
         perday = parseInt(v[prefix + '-spells-per-day'], 10) || 0;
         if (casterTypes[classidx] > 0 && !doNotProcess) {
@@ -536,7 +519,6 @@ export function resetSpellsTotals(dummy, eventInfo, callback, silently) {
       });
       _.each(PFConst.spellClassIndexes, function (classidx) {
         _.each(spellLevels, function (spellLevel) {
-          fields.push('spellclass-' + classidx + '-level-' + spellLevel + '-total-listed');
           fields.push('spellclass-' + classidx + '-level-' + spellLevel + '-spells-prepared');
           fields.push('spellclass-' + classidx + '-level-' + spellLevel + '-spells-per-day');
         });
@@ -929,14 +911,14 @@ export function updateSpellsCasterLevelRelated(classIdx, eventInfo, callback) {
       'spellclass-' + classIdx + '-name',
       'spellclass-' + classIdx + '-SP-mod',
       'Concentration-' + classIdx + '-def',
-      'Concentration-' + classIdx + '-mod',
+      'spellclass-' + classIdx + '-ability-mod',
       'Concentration',
       'use_metrics',
     ],
     function (vout) {
       let use_metrics = parseInt(vout['use_metrics']) || 0,
         classLevel = parseInt(vout['spellclass-' + classIdx + '-level-total'], 10) || 0,
-        abilityMod = parseInt(vout['Concentration-' + classIdx + '-mod'], 10) || 0,
+        abilityMod = parseInt(vout['spellclass-' + classIdx + '-ability-mod'], 10) || 0,
         multiclassed = parseInt(vout['spellclasses_multiclassed'], 10) || 0,
         defMod = parseInt(vout['Concentration-' + classIdx + '-def'], 10),
         classConcentrationMisc = parseInt(vout['Concentration-' + classIdx + '-misc-mod'], 10) || 0,
@@ -1132,7 +1114,7 @@ export function updateSpellsCasterAbilityRelated(classIdx, eventInfo, callback) 
   getAttrs(
     [
       'spellclass-' + classIdx + '-level-total',
-      'Concentration-' + classIdx + '-mod',
+      'spellclass-' + classIdx + '-ability-mod',
       'Concentration-' + classIdx + '-misc-mod',
       'spellclasses_multiclassed',
       'spellclass-' + classIdx + '-savedc-misc',
@@ -1141,7 +1123,7 @@ export function updateSpellsCasterAbilityRelated(classIdx, eventInfo, callback) 
     function (vout) {
       let abilityMod, classConcentrationMisc, multiclassed, saveDCmisc, saveDCbuff, saveDCmod;
       try {
-        abilityMod = parseInt(vout['Concentration-' + classIdx + '-mod'], 10) || 0;
+        abilityMod = parseInt(vout['spellclass-' + classIdx + '-ability-mod'], 10) || 0;
         classConcentrationMisc = parseInt(vout['Concentration-' + classIdx + '-misc-mod'], 10) || 0;
         multiclassed = parseInt(vout['spellclasses_multiclassed'], 10) || 0;
         saveDCmisc = parseInt(vout['spellclass-' + classIdx + '-savedc-misc'], 10) || 0;
@@ -1445,9 +1427,9 @@ function updateSpell(id, eventInfo, callback, doNotUpdateTotals) {
     'spellclass-0-SP-mod',
     'spellclass-1-SP-mod',
     'spellclass-2-SP-mod',
-    'Concentration-0-mod',
-    'Concentration-1-mod',
-    'Concentration-2-mod',
+    'spellclass-0-ability-mod',
+    'spellclass-1-ability-mod',
+    'spellclass-2-ability-mod',
     'Concentration-0-misc-mod',
     'Concentration-1-misc-mod',
     'Concentration-2-misc-mod',
@@ -1881,7 +1863,7 @@ export function importFromCompendium(id, eventInfo) {
                   }
                 }
               }
-              //classes example: [["sorcerer/wizard","2"],["summoner","1"],["inquisitor","3"],["magus","2"]]
+              //classes example: [["sorcerer/wizard","2"],["cleric","1"],["bard","3"],["druid","2"]]
               if (hasHunter) {
                 for (i = 0; i < classes.length; i++) {
                   if (/druid|ranger/.test(classes[i][0]) && classes[i][1] < minHunterSpellLevel) {

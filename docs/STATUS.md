@@ -25,6 +25,11 @@ do Roll20 fica em `repo/`, fora do versionamento).
 | 3j — Ajustes 3.5 (death threshold, feats, cabeçalho, opções de magia) | ✅ concluída (55 asserts) | `fase3j-ajustes-3.5.md` |
 | 3k — Menus de perícias quebrados no chat | ✅ concluída (55 asserts) | `fase3k-menus-quebrados.md` |
 | 3l — Avisos do console em inputs numéricos | ✅ concluída (55 asserts) | `fase3l-console-inputs.md` |
+| 3m — Checkup de legado PF + Concentration ability | ✅ concluída (55 asserts) | `fase3m-checkup-pf.md` |
+| 3n — Remoção das colunas "User Defined" em Spells/Day | ✅ concluída (55 asserts) | `fase3n-spells-user-defined.md` |
+| 3o — Feats duplicado na aba Abilities (PC) | ✅ concluída (55 asserts) | `fase3o-feats-duplicado.md` |
+| 3p — Título Feats e layout da aba Configuration | ✅ concluída (55 asserts) | `fase3p-config-titulo-feats.md` |
+| 3q — Spellcasting Ability x Bonus Spells + Compact mode ao abrir | ✅ concluída (55 asserts) | `fase3q-spell-ability-compact.md` |
 | V1 — Tema visual (tomo escuro e ouro) | ✅ concluída | `faseV1-tema.md` |
 | V2 — Cabeçalho/banner | ✅ concluída | `faseV2-cabecalho.md` |
 | V3 — Templates de rolagem | ✅ concluída | `faseV3-templates.md` |
@@ -53,9 +58,9 @@ TUDO CERTO: nenhuma inconsistencia encontrada.
 
 | Arquivo | Tamanho | SHA-256 (16) |
 |---|---|---|
-| `dnd35_community.html` | 2.014.187 B | 0B233B928375AF25 |
-| `dnd35_community.css` | 218.757 B | A122DB8058513E76 |
-| `translation.json` | 111.995 B | B1B1538C9F6C005A |
+| `dnd35_community.html` | 1.864.143 B | 45B501E318D70366 |
+| `dnd35_community.css` | 233.358 B | D2B3CD9200E5CBED |
+| `translation.json` | 110.957 B | 84347535FF0EDBD1 |
 | `sheet.json` | 9.828 B | 598D613AD8A2DBC6 |
 
 Build reproduzível: `cd "dev"; npm install; npm run prod` (saída em `dev/prod/`).

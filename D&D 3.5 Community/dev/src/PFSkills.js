@@ -813,7 +813,7 @@ export function migrate (callback, oldversion) {
 	}),
 	doneOne = _.after(2,done),
 	/** setAdvancedMacroCheckbox - part of migrate .66 to 1.00 sets checkbox to unhide advanced
-	 * skillmacro (investigator) if character sheet already using it.)
+	 * skillmacro if character sheet already using it.)
 	 * @param {function} callback  whendone
 	 */
 	setAdvancedMacroCheckbox = function (callback) {

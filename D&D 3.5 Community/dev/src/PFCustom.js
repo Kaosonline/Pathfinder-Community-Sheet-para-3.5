@@ -312,9 +312,9 @@ export function migrate(callback, oldversion) {
             var tempstr = '';
             if (v[a]) {
               switch (a) {
-                case 'concentration-0-ability':
-                case 'concentration-1-ability':
-                case 'concentration-2-ability':
+                case 'spellclass-0-ability':
+                case 'spellclass-1-ability':
+                case 'spellclass-2-ability':
                 case 'FF-ability':
                 case 'melee2-ability':
                 case 'ranged2-ability':
@@ -509,6 +509,18 @@ export const updateReadonlyMode = () => {
   });
 };
 
+/** forceCompactOnOpen - se "Always open in Compact mode" (always_compact) nao estiver
+ * desmarcada, abre a ficha no modo Compact (readonly_show diferente de 1). */
+function forceCompactOnOpen() {
+  getAttrs(['always_compact', 'readonly_show'], (values) => {
+    if (values.always_compact !== '0' && values.readonly_show !== '0') {
+      setAttrs({ readonly_show: '0' }); // dispara change:readonly_show
+      $20('.pf-wrapper').removeClass('is-editmode');
+      $20('.pf-wrapper').addClass('is-readonly');
+    }
+  });
+}
+
 function registerEventHandlers() {
   //custom page
   on(
@@ -572,7 +584,8 @@ function registerEventHandlers() {
   });
 
   // set readonly/mode
-  on('sheet:opened change:readonly_show', updateReadonlyMode);
+  on('sheet:opened', forceCompactOnOpen);
+  on('change:readonly_show', updateReadonlyMode);
 }
 
 registerEventHandlers();
