@@ -8284,14 +8284,14 @@
                             <span class="table-name" data-i18n="power-level-check">Power Level Check</span>
                             <div class="table-group-head">
                                 <div class="table-row">
-                                    <span class="table-header" data-i18n="check">Check</span>
-                                    <span class="table-header" data-i18n="manifester-level-abbrv">ML</span>
+                                    <span class="table-header" style="width:50%;" data-i18n="check">Check</span>
+                                    <span class="table-header" style="width:50%;" data-i18n="manifester-level-abbrv">ML</span>
                                 </div>
                             </div>
                             <div class="table-group">
                                 <div class="table-row">
-                                    <span class="table-cell"><button class="spellcaster-button" type="roll" name="roll_Power-Level-Check" title="%{selected|Power-Level-Check}" value="@{PC-whisper} &amp;{template:pf_generic} {{name=Power Level Check}} {{check=[[ 1d20 + [[ @{psionic-ml} ]] ]]}}"></button></span>
-                                    <span class="table-cell"><input type="number" name="attr_psionic-ml-display" value="@{psionic-ml}" class="calc" readonly /></span>
+                                    <span class="table-cell" style="width:50%;"><button class="spellcaster-button" type="roll" name="roll_Power-Level-Check" title="%{selected|Power-Level-Check}" value="@{PC-whisper} &amp;{template:pf_generic} {{name=Power Level Check}} {{check=[[ 1d20 + [[ @{psionic-ml} ]] ]]}}"></button></span>
+                                    <span class="table-cell" style="width:50%;"><input type="number" name="attr_psionic-ml-display" value="@{psionic-ml}" class="calc" readonly /></span>
                                 </div>
                             </div>
                         </div>
@@ -8301,16 +8301,16 @@
                             <span class="table-name" data-i18n="power-ranges">Power Ranges</span>
                             <div class="table-group-head">
                                 <div class="table-row">
-                                    <span class="table-header" data-i18n="close">Close</span>
-                                    <span class="table-header" data-i18n="medium">Medium</span>
-                                    <span class="table-header" data-i18n="long">Long</span>
+                                    <span class="table-header" style="width:33.33%;" data-i18n="close">Close</span>
+                                    <span class="table-header" style="width:33.33%;" data-i18n="medium">Medium</span>
+                                    <span class="table-header" style="width:33.33%;" data-i18n="long">Long</span>
                                 </div>
                             </div>
                             <div class="table-group">
                                 <div class="table-row">
-                                    <span class="table-cell"><input class="calc" type="number" name="attr_psionic-close" value="0" readonly /></span>
-                                    <span class="table-cell"><input class="calc" type="number" name="attr_psionic-medium" value="0" readonly /></span>
-                                    <span class="table-cell"><input class="calc" type="number" name="attr_psionic-long" value="0" readonly /></span>
+                                    <span class="table-cell" style="width:33.33%;"><input class="calc" type="number" name="attr_psionic-close" value="0" readonly /></span>
+                                    <span class="table-cell" style="width:33.33%;"><input class="calc" type="number" name="attr_psionic-medium" value="0" readonly /></span>
+                                    <span class="table-cell" style="width:33.33%;"><input class="calc" type="number" name="attr_psionic-long" value="0" readonly /></span>
                                 </div>
                             </div>
                         </div>
@@ -8320,18 +8320,18 @@
                             <span class="table-name" data-i18n="roll-adjustments">Roll adjustments</span>
                             <div class="table-group-head">
                                 <div class="table-row">
-                                    <span class="table-header" data-i18n="save-difficulty-class-misc-abbrv">Save DC Misc</span>
-                                    <span class="table-header" data-i18n="buff">Buff</span>
-                                    <span class="table-header" data-i18n="power-penetration-bonus-abbrv">Power Pen Bonus</span>
-                                    <span class="table-header" data-i18n="cast-defensive-bonus-abbrv">Cast Def. Bonus</span>
+                                    <span class="table-header" style="width:25%;" data-i18n="save-difficulty-class-misc-abbrv">Save DC Misc</span>
+                                    <span class="table-header" style="width:25%;" data-i18n="buff">Buff</span>
+                                    <span class="table-header" style="width:25%;" data-i18n="power-penetration-bonus-abbrv">Power Pen Bonus</span>
+                                    <span class="table-header" style="width:25%;" data-i18n="cast-defensive-bonus-abbrv">Cast Def. Bonus</span>
                                 </div>
                             </div>
                             <div class="table-group">
                                 <div class="table-row">
-                                    <span class="table-cell"><input type="number" name="attr_psionic-savedc-misc" value="0" /></span>
-                                    <span class="table-cell"><input type="number" name="attr_psionic-savedc-buff" value="0" /></span>
-                                    <span class="table-cell"><input type="number" name="attr_psionic-sp-misc" value="0" /></span>
-                                    <span class="table-cell"><input type="number" name="attr_psionic-cast-def" value="@{Concentration}" class="calc" readonly /></span>
+                                    <span class="table-cell" style="width:25%;"><input type="number" name="attr_psionic-savedc-misc" value="0" /></span>
+                                    <span class="table-cell" style="width:25%;"><input type="number" name="attr_psionic-savedc-buff" value="0" /></span>
+                                    <span class="table-cell" style="width:25%;"><input type="number" name="attr_psionic-sp-misc" value="0" /></span>
+                                    <span class="table-cell" style="width:25%;"><input type="number" name="attr_psionic-cast-def" value="@{Concentration}" class="calc" readonly /></span>
                                 </div>
                             </div>
                         </div>
@@ -8346,7 +8346,7 @@
                             <span class="repeating-rollbutton"><button type="roll" name="attr_roll" value="@{power-macro}" title="%{selected|power}"></button></span>
                             <label class="small-label2 entry-25p"><input type="text" name="attr_power-name" data-i18n-placeholder="name" /><span data-i18n="name">Name</span></label>
                             <label class="small-label2 entry-short">
-                                <select name="attr_power-level" class="select-small"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select>
+                                <select name="attr_power-level" class="select-small"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select>
                                 <span data-i18n="level">Level</span>
                             </label>
                             <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-pp-cost" value="1" /><span data-i18n="pp-abbrv">PP</span></label>
@@ -8377,7 +8377,6 @@
                     <span class="table-name" data-i18n="powers-known-by-level">Powers Known by Level</span>
                     <div class="table-group-head">
                         <div class="table-row">
-                            <span class="table-header">0</span>
                             <span class="table-header">1</span>
                             <span class="table-header">2</span>
                             <span class="table-header">3</span>
@@ -8391,7 +8390,6 @@
                     </div>
                     <div class="table-group">
                         <div class="table-row">
-                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-0" value="0" class="calc" readonly /></span>
                             <span class="table-cell"><input type="number" name="attr_psionic-powers-known-1" value="0" class="calc" readonly /></span>
                             <span class="table-cell"><input type="number" name="attr_psionic-powers-known-2" value="0" class="calc" readonly /></span>
                             <span class="table-cell"><input type="number" name="attr_psionic-powers-known-3" value="0" class="calc" readonly /></span>

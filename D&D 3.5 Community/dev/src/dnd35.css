@@ -7322,6 +7322,30 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     width: auto;
 }
 
+/* segunda linha psionic: tabelas preenchem a coluna e os campos esticam na celula
+   (vence o width:auto das regras acima e o teto dos narrow-numbers) */
+.charsheet .section-psionic .psionic-top .psionic-level-check,
+.charsheet .section-psionic .psionic-top .psionic-ranges,
+.charsheet .section-psionic .psionic-top .psionic-roll-adj {
+    width: 100%;
+}
+
+.charsheet .pf-wrapper.is-readonly .section-psionic .psionic-top .psionic-level-check,
+.charsheet .pf-wrapper.is-readonly .section-psionic .psionic-top .psionic-ranges,
+.charsheet .pf-wrapper.is-readonly .section-psionic .psionic-top .psionic-roll-adj {
+    width: 100%;
+}
+
+.charsheet .section-psionic .psionic-level-check input[type="number"],
+.charsheet .section-psionic .psionic-ranges input[type="number"],
+.charsheet .section-psionic .psionic-roll-adj input[type="number"],
+.charsheet .section-psionic .psionic-level-check .spellcaster-button {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
 /* compacto: powers mostram so os campos essenciais */
 .charsheet .pf-wrapper.is-readonly .section-psionic .repeating-fields details.extra-sect {
     display: none !important;

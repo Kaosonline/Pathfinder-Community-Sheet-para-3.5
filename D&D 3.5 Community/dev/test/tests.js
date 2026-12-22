@@ -326,13 +326,13 @@ function run() {
     mock.state.sections = {powers: ['a', 'b', 'c', 'd']};
     mock.reset({
       'repeating_powers_a_power-level': 1, 'repeating_powers_b_power-level': 1,
-      'repeating_powers_c_power-level': 3, 'repeating_powers_d_power-level': 5,
+      'repeating_powers_c_power-level': 0, 'repeating_powers_d_power-level': 5,
     });
     PFPsionics.updatePowersSummary();
-    eq(mock.state.writes['psionic-powers-known-1'], 2, '2 powers de nivel 1');
-    eq(mock.state.writes['psionic-powers-known-3'], 1, '1 de nivel 3');
+    eq(mock.state.writes['psionic-powers-known-1'], 3, '2 powers nivel 1 + legado 0->1');
+    eq(mock.state.writes['psionic-powers-known-3'], undefined, 'nenhuma power de nivel 3');
     eq(mock.state.writes['psionic-powers-known-5'], 1, '1 de nivel 5');
-    eq(mock.state.writes['psionic-powers-known-0'], undefined, 'nivel 0 sem escrita (0)');
+    eq(mock.state.writes['psionic-powers-known-0'], undefined, 'sem contador de nivel 0');
     mock.state.sections = {};
   });
 

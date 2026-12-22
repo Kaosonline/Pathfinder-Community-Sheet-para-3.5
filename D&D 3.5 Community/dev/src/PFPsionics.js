@@ -71,7 +71,13 @@ export function updatePP(callback, silently) {
   });
 }
 
-/** updatePowersSummary - conta powers conhecidas por nivel (0-9).
+/** clampPowerLevel - powers 3.5 vao de 1 a 9; legado 0/vazio vira 1. */
+function clampPowerLevel(value) {
+  var lvl = parseInt(value, 10) || 1;
+  return Math.min(9, Math.max(1, lvl));
+}
+
+/** updatePowersSummary - conta powers conhecidas por nivel (1-9).
  * @param {function} callback when done
  */
 export function updatePowersSummary(callback) {
@@ -84,17 +90,17 @@ export function updatePowersSummary(callback) {
     var fields = _.map(ids, function (id) {
       return 'repeating_powers_' + SWUtils.getRepeatingIDStr(id) + 'power-level';
     });
-    fields = fields.concat(_.map(_.range(10), function (n) { return 'psionic-powers-known-' + n; }));
+    fields = fields.concat(_.map(_.range(1, 10), function (n) { return 'psionic-powers-known-' + n; }));
     getAttrs(fields, function (v) {
-      var counts = _.range(10).map(function () { return 0; }),
+      var counts = _.range(1, 10).map(function () { return 0; }),
         setter = {};
       _.each(ids, function (id) {
-        var lvl = parseInt(v['repeating_powers_' + SWUtils.getRepeatingIDStr(id) + 'power-level'], 10) || 0;
-        counts[lvl] += 1;
+        var lvl = clampPowerLevel(v['repeating_powers_' + SWUtils.getRepeatingIDStr(id) + 'power-level']);
+        counts[lvl - 1] += 1;
       });
-      _.each(_.range(10), function (n) {
-        if (counts[n] !== (parseInt(v['psionic-powers-known-' + n], 10) || 0)) {
-          setter['psionic-powers-known-' + n] = counts[n];
+      _.each(_.range(1, 10), function (n) {
+        if (counts[n - 1] !== (parseInt(v['psionic-powers-known-' + n], 10) || 0)) {
+          setter['psionic-powers-known-' + n] = counts[n - 1];
         }
       });
       if (_.size(setter) > 0) {
@@ -216,7 +222,7 @@ export function updatePowerDC(id, callback) {
       try {
         var ability = v['psionic-ability'] || 'INT-mod',
           mod = parseInt(v[ability], 10) || 0,
-          lvl = parseInt(v[prefix + 'power-level'], 10) || 0,
+          lvl = clampPowerLevel(v[prefix + 'power-level']),
           savedcMisc = parseInt(v['psionic-savedc-misc'], 10) || 0,
           savedcBuff = parseInt(v['psionic-savedc-buff'], 10) || 0,
           dc = 10 + lvl + mod + savedcMisc + savedcBuff,
