@@ -30,6 +30,7 @@ do Roll20 fica em `repo/`, fora do versionamento).
 | 3o — Feats duplicado na aba Abilities (PC) | ✅ concluída (55 asserts) | `fase3o-feats-duplicado.md` |
 | 3p — Título Feats e layout da aba Configuration | ✅ concluída (55 asserts) | `fase3p-config-titulo-feats.md` |
 | 3q — Spellcasting Ability x Bonus Spells + Compact mode ao abrir | ✅ concluída (55 asserts) | `fase3q-spell-ability-compact.md` |
+| 3r — Ícones de fonte quebrados (escudo em Defenses, coração em Core) | ✅ concluída (55 asserts) | `fase3r-escudo-defenses.md` |
 | V1 — Tema visual (tomo escuro e ouro) | ✅ concluída | `faseV1-tema.md` |
 | V2 — Cabeçalho/banner | ✅ concluída | `faseV2-cabecalho.md` |
 | V3 — Templates de rolagem | ✅ concluída | `faseV3-templates.md` |
@@ -58,7 +59,7 @@ TUDO CERTO: nenhuma inconsistencia encontrada.
 
 | Arquivo | Tamanho | SHA-256 (16) |
 |---|---|---|
-| `dnd35_community.html` | 1.864.143 B | 45B501E318D70366 |
+| `dnd35_community.html` | 1.864.049 B | CE3899704F8D0728 |
 | `dnd35_community.css` | 233.358 B | D2B3CD9200E5CBED |
 | `translation.json` | 110.957 B | 84347535FF0EDBD1 |
 | `sheet.json` | 9.828 B | 598D613AD8A2DBC6 |
