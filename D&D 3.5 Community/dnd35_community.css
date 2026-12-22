@@ -7669,7 +7669,45 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     width: auto;
 }
 
-.charsheet .section-core .hit-point-calcs .hit-points-calcs2 {
+.charsheet .hit-point-calcs .hit-points-calcs2 {
+    width: calc(50% - 4px);
+}
+
+.charsheet .hit-points .table-cell > input[type="number"]:not(.linked-cellfield):not(.macro-text-inline):not(.error-mshow),
+.charsheet .hit-points-calcs2 .table-cell > input[type="number"]:not(.linked-cellfield):not(.macro-text-inline):not(.error-mshow) {
+    box-sizing: border-box;
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+}
+
+.charsheet .hit-point-calcs .ability-column select {
+    max-width: 100%;
+}
+
+/* Character Details: campos distribuem a largura (autoexpand mantem o mecanismo) */
+.charsheet .h2-section.core-details {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15em .25em;
+}
+
+.charsheet .core-details > label.small-label2 {
+    flex: 1 1 7em;
+    margin: 0;
+    max-width: 100%;
+    width: auto;
+}
+
+.charsheet .core-details > label.wide-textareaparent {
+    flex: 1 1 100%;
+}
+
+.charsheet .core-details > label.small-label2 select,
+.charsheet .core-details > label.small-label2 input[type="number"]:not(.highlight) {
+    box-sizing: border-box;
+    max-width: none;
     width: 100%;
 }
 
