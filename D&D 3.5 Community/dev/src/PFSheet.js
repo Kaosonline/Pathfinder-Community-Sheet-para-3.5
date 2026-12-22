@@ -27,6 +27,7 @@ import * as PFAttacks from './PFAttacks';
 import * as PFFeatures from './PFFeatures';
 import * as PFSpells from './PFSpells';
 import * as PFSpellCasterClasses from './PFSpellCasterClasses';
+import * as PFPsionics from './PFPsionics';
 import * as PFClassRaceGrid from './PFClassRaceGrid';
 import * as PFConditions from './PFConditions';
 import * as PFMacros from './PFMacros';
@@ -496,6 +497,7 @@ function recalculateParallelModules(callback, silently, oldversion) {
       PFAbility.recalculate,
       PFInitiative.recalculate,
       PFAttacks.recalculate,
+      PFPsionics.recalculate,
     ],
     numberModules = _.size(parallelRecalcFuncs),
     doneOneModuleInner = _.after(numberModules, done),

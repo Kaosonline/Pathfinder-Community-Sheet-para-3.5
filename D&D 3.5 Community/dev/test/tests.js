@@ -5,6 +5,7 @@ const mock = require('./mock-roll20.js');
 const PFSkills = require('../src/PFSkills.js');
 const PFSize = require('../src/PFSize.js');
 const PFSpellOptions = require('../src/PFSpellOptions.js');
+const PFPsionics = require('../src/PFPsionics.js');
 require('../src/PFClassRaceGrid.js'); // registra os handlers do grid de classes
 
 let passes = 0;
@@ -296,6 +297,36 @@ function run() {
     mock.reset({'class-favored': '', 'class-0-name': 'Wizard', 'class-0-level': 3, 'class-1-name': 'Fighter', 'class-1-level': 1});
     mock.fire('change:class-favored');
     eq(mock.state.writes['xp-penalty'], undefined, 'sem favorecida marcada nao ha calculo');
+  });
+
+  test('psionico: PP total = base + bonus (mod x ML / 2) e restantes', () => {
+    mock.reset({'psionic-pp-base': 2, 'psionic-ml': 5, 'psionic-ability': 'INT-mod', 'INT-mod': 2, 'psionic-pp-spent': 3});
+    PFPsionics.updatePP();
+    eq(mock.state.writes['psionic-pp-bonus'], 5, 'bonus = floor(2 x 5 / 2)');
+    eq(mock.state.writes['psionic-pp-total'], 7, 'total = 2 + 5');
+    eq(mock.state.writes['psionic-pp-remaining'], 4, 'restantes = 7 - 3');
+  });
+
+  test('psionico: PP bonus nunca negativo e usa a habilidade escolhida', () => {
+    mock.reset({'psionic-pp-base': 0, 'psionic-ml': 4, 'psionic-ability': 'WIS-mod', 'WIS-mod': -1, 'INT-mod': 5});
+    PFPsionics.updatePP();
+    eq(mock.state.writes['psionic-pp-bonus'] || 0, 0, 'mod negativo -> 0 (usa WIS, nao INT; sem escrita = 0)');
+    eq(mock.state.writes['psionic-pp-total'] || 0, 0, 'total 0 (sem escrita = 0)');
+  });
+
+  test('psionico: DC da power = 10 + nivel + mod, com macro gerada', () => {
+    mock.reset({
+      'psionic-ability': 'INT-mod', 'INT-mod': 2, 'psionic-class-name': 'Psion',
+      'repeating_powers_abc_': undefined,
+      'repeating_powers_abc_power-level': 3,
+      'repeating_powers_abc_power-name': 'Mind Thrust',
+      'repeating_powers_abc_power-pp-cost': 3,
+      'repeating_powers_abc_power-augment': '',
+      'repeating_powers_abc_power-description': '',
+    });
+    PFPsionics.updatePowerDC('abc');
+    eq(mock.state.writes['repeating_powers_abc_power-dc'], 15, '10 + 3 + 2');
+    eq(/DC=\[\[ 15 \]\]/.test(mock.state.writes['repeating_powers_abc_power-macro']), true, 'macro contem DC 15');
   });
 
   console.log('\n=================================');

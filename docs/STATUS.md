@@ -32,6 +32,7 @@ do Roll20 fica em `repo/`, fora do versionamento).
 | 3q — Spellcasting Ability x Bonus Spells + Compact mode ao abrir | ✅ concluída (55 asserts) | `fase3q-spell-ability-compact.md` |
 | 3r — Ícones de fonte quebrados (escudo em Defenses, coração em Core) | ✅ concluída (55 asserts) | `fase3r-escudo-defenses.md` |
 | 3s — 6 spell classes e Power Points | ✅ concluída (57 asserts) | `fase3s-6-spellclasses-pp.md` |
+| P0–P3 — Limpeza, 3 spell classes, aba Psionic | ✅ concluída | `faseP3-aba-psionic.md` |
 | V1 — Tema visual (tomo escuro e ouro) | ✅ concluída | `faseV1-tema.md` |
 | V2 — Cabeçalho/banner | ✅ concluída | `faseV2-cabecalho.md` |
 | V3 — Templates de rolagem | ✅ concluída | `faseV3-templates.md` |

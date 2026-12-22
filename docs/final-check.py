@@ -98,7 +98,8 @@ def check_refs():
 
 def check_removed():
     js = "\n".join(read(p) for p in SRC.glob("*.js"))
-    for name in ["mythic", "psionic", "sanity", "kineticist", "use_burn", "horror"]:
+    # 'psionic' voltou como feature (aba Psionic propria, PFPsionics.js)
+    for name in ["mythic", "sanity", "kineticist", "use_burn", "horror"]:
         n = len(re.findall(name, js, re.I))
         print(f"[grep js] {name}: {n}")
         if n:

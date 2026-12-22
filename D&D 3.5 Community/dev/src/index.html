@@ -96,6 +96,7 @@
         <input type="checkbox" name="attr_normal_macro_show" value="1" class="all-macro-text-show noshow" role="presentation" checked />
         <input type="checkbox" name="attr_adv_macro_show" value="1" class="advanced-macro-show noshow" role="presentation" checked />
         <input type="checkbox" name="attr_use_spells" value="1" class="show-spell-tab noshow" data-i18n-aria-label="uses-spells-title" role="presentation" />
+        <input type="checkbox" name="attr_use_psionics" value="1" class="show-psionic-tab noshow" data-i18n-aria-label="uses-psionics-title" role="presentation" />
         <div role="contentinfo" aria-label="Buffs and Conditions" data-i18n-aria-label="buffs-conditions-status-section" class="section-status">
             <div class="status-panel" role="status" aria-live="polite" aria-label="Current Conditions" data-i18n-aria-label="current-conditions">
                 <div class="options">
@@ -1036,6 +1037,8 @@
             <label role="menuitem" class="tab tab5" data-i18n-title="skills" data-i18n-aria-label="skills" data-i18n="skills">Skills</label>
             <input type="radio" name="attr_tab" value="7" class="tabinput tab7 spelltab" data-i18n-title="spells" aria-label="Spells" data-i18n-aria-label="spells" />
             <label role="menuitem" class="tab tab7 spelltab" data-i18n-title="spells" data-i18n-aria-label="spells" title="Spells" data-i18n="spells">Spells</label>
+            <input type="radio" name="attr_tab" value="11" class="tabinput tab11 psionictab" data-i18n-title="psionic" aria-label="Psionic" data-i18n-aria-label="psionic" />
+            <label role="menuitem" class="tab tab11 psionictab" data-i18n-title="psionic" data-i18n-aria-label="psionic" title="Psionic" data-i18n="psionic">Psionic</label>
             <input type="radio" name="attr_tab" value="6" class="tabinput tab6" data-i18n-title="equipment" aria-label="Equipment" data-i18n-aria-label="equipment" />
             <label role="menuitem" class="tab tab6" data-i18n-title="equipment" data-i18n-aria-label="equipment" title="Equipment" data-i18n="equipment-abbrv">Equip</label>
             <input type="radio" name="attr_tab" value="8" class="tabinput tab8 narrow-tab npc-only" data-i18n-title="npc" aria-label="NPC" data-i18n-aria-label="npc" />
@@ -8225,6 +8228,77 @@
                     </div>
                 </div>
             </div>
+            <div class="section11 section section-psionic" role="region" aria-label="Psionic" data-i18n-aria-label="psionic">
+                <h1 class="selected-tabtitle" data-i18n="psionic">Psionic</h1>
+                <div class="cheat"></div>
+                <input class="showarrow h2arrow" type="checkbox" name="attr_psionic-manifesting-show" value="1" checked />
+                <h2 class="clickheader showsect"><label data-i18n="manifesting">Manifesting</label></h2>
+                <div class="h2-section nontable psionic-manifesting wide-readonly">
+                    <span class="nontable-name secondary-table-name" data-i18n="manifesting">Manifesting</span>
+                    <label class="small-label2 autoexpand"><input type="text" name="attr_psionic-class-name" data-i18n-placeholder="class-name" /><span data-i18n="class">Class</span></label>
+                    <label class="small-label2 narrow-numbers"><input type="number" name="attr_psionic-ml" value="0" /><span data-i18n="manifester-level-abbrv">ML</span></label>
+                    <label class="small-label2"><select name="attr_psionic-ability" class="select-small"><option value="INT-mod" selected>INT</option><option value="WIS-mod">WIS</option><option value="CHA-mod">CHA</option></select><span data-i18n="ability">Ability</span></label>
+                </div>
+                <div class="h3-section table psionic-pp narrow-numbers">
+                    <span class="table-name" data-i18n="power-points">Power Points</span>
+                    <div class="table-group-head">
+                        <div class="table-row">
+                            <span class="table-header" data-i18n="total">Total</span>
+                            <span class="divider table-header"></span>
+                            <span class="table-header" data-i18n="base">Base</span>
+                            <span class="divider table-header"></span>
+                            <span class="table-header" data-i18n="bonus">Bonus</span>
+                            <span class="divider table-header"></span>
+                            <span class="table-header" data-i18n="spent">Spent</span>
+                            <span class="divider table-header"></span>
+                            <span class="table-header" data-i18n="remaining">Remaining</span>
+                        </div>
+                    </div>
+                    <div class="table-group">
+                        <div class="table-row">
+                            <span class="table-cell"><input title="@{psionic-pp-total}" type="number" name="attr_psionic-pp-total" value="0" class="calc bigger-total" readonly /></span>
+                            <span class="divider">=</span>
+                            <span class="table-cell"><input title="@{psionic-pp-base}" type="number" name="attr_psionic-pp-base" value="0" /></span>
+                            <span class="divider">+</span>
+                            <span class="table-cell"><input title="@{psionic-pp-bonus}" type="number" name="attr_psionic-pp-bonus" value="0" class="calc" readonly /></span>
+                            <span class="divider">-</span>
+                            <span class="table-cell"><input title="@{psionic-pp-spent}" type="number" name="attr_psionic-pp-spent" value="0" /></span>
+                            <span class="divider">=</span>
+                            <span class="table-cell"><input title="@{psionic-pp-remaining}" type="number" name="attr_psionic-pp-remaining" value="0" class="calc bigger-total" readonly /></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cheat"></div>
+                <input class="showarrow h2arrow" type="checkbox" name="attr_powers-show" value="1" checked />
+                <h2 class="clickheader showsect"><label data-i18n="powers">Powers</label></h2>
+                <div class="h2-section repeating-fields">
+                    <span class="nontable-name secondary-table-name" data-i18n="powers">Powers</span>
+                    <fieldset class="repeating_powers">
+                        <div class="nontable-repeating">
+                            <div class="table">
+                                <div class="table-row">
+                                    <span class="table-cell"><button type="roll" name="roll_power" value="@{PC-whisper} @{power-macro}" title="%{selected|power}"></button></span>
+                                    <span class="table-cell left"><input type="text" name="attr_power-name" data-i18n-placeholder="name" /></span>
+                                    <span class="table-cell"><select name="attr_power-level" class="select-small"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select><span class="super" data-i18n="level-abbrv">Lvl</span></span>
+                                    <span class="table-cell narrow-numbers"><input type="number" name="attr_power-pp-cost" value="1" /><span class="super" data-i18n="pp-abbrv">PP</span></span>
+                                    <span class="table-cell narrow-numbers"><input type="number" name="attr_power-used" value="0" /><span class="super" data-i18n="used-abbrv">Used</span></span>
+                                    <span class="table-cell narrow-numbers"><input type="number" name="attr_power-dc" value="0" class="calc" readonly /><span class="super" data-i18n="dc-abbrv">DC</span></span>
+                                </div>
+                                <div class="table-row">
+                                    <span class="table-cell left extra-sect"><textarea class="notes" name="attr_power-augment" data-i18n-placeholder="power-augment-placeholder"></textarea></span>
+                                    <span class="table-cell left"><textarea class="desc" name="attr_power-description" data-i18n-placeholder="description"></textarea></span>
+                                </div>
+                                <div class="table-row extra-sect">
+                                    <span class="table-cell left"><textarea class="macro-text" name="attr_power-macro" title="@{power-macro}"></textarea></span>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <span class="repeating-tooltip add-tooltip" data-i18n="add-new-row">Add a new row.</span>
+                    <span class="repeating-tooltip edit-tooltip" data-i18n="modify-existing-rows">Modify existing rows.</span>
+                    <span class="repeating-tooltip done-tooltip" data-i18n="done-modifying-rows">Done modifying rows.</span>
+                </div>
+            </div>
             <div class="section6 section section-equipment" role="region" aria-label="Equipment" data-i18n-aria-label="equipment">
                 <div class="cheat show-readonly inverse-readonly"></div>
                 <h1 class="selected-tabtitle" data-i18n="equipment">Equipment</h1>
@@ -11683,6 +11757,10 @@
                     <label class="table-cell">
                         <input type="checkbox" class="selectedlabel-check" name="attr_use_spells" value="1" title="@{use_spells}" data-i18n-aria-label="uses-spells-title" />
                         <span data-i18n-title="uses-spells-title" data-i18n="uses-spells">Uses Spells</span>
+                    </label>
+                    <label class="table-cell">
+                        <input type="checkbox" class="selectedlabel-check" name="attr_use_psionics" value="1" title="@{use_psionics}" data-i18n-aria-label="uses-psionics-title" />
+                        <span data-i18n-title="uses-psionics-title" data-i18n="uses-psionics">Uses Psionics</span>
                     </label>
                     <label class="table-cell">
                         <input type="checkbox" class="selectedlabel-check" name="attr_spellclasses_multiclassed" title="True if more than one spellcasting class" value="1" role="presentation">

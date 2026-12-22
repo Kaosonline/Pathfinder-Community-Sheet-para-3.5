@@ -2021,6 +2021,7 @@ also need 1 more level in selector or base css will override border */
 .charsheet .tabs:not(.custbordernav) ~ .tabinput.tab8:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section8,
 .charsheet .tabs:not(.custbordernav) ~ .tabinput.tab9:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section9,
 .charsheet .tabs:not(.custbordernav) ~ .tabinput.tab10:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section10,
+.charsheet .tabs:not(.custbordernav) ~ .tabinput.tab11:not(:checked) ~ .tabinput.tab99:not(:checked) ~ .section11,
 .charsheet .tabs.custbordernav ~ .tabinput.tab0:checked ~ .repeating-fields .custnavsection-new:not(:checked) ~ .custnavsection-0:not(:checked) ~ .custrepeating-border,
 .charsheet .tabs.custbordernav ~ .tabinput.tab1:checked ~ .repeating-fields .custnavsection-new:not(:checked) ~ .custnavsection-1:not(:checked) ~ .custrepeating-border,
 .charsheet .tabs.custbordernav ~ .tabinput.tab2:checked ~ .repeating-fields .custnavsection-new:not(:checked) ~ .custnavsection-2:not(:checked) ~ .custrepeating-border,
@@ -6557,6 +6558,12 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 /* npc / spells overrides all above,no config in readonly if not checked */
 .charsheet .show-spell-tab:not(:checked) ~ .main .spelltab,
 .charsheet .show-spell-tab:not(:checked) ~ .main .section-spells {
+    display: none;
+}
+
+/* aba psionic habilitada na configuracao */
+.charsheet .show-psionic-tab:not(:checked) ~ .main .psionictab,
+.charsheet .show-psionic-tab:not(:checked) ~ .main .section-psionic {
     display: none;
 }
 
