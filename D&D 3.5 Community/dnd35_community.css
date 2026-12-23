@@ -5855,6 +5855,13 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
     display: block;
 }
 
+.charsheet .section-core .col .h2-section.ability-scores,
+.charsheet .section-core .col .h2-section.class-grid,
+.charsheet .section-core .col .h2-section.experience {
+    margin: 0.2rem;
+    width: calc(100% - 0.4rem);
+}
+
 .charsheet .row {
     width: 100%;
     display: block;
@@ -5971,7 +5978,7 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 .charsheet .pf-wrapper.is-readonly .tab99:checked ~ .section > .h2-section.wide-readonly,
 .charsheet .pf-wrapper.is-readonly .tab99:checked ~ .section .h3-section.wide-readonly {
     margin: 0.2rem;
-    width: calc(100% - 4px);
+    width: calc(100% - 0.4rem);
     float: left;
 }
 
@@ -5999,17 +6006,17 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 }
 
 .charsheet .h2-section.core-details {
-    width: calc(100% - 4px);
+    width: calc(100% - 0.4rem);
     height: auto;
     display: block;
     clear: both;
-    margin: 0.4rem 0.2rem 0.2rem 0.2rem;
+    margin: 0.2rem;
 }
 
 .charsheet .pf-wrapper.is-readonly .section .col .h2-section.ability-scores,
 .charsheet .pf-wrapper.is-readonly .tab99:checked ~ .section .col .h2-section.ability-scores {
     margin: 0.2rem;
-    width: calc(50% - 6px);
+    width: calc(50% - 0.4rem);
     float: left;
     min-height: 16.7em;
 }
@@ -6025,7 +6032,7 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 .charsheet .pf-wrapper.is-readonly .tab99:checked ~ .section .col .h2-section.class-grid,
 .charsheet .pf-wrapper.is-readonly .tab99:checked ~ .section .col .h2-section.experience {
     margin: 0.2rem;
-    width: calc(50% - 6px);
+    width: calc(50% - 0.4rem);
 }
 
 .charsheet .pf-wrapper.is-readonly .h2-section.ability-scores {
@@ -6061,10 +6068,10 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 }
 
 .charsheet .pf-wrapper.is-readonly .tab99:checked ~ .section-core .row.row2 {
-    width: 70%;
+    width: 100%;
     display: block;
     float: left;
-    margin-right: .125em;
+    margin-right: 0;
 }
 
 .charsheet .pf-wrapper.is-readonly ~ .section-core .h2-section.hit-points,
@@ -7825,10 +7832,12 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     box-sizing: border-box;
     flex-grow: 0;
     float: left;
-    margin: .1rem .125em;
+    margin: 0.2rem;
     max-width: none;
     min-width: 0;
-    width: calc(33.33% - 4px);
+    width: calc(33.33% - 0.4rem);
+    align-self: flex-start;
+    vertical-align: top;
 }
 
 .charsheet .pf-wrapper.is-readonly .main .section-core .row.row2.flex-col {
