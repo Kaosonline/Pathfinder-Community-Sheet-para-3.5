@@ -4,6 +4,7 @@ import {PFLog, PFConsole} from './PFLog';
 import TAS from './TheAaronSheet.js';
 import * as SWUtils from './SWUtils';
 import PFConst from './PFConst';
+import * as PFUtils from './PFUtils';
 
 /** updatePP - Power Points da aba Psionic.
  * total = base + bonus ; bonus = max(0, floor(mod da habilidade-chave * ML / 2))
@@ -83,10 +84,26 @@ function clampPowerLevel(value) {
  * @param {number} mod modificador da habilidade-chave
  * @param {number} misc ajuste manual da DC
  * @param {number} buff buff da DC
+ * @param {number} dcMod ajuste de DC da propria power
  * @return {number} DC
  */
-function powerSaveDC(level, mod, misc, buff) {
-  return 10 + level + mod + misc + buff;
+function powerSaveDC(level, mod, misc, buff, dcMod) {
+  return 10 + level + mod + misc + buff + (parseInt(dcMod, 10) || 0);
+}
+
+/** powerRangeDistance - distancia do range escolhido para um ML efetivo.
+ * Reusa PFUtils.calculateSpellRanges (respeita use_metrics); tipos nao-distancia -> 0.
+ * @param {string} pick tipo escolhido (close/medium/long/...)
+ * @param {number} ml nivel de manifestador efetivo
+ * @param {number} metrics use_metrics
+ * @return {number} distancia (0 se nao for close/medium/long)
+ */
+function powerRangeDistance(pick, ml, metrics) {
+  if (pick !== 'close' && pick !== 'medium' && pick !== 'long') {
+    return 0;
+  }
+  var ranges = PFUtils.calculateSpellRanges(ml, metrics);
+  return pick === 'close' ? ranges.close : pick === 'medium' ? ranges.medium : ranges.long;
 }
 
 /** updatePowerPen - penetracao de poder com fallback para vazio/NaN.
@@ -224,13 +241,14 @@ export function updateRanges(callback, silently) {
       callback();
     }
   });
-  getAttrs(['psionic-ml', 'psionic-ml-display', 'psionic-close', 'psionic-medium', 'psionic-long'], function (v) {
+  getAttrs(['psionic-ml', 'psionic-ml-display', 'psionic-close', 'psionic-medium', 'psionic-long', 'use_metrics'], function (v) {
     var setter = {};
     try {
       var ml = parseInt(v['psionic-ml'], 10) || 0,
-        close = 25 + Math.floor(ml / 2) * 5,
-        medium = 100 + ml * 10,
-        long = 400 + ml * 40;
+        ranges = PFUtils.calculateSpellRanges(ml, parseInt(v['use_metrics'], 10) || 0),
+        close = ranges.close,
+        medium = ranges.medium,
+        long = ranges.long;
       if (close !== (parseInt(v['psionic-close'], 10) || 0)) {
         setter['psionic-close'] = close;
       }
@@ -271,9 +289,11 @@ export function updatePowerDC(id, callback) {
     [prefix + 'power-level', prefix + 'power-dc', prefix + 'power-name', prefix + 'power-pp-cost',
       prefix + 'power-used', prefix + 'power-augment', prefix + 'power-description', prefix + 'power-macro',
       prefix + 'power-discipline', prefix + 'power-pr', prefix + 'power-save', prefix + 'power-range-pick',
-      prefix + 'power-range', prefix + 'power-targets', prefix + 'power-duration', prefix + 'power-cast-time',
-      prefix + 'power-display',
-      'psionic-ability', 'INT-mod', 'WIS-mod', 'CHA-mod', 'psionic-savedc-misc', 'psionic-savedc-buff'],
+      prefix + 'power-range', prefix + 'power-range-numeric', prefix + 'power-targets', prefix + 'power-duration',
+      prefix + 'power-cast-time', prefix + 'power-display',
+      prefix + 'power-ml-mod', prefix + 'power-dc-mod', prefix + 'power-pen-mod',
+      'psionic-ability', 'INT-mod', 'WIS-mod', 'CHA-mod', 'psionic-savedc-misc', 'psionic-savedc-buff',
+      'psionic-ml', 'use_metrics'],
     function (v) {
       var setter = {};
       try {
@@ -282,7 +302,10 @@ export function updatePowerDC(id, callback) {
           lvl = clampPowerLevel(v[prefix + 'power-level']),
           savedcMisc = parseInt(v['psionic-savedc-misc'], 10) || 0,
           savedcBuff = parseInt(v['psionic-savedc-buff'], 10) || 0,
-          dc = powerSaveDC(lvl, mod, savedcMisc, savedcBuff),
+          dcMod = parseInt(v[prefix + 'power-dc-mod'], 10) || 0,
+          mlMod = parseInt(v[prefix + 'power-ml-mod'], 10) || 0,
+          penMod = parseInt(v[prefix + 'power-pen-mod'], 10) || 0,
+          dc = powerSaveDC(lvl, mod, savedcMisc, savedcBuff, dcMod),
           name = v[prefix + 'power-name'] || '',
           ppCost = v[prefix + 'power-pp-cost'] || 0,
           augment = v[prefix + 'power-augment'] || '',
@@ -293,6 +316,9 @@ export function updatePowerDC(id, callback) {
           save = v[prefix + 'power-save'] || '',
           rangePick = v[prefix + 'power-range-pick'] || '',
           rangeText = v[prefix + 'power-range'] || '',
+          rangeNumeric = powerRangeDistance(rangePick, (parseInt(v['psionic-ml'], 10) || 0) + mlMod,
+            parseInt(v['use_metrics'], 10) || 0),
+          rangeValue = rangeText || (rangeNumeric ? String(rangeNumeric) : (rangePick ? '0' : '')),
           targets = v[prefix + 'power-targets'] || '',
           duration = v[prefix + 'power-duration'] || '',
           castTime = v[prefix + 'power-cast-time'] || '',
@@ -311,8 +337,8 @@ export function updatePowerDC(id, callback) {
             (discipline ? '{{discipline=' + esc(discipline) + '}} ' : '') +
             (pr ? '{{pr=' + esc(pr) + '}} ' : '') +
             (save ? '{{saving_throw=' + esc(save) + '}} ' : '') +
-            (rangeText
-              ? '{{range=' + esc(rangeText) + '}} ' +
+            (rangeValue
+              ? '{{range=' + esc(rangeValue) + '}} ' +
                 (rangePick === 'personal' ? '{{personal=true}} ' : '') +
                 (rangePick === 'touch' ? '{{touch=true}} ' : '') +
                 (rangePick === 'close' ? '{{close=true}} ' : '') +
@@ -326,11 +352,16 @@ export function updatePowerDC(id, callback) {
             (display ? '{{display=' + esc(display) + '}} ' : '') +
             '{{description=**PP Cost:** ' +
             ppCost +
+            (mlMod ? ' | **ML Mod:** ' + (mlMod > 0 ? '+' : '') + mlMod : '') +
+            (penMod ? ' | **Pen Mod:** ' + (penMod > 0 ? '+' : '') + penMod : '') +
             (augment ? ' | **Augment:** ' + SWUtils.escapeForRollTemplate(augment) : '') +
             (description ? ' | ' + SWUtils.escapeForRollTemplate(description) : '') +
             '}}';
         if (dc !== (parseInt(v[prefix + 'power-dc'], 10) || 0)) {
           setter[prefix + 'power-dc'] = dc;
+        }
+        if (rangeNumeric !== (parseInt(v[prefix + 'power-range-numeric'], 10) || 0)) {
+          setter[prefix + 'power-range-numeric'] = rangeNumeric;
         }
         if (macro !== (v[prefix + 'power-macro'] || '')) {
           setter[prefix + 'power-macro'] = macro;
@@ -393,10 +424,13 @@ function registerEventHandlers() {
       TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
       if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
         updatePP();
-        updateRanges();
-        if (/psionic-ability/.test(eventInfo.sourceAttribute)) {
-          updateAllPowers();
-          updatePowersSummary();
+        if (/psionic-ml|psionic-ability/.test(eventInfo.sourceAttribute)) {
+          updateRanges(function () {
+            updateAllPowers();
+            updatePowersSummary();
+          });
+        } else {
+          updateRanges();
         }
       }
     }));
@@ -420,7 +454,12 @@ function registerEventHandlers() {
       updatePowersSummary();
     }
   }));
-  on('change:repeating_powers:power-level change:repeating_powers:power-name change:repeating_powers:power-pp-cost change:repeating_powers:power-augment-cost change:repeating_powers:power-used change:repeating_powers:power-augment change:repeating_powers:power-description',
+  on('change:use_metrics', TAS.callback(function eventMetrics(eventInfo) {
+    if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
+      updateRanges(updateAllPowers);
+    }
+  }));
+  on('change:repeating_powers:power-level change:repeating_powers:power-name change:repeating_powers:power-pp-cost change:repeating_powers:power-augment-cost change:repeating_powers:power-used change:repeating_powers:power-augment change:repeating_powers:power-description change:repeating_powers:power-discipline change:repeating_powers:power-pr change:repeating_powers:power-save change:repeating_powers:power-range-pick change:repeating_powers:power-range change:repeating_powers:power-targets change:repeating_powers:power-duration change:repeating_powers:power-cast-time change:repeating_powers:power-display change:repeating_powers:power-ml-mod change:repeating_powers:power-dc-mod change:repeating_powers:power-pen-mod',
     TAS.callback(function eventUpdatePower(eventInfo) {
       TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
       if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {

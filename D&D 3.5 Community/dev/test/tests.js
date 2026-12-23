@@ -419,6 +419,38 @@ function run() {
     eq(mock.state.writes['psionic-close'], 50, 'ML 10 -> Close 50');
     eq(mock.state.writes['psionic-medium'], 200, 'ML 10 -> Medium 200');
     eq(mock.state.writes['psionic-long'], 800, 'ML 10 -> Long 800');
+    mock.reset({'psionic-ml': 10, 'use_metrics': 1});
+    PFPsionics.updateRanges();
+    eq(mock.state.writes['psionic-close'], 15, '50 ft -> 15 m');
+    eq(mock.state.writes['psionic-medium'], 61, '200 ft -> 61 m');
+    eq(mock.state.writes['psionic-long'], 244, '800 ft -> 244 m');
+  });
+
+  test('psionico: modificadores e range numerico da power', () => {
+    mock.reset({
+      'psionic-ability': 'INT-mod', 'INT-mod': 2, 'psionic-ml': 10,
+      'repeating_powers_abc_power-level': 3, 'repeating_powers_abc_power-name': 'X',
+      'repeating_powers_abc_power-dc-mod': 2, 'repeating_powers_abc_power-ml-mod': 2,
+      'repeating_powers_abc_power-range-pick': 'close',
+    });
+    PFPsionics.updatePowerDC('abc');
+    eq(mock.state.writes['repeating_powers_abc_power-dc'], 17, '10 + 3 + 2 + dc-mod 2');
+    eq(mock.state.writes['repeating_powers_abc_power-range-numeric'], 55, 'ML 10+2 -> Close 55');
+    eq(/{{range=55}} {{close=true}}/.test(mock.state.writes['repeating_powers_abc_power-macro']), true, 'range numerico na macro');
+    eq(/ML Mod:\*\* \+2/.test(mock.state.writes['repeating_powers_abc_power-macro']), true, 'ML mod na descricao');
+  });
+
+  test('psionico: range nao-distancia nao gera distancia', () => {
+    mock.reset({'psionic-ml': 10, 'repeating_powers_abc_power-level': 1, 'repeating_powers_abc_power-name': 'P', 'repeating_powers_abc_power-range-pick': 'personal'});
+    PFPsionics.updatePowerDC('abc');
+    eq(mock.state.writes['repeating_powers_abc_power-range-numeric'], undefined, 'personal -> 0, sem escrita');
+    eq(/{{personal=true}}/.test(mock.state.writes['repeating_powers_abc_power-macro']), true, 'flag personal na macro');
+  });
+
+  test('psionico: range numerico com use_metrics', () => {
+    mock.reset({'psionic-ml': 10, 'use_metrics': 1, 'repeating_powers_abc_power-level': 1, 'repeating_powers_abc_power-name': 'M', 'repeating_powers_abc_power-range-pick': 'medium'});
+    PFPsionics.updatePowerDC('abc');
+    eq(mock.state.writes['repeating_powers_abc_power-range-numeric'], 61, 'Medium 200 ft -> 61 m');
   });
 
   test('psionico: penetracao de poder com fallback para vazio/NaN', () => {
