@@ -336,6 +336,15 @@ function run() {
     mock.state.sections = {};
   });
 
+  test('psionico: resumo por nivel inclui a DC base (helper unico)', () => {
+    mock.state.sections = {powers: ['a']};
+    mock.reset({'repeating_powers_a_power-level': 2, 'psionic-ability': 'INT-mod', 'INT-mod': 2, 'psionic-savedc-misc': 1, 'psionic-savedc-buff': 0});
+    PFPsionics.updatePowersSummary();
+    eq(mock.state.writes['psionic-power-dc-2'], 15, '10 + 2 + 2 + 1');
+    eq(mock.state.writes['psionic-powers-known-2'], 1, '1 power de nivel 2');
+    mock.state.sections = {};
+  });
+
   test('psionico: PP bonus nunca negativo e usa a habilidade escolhida', () => {
     mock.reset({'psionic-pp-base': 0, 'psionic-ml': 4, 'psionic-ability': 'WIS-mod', 'WIS-mod': -1, 'INT-mod': 5});
     PFPsionics.updatePP();

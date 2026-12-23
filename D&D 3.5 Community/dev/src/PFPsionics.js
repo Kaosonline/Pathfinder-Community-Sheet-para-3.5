@@ -77,6 +77,18 @@ function clampPowerLevel(value) {
   return Math.min(9, Math.max(1, lvl));
 }
 
+/** powerSaveDC - DC de uma power: 10 + nivel + mod da habilidade + ajustes.
+ * Unico lugar com a formula; usado pela linha da power e pelo resumo por nivel.
+ * @param {number} level nivel da power (1-9)
+ * @param {number} mod modificador da habilidade-chave
+ * @param {number} misc ajuste manual da DC
+ * @param {number} buff buff da DC
+ * @return {number} DC
+ */
+function powerSaveDC(level, mod, misc, buff) {
+  return 10 + level + mod + misc + buff;
+}
+
 /** updatePowerPen - penetracao de poder com fallback para vazio/NaN.
  * O Power Level Check usa psionic-sp-total (sempre numerico), nunca o campo cru.
  * @param {function} callback when done
@@ -120,16 +132,26 @@ export function updatePowersSummary(callback) {
       return 'repeating_powers_' + SWUtils.getRepeatingIDStr(id) + 'power-level';
     });
     fields = fields.concat(_.map(_.range(1, 10), function (n) { return 'psionic-powers-known-' + n; }));
+    fields = fields.concat(_.map(_.range(1, 10), function (n) { return 'psionic-power-dc-' + n; }));
+    fields = fields.concat(['psionic-ability', 'INT-mod', 'WIS-mod', 'CHA-mod', 'psionic-savedc-misc', 'psionic-savedc-buff']);
     getAttrs(fields, function (v) {
       var counts = _.range(1, 10).map(function () { return 0; }),
+        ability = v['psionic-ability'] || 'INT-mod',
+        mod = parseInt(v[ability], 10) || 0,
+        savedcMisc = parseInt(v['psionic-savedc-misc'], 10) || 0,
+        savedcBuff = parseInt(v['psionic-savedc-buff'], 10) || 0,
         setter = {};
       _.each(ids, function (id) {
         var lvl = clampPowerLevel(v['repeating_powers_' + SWUtils.getRepeatingIDStr(id) + 'power-level']);
         counts[lvl - 1] += 1;
       });
       _.each(_.range(1, 10), function (n) {
+        var dc = powerSaveDC(n, mod, savedcMisc, savedcBuff);
         if (counts[n - 1] !== (parseInt(v['psionic-powers-known-' + n], 10) || 0)) {
           setter['psionic-powers-known-' + n] = counts[n - 1];
+        }
+        if (dc !== (parseInt(v['psionic-power-dc-' + n], 10) || 0)) {
+          setter['psionic-power-dc-' + n] = dc;
         }
       });
       if (_.size(setter) > 0) {
@@ -257,7 +279,7 @@ export function updatePowerDC(id, callback) {
           lvl = clampPowerLevel(v[prefix + 'power-level']),
           savedcMisc = parseInt(v['psionic-savedc-misc'], 10) || 0,
           savedcBuff = parseInt(v['psionic-savedc-buff'], 10) || 0,
-          dc = 10 + lvl + mod + savedcMisc + savedcBuff,
+          dc = powerSaveDC(lvl, mod, savedcMisc, savedcBuff),
           name = v[prefix + 'power-name'] || '',
           ppCost = v[prefix + 'power-pp-cost'] || 0,
           augment = v[prefix + 'power-augment'] || '',
