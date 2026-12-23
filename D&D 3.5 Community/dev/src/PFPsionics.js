@@ -292,6 +292,7 @@ export function updatePowerDC(id, callback) {
       prefix + 'power-range', prefix + 'power-range-numeric', prefix + 'power-targets', prefix + 'power-duration',
       prefix + 'power-cast-time', prefix + 'power-display',
       prefix + 'power-ml-mod', prefix + 'power-dc-mod', prefix + 'power-pen-mod',
+      prefix + 'power-attack-macro', prefix + 'power-damage-macro', prefix + 'power-damage-type',
       'psionic-ability', 'INT-mod', 'WIS-mod', 'CHA-mod', 'psionic-savedc-misc', 'psionic-savedc-buff',
       'psionic-ml', 'use_metrics'],
     function (v) {
@@ -323,6 +324,9 @@ export function updatePowerDC(id, callback) {
           duration = v[prefix + 'power-duration'] || '',
           castTime = v[prefix + 'power-cast-time'] || '',
           display = v[prefix + 'power-display'] || '',
+          attack = v[prefix + 'power-attack-macro'] || '',
+          damage = v[prefix + 'power-damage-macro'] || '',
+          damageType = v[prefix + 'power-damage-type'] || '',
           // mesmo template de rolagem das magias (pf_spell)
           macro =
             '@{PC-whisper} &{template:pf_spell} ' +
@@ -350,6 +354,9 @@ export function updatePowerDC(id, callback) {
             (duration ? '{{duration=' + esc(duration) + '}} ' : '') +
             (castTime ? '{{manifesting_time=' + esc(castTime) + '}} ' : '') +
             (display ? '{{display=' + esc(display) + '}} ' : '') +
+            (attack ? '{{attack=' + esc(attack) + '}} ' : '') +
+            (damage ? '{{damage=' + esc(damage) + '}} ' : '') +
+            (damageType ? '{{type=' + esc(damageType) + '}} ' : '') +
             '{{description=**PP Cost:** ' +
             ppCost +
             (mlMod ? ' | **ML Mod:** ' + (mlMod > 0 ? '+' : '') + mlMod : '') +
@@ -459,7 +466,7 @@ function registerEventHandlers() {
       updateRanges(updateAllPowers);
     }
   }));
-  on('change:repeating_powers:power-level change:repeating_powers:power-name change:repeating_powers:power-pp-cost change:repeating_powers:power-augment-cost change:repeating_powers:power-used change:repeating_powers:power-augment change:repeating_powers:power-description change:repeating_powers:power-discipline change:repeating_powers:power-pr change:repeating_powers:power-save change:repeating_powers:power-range-pick change:repeating_powers:power-range change:repeating_powers:power-targets change:repeating_powers:power-duration change:repeating_powers:power-cast-time change:repeating_powers:power-display change:repeating_powers:power-ml-mod change:repeating_powers:power-dc-mod change:repeating_powers:power-pen-mod',
+  on('change:repeating_powers:power-level change:repeating_powers:power-name change:repeating_powers:power-pp-cost change:repeating_powers:power-augment-cost change:repeating_powers:power-used change:repeating_powers:power-augment change:repeating_powers:power-description change:repeating_powers:power-discipline change:repeating_powers:power-pr change:repeating_powers:power-save change:repeating_powers:power-range-pick change:repeating_powers:power-range change:repeating_powers:power-targets change:repeating_powers:power-duration change:repeating_powers:power-cast-time change:repeating_powers:power-display change:repeating_powers:power-ml-mod change:repeating_powers:power-dc-mod change:repeating_powers:power-pen-mod change:repeating_powers:power-attack-macro change:repeating_powers:power-damage-macro change:repeating_powers:power-damage-type',
     TAS.callback(function eventUpdatePower(eventInfo) {
       TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
       if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {

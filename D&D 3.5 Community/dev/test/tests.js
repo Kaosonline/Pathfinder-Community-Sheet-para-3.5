@@ -453,6 +453,31 @@ function run() {
     eq(mock.state.writes['repeating_powers_abc_power-range-numeric'], 61, 'Medium 200 ft -> 61 m');
   });
 
+  test('psionico: ataque/dano da power entram na macro sem tocar em DC', () => {
+    mock.reset({
+      'psionic-ability': 'INT-mod', 'INT-mod': 2,
+      'repeating_powers_abc_power-level': 2, 'repeating_powers_abc_power-name': 'Energy Ray',
+      'repeating_powers_abc_power-attack-macro': '[[1d20+5]]',
+      'repeating_powers_abc_power-damage-macro': '[[1d6+2]]',
+      'repeating_powers_abc_power-damage-type': 'fire',
+    });
+    PFPsionics.updatePowerDC('abc');
+    const m = mock.state.writes['repeating_powers_abc_power-macro'];
+    eq(m.indexOf('{{attack=[[1d20+5]]}}') >= 0, true, 'attack na macro');
+    eq(m.indexOf('{{damage=[[1d6+2]]}}') >= 0, true, 'damage na macro');
+    eq(m.indexOf('{{type=fire}}') >= 0, true, 'tipo de dano na macro');
+    eq(mock.state.writes['repeating_powers_abc_power-dc'], 14, 'DC inalterada (10+2+2)');
+  });
+
+  test('psionico: power sem dano nao emite linhas de ataque/dano', () => {
+    mock.reset({'psionic-ability': 'INT-mod', 'INT-mod': 0, 'repeating_powers_abc_power-level': 1, 'repeating_powers_abc_power-name': 'Detect Psionics'});
+    PFPsionics.updatePowerDC('abc');
+    const m = mock.state.writes['repeating_powers_abc_power-macro'];
+    eq(m.indexOf('{{attack=') === -1, true, 'sem attack');
+    eq(m.indexOf('{{damage=') === -1, true, 'sem damage');
+    eq(m.indexOf('{{type=') === -1, true, 'sem type');
+  });
+
   test('psionico: penetracao de poder com fallback para vazio/NaN', () => {
     mock.reset({'psionic-sp-misc': '', 'psionic-sp-total': 5});
     PFPsionics.updatePowerPen();
