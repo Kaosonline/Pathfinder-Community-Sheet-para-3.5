@@ -7361,7 +7361,7 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 
 .charsheet .section-psionic .psionic-top > .psionic-col {
     flex: 1 1 0;
-    min-width: 280px;
+    min-width: 250px;
 }
 
 .charsheet .section-psionic .psionic-top .h2-section,
