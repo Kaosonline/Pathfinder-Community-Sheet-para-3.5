@@ -7972,3 +7972,43 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 .charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table {
     width: 100%;
 }
+
+/* ===== padronizacao: raio unico de 8px nos cards/paineis ===== */
+.charsheet .pf-wrapper,
+.charsheet .section-config,
+.charsheet .section-npc.npc-only,
+.charsheet .dnd-banner,
+.charsheet .announcements,
+.charsheet .monster-statblock-import,
+.charsheet .options,
+.charsheet .buffs,
+.charsheet .conditions,
+.charsheet .footer,
+.charsheet .linked-custom,
+.charsheet .linked-custom-wideinputs,
+.charsheet .h2-section.dual-wield-sect.wide-readonly,
+.charsheet .pf-wrapper.is-readonly .main .h2-section:not(.noborder-readonly),
+.charsheet .pf-wrapper.is-readonly .main .h3-section:not(.noborder-readonly),
+.charsheet .repcontainer .repitem,
+.charsheet .repeating-sect .repitem,
+.charsheet .hiderepborder .repcontainer .repitem .custrepeating-border {
+    border-radius: 8px;
+}
+
+/* cantos superiores espelhados nos headers full-bleed dentro dos cards */
+.charsheet .section-npc.npc-only .table.npc-header {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.charsheet .h2-section .table-name,
+.charsheet .h3-section .table-name {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+/* templates de rolagem no chat */
+.sheet-roll-table,
+.sheet-rounded {
+    border-radius: 8px;
+}
