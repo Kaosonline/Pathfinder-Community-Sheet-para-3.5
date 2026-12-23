@@ -8196,3 +8196,48 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     margin: 0;
     vertical-align: middle;
 }
+
+/* filtro de nivel das powers (nav propria; nao usa .tab do menu principal) */
+.charsheet .section-psionic .powersnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin: 0.2rem 0;
+}
+
+.charsheet .section-psionic .powersnav input.powerstab {
+    display: none;
+}
+
+.charsheet .section-psionic .powersnav label.powerstab {
+    background-color: #ead9ab;
+    border: 1px solid #3c2a1a;
+    border-radius: 4px;
+    color: #3c2a1a;
+    cursor: pointer;
+    flex: 1 1 auto;
+    font-size: 1.1rem;
+    line-height: 1.6em;
+    text-align: center;
+}
+
+.charsheet .section-psionic .powersnav input.powerstab:checked + label.powerstab {
+    background-color: #3c2a1a;
+    color: #ead9ab;
+}
+
+/* filtra a lista: 1-9 esconde tudo e reexibe o nivel escolhido; All mostra tudo
+   (o repitem do Roll20 envolve o fieldset .repeating_powers) */
+.charsheet .section-psionic:has(.powersnav input.powerstab:not([value="99"]):checked) .repitem:has(> fieldset.repeating_powers) {
+    display: none;
+}
+
+.charsheet .section-psionic:has(.powersnav input[value="1"]:checked) .repitem:has(> fieldset.repeating_powers):has(select[name="attr_power-level"] option[value="1"]:checked) { display: block; }
+.charsheet .section-psionic:has(.powersnav input[value="2"]:checked) .repitem:has(> fieldset.repeating_powers):has(select[name="attr_power-level"] option[value="2"]:checked) { display: block; }
+.charsheet .section-psionic:has(.powersnav input[value="3"]:checked) .repitem:has(> fieldset.repeating_powers):has(select[name="attr_power-level"] option[value="3"]:checked) { display: block; }
+.charsheet .section-psionic:has(.powersnav input[value="4"]:checked) .repitem:has(> fieldset.repeating_powers):has(select[name="attr_power-level"] option[value="4"]:checked) { display: block; }
+.charsheet .section-psionic:has(.powersnav input[value="5"]:checked) .repitem:has(> fieldset.repeating_powers):has(select[name="attr_power-level"] option[value="5"]:checked) { display: block; }
+.charsheet .section-psionic:has(.powersnav input[value="6"]:checked) .repitem:has(> fieldset.repeating_powers):has(select[name="attr_power-level"] option[value="6"]:checked) { display: block; }
+.charsheet .section-psionic:has(.powersnav input[value="7"]:checked) .repitem:has(> fieldset.repeating_powers):has(select[name="attr_power-level"] option[value="7"]:checked) { display: block; }
+.charsheet .section-psionic:has(.powersnav input[value="8"]:checked) .repitem:has(> fieldset.repeating_powers):has(select[name="attr_power-level"] option[value="8"]:checked) { display: block; }
+.charsheet .section-psionic:has(.powersnav input[value="9"]:checked) .repitem:has(> fieldset.repeating_powers):has(select[name="attr_power-level"] option[value="9"]:checked) { display: block; }
