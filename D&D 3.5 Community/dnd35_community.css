@@ -8241,3 +8241,8 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 .charsheet .section-psionic:has(.powersnav input[value="7"]:checked) .repitem:has(> fieldset.repeating_powers):has(select[name="attr_power-level"] option[value="7"]:checked) { display: block; }
 .charsheet .section-psionic:has(.powersnav input[value="8"]:checked) .repitem:has(> fieldset.repeating_powers):has(select[name="attr_power-level"] option[value="8"]:checked) { display: block; }
 .charsheet .section-psionic:has(.powersnav input[value="9"]:checked) .repitem:has(> fieldset.repeating_powers):has(select[name="attr_power-level"] option[value="9"]:checked) { display: block; }
+
+/* notas da manifestacao: 3 colunas como as notas das magias */
+.charsheet .section-psionic .psionic-notes .notes-cell {
+    width: 33.33%;
+}
