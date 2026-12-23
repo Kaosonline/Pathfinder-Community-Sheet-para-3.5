@@ -8166,6 +8166,13 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     width: calc(50% - 10px);
 }
 
+/* Set Conditions: Show All realmente alterna as condicoes extras
+   (o seletor antigo label:has(...) ~ .extra-sect exigia o label como irmao,
+   mas ele fica aninhado no header) */
+.charsheet .conditions:has(.extra-show:not(:checked)) .extra-sect {
+    display: none;
+}
+
 /* Set Conditions: Show no header sem posicionamento absoluto e estados visuais */
 .charsheet .conditions > .nontable-name label:has(.selectedlabel-check + span:not(.offCase)) {
     color: inherit;
