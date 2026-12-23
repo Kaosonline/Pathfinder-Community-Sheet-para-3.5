@@ -7973,8 +7973,10 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     width: 100%;
 }
 
-/* ===== padronizacao: raio unico de 8px nos cards/paineis ===== */
+/* ===== padronizacao: raio unico de 6px nos containers principais ===== */
 .charsheet .pf-wrapper,
+.charsheet .h2-section,
+.charsheet .h3-section,
 .charsheet .section-config,
 .charsheet .section-npc.npc-only,
 .charsheet .dnd-banner,
@@ -7992,23 +7994,41 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 .charsheet .repcontainer .repitem,
 .charsheet .repeating-sect .repitem,
 .charsheet .hiderepborder .repcontainer .repitem .custrepeating-border {
-    border-radius: 8px;
+    border-radius: 6px;
 }
 
 /* cantos superiores espelhados nos headers full-bleed dentro dos cards */
 .charsheet .section-npc.npc-only .table.npc-header {
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
 }
 
 .charsheet .h2-section .table-name,
 .charsheet .h3-section .table-name {
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
 }
 
 /* templates de rolagem no chat */
 .sheet-roll-table,
 .sheet-rounded {
-    border-radius: 8px;
+    border-radius: 6px;
+}
+
+/* clip apenas nos paineis simples, sem popups nem textarea (XP e Classes/Levels) */
+.charsheet .h2-section.experience,
+.charsheet .h2-section.class-grid {
+    overflow: hidden;
+}
+
+/* inputs/selects: raio anterior de 4px */
+.charsheet input[type="text"],
+.charsheet input[type="number"],
+.charsheet select {
+    border-radius: 4px;
+}
+
+/* Nonlethal Damage: respiro superior igual aos headers vizinhos */
+.charsheet .hit-points .table-header[data-i18n="nonlethal-damage"] {
+    padding-top: 1.8rem;
 }
