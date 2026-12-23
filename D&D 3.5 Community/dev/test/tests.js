@@ -367,6 +367,21 @@ function run() {
     eq(mock.state.writes['psionic-long'], 800, 'ML 10 -> Long 800');
   });
 
+  test('psionico: penetracao de poder com fallback para vazio/NaN', () => {
+    mock.reset({'psionic-sp-misc': '', 'psionic-sp-total': 5});
+    PFPsionics.updatePowerPen();
+    eq(mock.state.writes['psionic-sp-total'], 0, 'vazio -> 0');
+    mock.reset({'psionic-sp-misc': 'abc', 'psionic-sp-total': 5});
+    PFPsionics.updatePowerPen();
+    eq(mock.state.writes['psionic-sp-total'], 0, 'NaN -> 0');
+    mock.reset({'psionic-sp-misc': '3', 'psionic-sp-total': 0});
+    PFPsionics.updatePowerPen();
+    eq(mock.state.writes['psionic-sp-total'], 3, '3 -> 3');
+    mock.reset({'psionic-sp-misc': '3', 'psionic-sp-total': 3});
+    PFPsionics.updatePowerPen();
+    eq(mock.state.writes['psionic-sp-total'], undefined, 'sem escrita quando igual');
+  });
+
   console.log('\n=================================');
   console.log(`${passes} ok, ${failures} falha(s)`);
   if (failures) {

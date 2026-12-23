@@ -77,6 +77,35 @@ function clampPowerLevel(value) {
   return Math.min(9, Math.max(1, lvl));
 }
 
+/** updatePowerPen - penetracao de poder com fallback para vazio/NaN.
+ * O Power Level Check usa psionic-sp-total (sempre numerico), nunca o campo cru.
+ * @param {function} callback when done
+ */
+export function updatePowerPen(callback) {
+  var done = _.once(function () {
+    if (typeof callback === 'function') {
+      callback();
+    }
+  });
+  getAttrs(['psionic-sp-misc', 'psionic-sp-total'], function (v) {
+    var setter = {};
+    try {
+      var pen = parseInt(v['psionic-sp-misc'], 10) || 0;
+      if (pen !== (parseInt(v['psionic-sp-total'], 10) || 0)) {
+        setter['psionic-sp-total'] = pen;
+      }
+    } catch (err) {
+      TAS.error('PFPsionics.updatePowerPen', err);
+    } finally {
+      if (_.size(setter) > 0) {
+        SWUtils.setWrapper(setter, PFConst.silentParams, done);
+      } else {
+        done();
+      }
+    }
+  });
+}
+
 /** updatePowersSummary - conta powers conhecidas por nivel (1-9).
  * @param {function} callback when done
  */
@@ -295,9 +324,11 @@ export var recalculate = TAS.callback(function PFPsionicsRecalculate(callback, s
   });
   updatePP(function () {
     updateRanges(function () {
-      updatePowersSummary(function () {
-        updateAllPowers(function () {
-          updateAllPsiLike(done);
+      updatePowerPen(function () {
+        updatePowersSummary(function () {
+          updateAllPowers(function () {
+            updateAllPsiLike(done);
+          });
         });
       });
     }, silently);
@@ -318,6 +349,12 @@ function registerEventHandlers() {
       TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
       updatePP();
       updateAllPowers();
+    }
+  }));
+  on('change:psionic-sp-misc', TAS.callback(function eventUpdatePowerPen(eventInfo) {
+    if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
+      TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
+      updatePowerPen();
     }
   }));
   on('change:psionic-savedc-misc change:psionic-savedc-buff', TAS.callback(function eventUpdatePowerDCAdjust(eventInfo) {

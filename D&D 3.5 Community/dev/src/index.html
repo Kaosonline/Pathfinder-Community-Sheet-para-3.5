@@ -8252,7 +8252,7 @@
                             </div>
                             <div class="table-group">
                                 <div class="table-row">
-                                    <span class="table-cell" style="width:50%;"><button class="spellcaster-button" type="roll" name="roll_Power-Level-Check" title="%{selected|Power-Level-Check}" value="@{PC-whisper} &amp;{template:pf_generic} {{name=Power Level Check}} {{check=[[ 1d20 + [[ @{psionic-ml} ]] ]]}}"></button></span>
+                                    <span class="table-cell" style="width:50%;"><button class="spellcaster-button" type="roll" name="roll_Power-Level-Check" title="%{selected|Power-Level-Check}" value="@{PC-whisper} &amp;{template:pf_generic} {{name=Power Level Check}} {{check=[[ 1d20 + [[ @{psionic-ml} + @{psionic-sp-total} ]] ]]}}"></button></span>
                                     <span class="table-cell" style="width:50%;"><input type="number" name="attr_psionic-ml-display" value="0" class="calc" readonly /></span>
                                 </div>
                             </div>
@@ -8291,7 +8291,10 @@
                                 <div class="table-row">
                                     <span class="table-cell" style="width:33.33%;"><input type="number" name="attr_psionic-savedc-misc" value="0" /></span>
                                     <span class="table-cell" style="width:33.33%;"><input type="number" name="attr_psionic-savedc-buff" value="0" /></span>
-                                    <span class="table-cell" style="width:33.33%;"><input type="number" name="attr_psionic-sp-misc" value="0" /></span>
+                                    <span class="table-cell" style="width:33.33%;">
+                                        <input type="number" name="attr_psionic-sp-misc" value="0" title="@{psionic-sp-misc} (somado no Power Level Check)" />
+                                        <input type="hidden" name="attr_psionic-sp-total" value="0" />
+                                    </span>
                                 </div>
                             </div>
                         </div>
