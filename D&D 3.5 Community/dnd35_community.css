@@ -7840,14 +7840,31 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     min-height: 0;
 }
 
-/* iniciativa compacta em grade para caber nos 3 quadrados */
-.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table span.table-cell {
+/* iniciativa compacta em 3 linhas:
+   1) INIT, Ability, Total  2) Misc, Cond, Buff  3) Notes, Info, Include notes */
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative > .table.narrow-numbers-readonly {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .init-group,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .init-group > .table,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .init-group > .table-group,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table.narrow-numbers-readonly > .table,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table.narrow-numbers-readonly .table-row {
+    display: contents;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table.narrow-numbers-readonly .table-cell {
+    flex: 1 1 30%;
     max-height: none;
+    min-width: 0;
     padding: .1rem .15rem;
 }
 
-.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table span.table-cell input,
-.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table span.table-cell select {
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table.narrow-numbers-readonly .table-cell input,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table.narrow-numbers-readonly .table-cell select {
     box-sizing: border-box;
     max-width: none;
     min-width: 0;
@@ -7859,20 +7876,68 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     line-height: 1;
 }
 
-.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-row {
-    align-items: flex-start;
-    display: flex;
-    flex-wrap: wrap;
-}
-
-.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-row > * {
-    flex: 1 1 30%;
-    min-width: 0;
-}
-
-.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-row > .divider,
-.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-row > .table-rightcell {
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table.narrow-numbers-readonly .divider,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table.narrow-numbers-readonly .table-rightcell {
     display: none;
+}
+
+/* ordem das 3 linhas */
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-cell:has(> button[name="roll_Roll-for-initiative"]) {
+    order: 1;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-cell:has(> select[name="attr_init-ability"]) {
+    order: 2;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-cell:has(> input[name="attr_init"]) {
+    order: 3;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .show-readonly.inverse-readonly {
+    order: 4;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-cell:has(> input[name="attr_init_mods"]) {
+    order: 5;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-cell:has(> input[name="attr_allbuffs_initiative"]) {
+    order: 6;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative input[name="attr_notes-show"] {
+    flex: 0 0 2em !important;
+    order: 7;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .init-notes-showlabel {
+    flex: 1 1 40%;
+    order: 8;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-cell:has(> button[name="roll_init-speed-info"]) {
+    flex: 0 0 auto;
+    order: 9;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-cell:has(> input[name="attr_toggle_init_notes"]) {
+    flex: 0 0 2em !important;
+    order: 10;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-cell:has(> input[name="attr_toggle_init_notes"]) b,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .table-cell:has(> input[name="attr_toggle_init_notes"]) br {
+    display: none;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .sect.expand .init-notes-show {
+    margin-right: 0;
+    width: auto;
+}
+
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .sect.expand .init-notes-showlabel {
+    width: auto;
 }
 
 .charsheet .pf-wrapper.is-readonly .main .section-core .row.row2.flex-col > .flex-row {
