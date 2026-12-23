@@ -364,6 +364,10 @@ function registerEventHandlers() {
       if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
         updatePP();
         updateRanges();
+        if (/psionic-ability/.test(eventInfo.sourceAttribute)) {
+          updateAllPowers();
+          updatePowersSummary();
+        }
       }
     }));
   on('change:INT-mod change:WIS-mod change:CHA-mod', TAS.callback(function eventUpdatePPAbility(eventInfo) {
@@ -371,6 +375,7 @@ function registerEventHandlers() {
       TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
       updatePP();
       updateAllPowers();
+      updatePowersSummary();
     }
   }));
   on('change:psionic-sp-misc', TAS.callback(function eventUpdatePowerPen(eventInfo) {
@@ -382,6 +387,7 @@ function registerEventHandlers() {
   on('change:psionic-savedc-misc change:psionic-savedc-buff', TAS.callback(function eventUpdatePowerDCAdjust(eventInfo) {
     if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {
       updateAllPowers();
+      updatePowersSummary();
     }
   }));
   on('change:repeating_powers:power-level change:repeating_powers:power-name change:repeating_powers:power-pp-cost change:repeating_powers:power-augment-cost change:repeating_powers:power-used change:repeating_powers:power-augment change:repeating_powers:power-description',

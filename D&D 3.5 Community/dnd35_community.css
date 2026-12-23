@@ -8217,13 +8217,27 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     cursor: pointer;
     flex: 1 1 auto;
     font-size: 1.1rem;
-    line-height: 1.6em;
+    line-height: 1.4em;
     text-align: center;
 }
 
+/* ativo no mesmo esquema da aba ativa de Spells (dourado, texto escuro, negrito) */
 .charsheet .section-psionic .powersnav input.powerstab:checked + label.powerstab {
-    background-color: #3c2a1a;
-    color: #ead9ab;
+    background-color: #c9a227;
+    border-color: #2a1d11;
+    box-shadow: -2px 1px 2px #000;
+    color: #2a1d11;
+    font-weight: bold;
+    outline: 1px solid #2a1d11;
+}
+
+/* ritmo vertical entre resumo, notas e psi-like */
+.charsheet .section-psionic h2.clickheader {
+    margin-bottom: .1rem;
+}
+
+.charsheet .section-psionic .psionic-notes {
+    margin-top: .2rem;
 }
 
 /* filtra a lista: 1-9 esconde tudo e reexibe o nivel escolhido; All mostra tudo

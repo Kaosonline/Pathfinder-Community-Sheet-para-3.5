@@ -345,6 +345,14 @@ function run() {
     mock.state.sections = {};
   });
 
+  test('psionico: mudanca de INT-mod atualiza a DC do resumo', () => {
+    mock.state.sections = {powers: ['a']};
+    mock.reset({'repeating_powers_a_power-level': 1, 'psionic-ability': 'INT-mod', 'INT-mod': 0});
+    mock.fire('change:INT-mod', 'sheetworker');
+    eq(mock.state.writes['psionic-power-dc-1'], 11, '10 + 1 + 0 apos mudanca de INT-mod');
+    mock.state.sections = {};
+  });
+
   test('psionico: PP bonus nunca negativo e usa a habilidade escolhida', () => {
     mock.reset({'psionic-pp-base': 0, 'psionic-ml': 4, 'psionic-ability': 'WIS-mod', 'WIS-mod': -1, 'INT-mod': 5});
     PFPsionics.updatePP();
