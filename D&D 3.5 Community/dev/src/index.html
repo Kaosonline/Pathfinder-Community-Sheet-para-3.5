@@ -8338,6 +8338,46 @@
                             <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-augment-cost" value="0" /><span data-i18n="augment-abbrv">Aug</span></label>
                             <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-used" value="0" /><span data-i18n="used-abbrv">Used</span></label>
                             <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-dc" value="0" class="calc" readonly /><span data-i18n="dc-abbrv">DC</span></label>
+                            <div class="sect hide-readonly power-catalog">
+                                <label class="small-label2 entry-short">
+                                    <select name="attr_power-discipline" class="select-small">
+                                        <option value="" data-i18n="select-one-default" selected>&#8226;Select One</option>
+                                        <option value="Clairsentience">Clairsentience</option>
+                                        <option value="Metacreativity">Metacreativity</option>
+                                        <option value="Psychokinesis">Psychokinesis</option>
+                                        <option value="Psychometabolism">Psychometabolism</option>
+                                        <option value="Psychoportation">Psychoportation</option>
+                                        <option value="Telepathy">Telepathy</option>
+                                    </select>
+                                    <span data-i18n="discipline">Discipline</span>
+                                </label>
+                                <label class="small-label2 entry-vshort">
+                                    <select name="attr_power-pr" class="select-small">
+                                        <option value="" selected></option>
+                                        <option value="Yes" data-i18n="yes">Yes</option>
+                                        <option value="No" data-i18n="no">No</option>
+                                    </select>
+                                    <span data-i18n="power-resistance-abbrv">PR</span>
+                                </label>
+                                <label class="small-label2 entry-short"><input type="text" name="attr_power-save" data-i18n-placeholder="saving-throw" /><span data-i18n="save">Save</span></label>
+                                <label class="small-label2 entry-short">
+                                    <select name="attr_power-range-pick" class="select-small">
+                                        <option value="" data-i18n="select-one-default" selected>&#8226;Select One</option>
+                                        <option value="personal" data-i18n="personal">Personal</option>
+                                        <option value="touch" data-i18n="touch">Touch</option>
+                                        <option value="close" data-i18n="close">Close</option>
+                                        <option value="medium" data-i18n="medium">Medium</option>
+                                        <option value="long" data-i18n="long">Long</option>
+                                        <option value="see-text" data-i18n="see-text">See text</option>
+                                    </select>
+                                    <span data-i18n="range">Range</span>
+                                </label>
+                                <label class="small-label2 entry-short"><input type="text" name="attr_power-range" data-i18n-placeholder="range" /><span data-i18n="range">Range</span></label>
+                                <label class="small-label2 entry-short"><input type="text" name="attr_power-targets" data-i18n-placeholder="effects-target" /><span data-i18n="effects-target">Target/Area</span></label>
+                                <label class="small-label2 entry-short"><input type="text" name="attr_power-duration" data-i18n-placeholder="duration" /><span data-i18n="duration">Duration</span></label>
+                                <label class="small-label2 entry-short"><input type="text" name="attr_power-cast-time" data-i18n-placeholder="manifesting-time" /><span data-i18n="manifesting-time">Manifesting Time</span></label>
+                                <label class="small-label2 entry-short"><input type="text" name="attr_power-display" data-i18n-placeholder="display" /><span data-i18n="display">Display</span></label>
+                            </div>
                             <details class="extra-sect">
                                 <summary class="hide-readonly" data-i18n="description">Description</summary>
                                 <textarea class="desc" name="attr_power-description" data-i18n-placeholder="description"></textarea>
@@ -12264,16 +12304,31 @@
                                 <div class="sheet-roll-cell">**<span data-i18n="school">School</span>:** {{school}}</div>
                             </div>
                         {{/school}}
+                        {{#discipline}}
+                            <div class="sheet-roll-row">
+                                <div class="sheet-roll-cell">**<span data-i18n="discipline">Discipline</span>:** {{discipline}}</div>
+                            </div>
+                        {{/discipline}}
                         {{#casting_time}}
                             <div class="sheet-roll-row">
                                 <div class="sheet-roll-cell">**<span data-i18n="casting-time">Casting Time</span>:** {{casting_time}}</div>
                             </div>
                         {{/casting_time}}
+                        {{#manifesting_time}}
+                            <div class="sheet-roll-row">
+                                <div class="sheet-roll-cell">**<span data-i18n="manifesting-time">Manifesting Time</span>:** {{manifesting_time}}</div>
+                            </div>
+                        {{/manifesting_time}}
                         {{#components}}
                             <div class="sheet-roll-row">
                                 <div class="sheet-roll-cell">**<span data-i18n="spell-components">Components</span>:** {{components}}</div>
                             </div>
                         {{/components}}
+                        {{#display}}
+                            <div class="sheet-roll-row">
+                                <div class="sheet-roll-cell">**<span data-i18n="display">Display</span>:** {{display}}</div>
+                            </div>
+                        {{/display}}
                         {{#range}}
                             <div class="sheet-roll-row">
                                 <div class="sheet-roll-cell">
@@ -12305,6 +12360,11 @@
                                 <div class="sheet-roll-cell">**<span data-i18n="spell-resistance">Spell Resistance</span>:** {{sr}}</div>
                             </div>
                         {{/sr}}
+                        {{#pr}}
+                            <div class="sheet-roll-row">
+                                <div class="sheet-roll-cell">**<span data-i18n="power-resistance-abbrv">PR</span>:** {{pr}}</div>
+                            </div>
+                        {{/pr}}
                     </div>
                     <div class="sheet-roll-table-inner">
                         <div class="sheet-roll-group2">

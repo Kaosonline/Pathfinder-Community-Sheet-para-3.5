@@ -376,6 +376,43 @@ function run() {
     eq(/\{\{dc=15\}\}/.test(mock.state.writes['repeating_powers_abc_power-macro']), true, 'macro contem DC 15');
   });
 
+  test('psionico: macro da power inclui os campos de catalogo', () => {
+    mock.reset({
+      'psionic-ability': 'INT-mod', 'INT-mod': 2, 'psionic-class-name': 'Psion',
+      'repeating_powers_abc_power-level': 2,
+      'repeating_powers_abc_power-name': 'Mind Thrust',
+      'repeating_powers_abc_power-discipline': 'Telepathy',
+      'repeating_powers_abc_power-pr': 'Yes',
+      'repeating_powers_abc_power-save': 'Will half',
+      'repeating_powers_abc_power-range-pick': 'close',
+      'repeating_powers_abc_power-range': '35 ft.',
+      'repeating_powers_abc_power-targets': 'One creature',
+      'repeating_powers_abc_power-duration': 'Instantaneous',
+      'repeating_powers_abc_power-cast-time': '1 standard action',
+      'repeating_powers_abc_power-display': 'Mental',
+    });
+    PFPsionics.updatePowerDC('abc');
+    const m = mock.state.writes['repeating_powers_abc_power-macro'];
+    eq(/{{discipline=Telepathy}}/.test(m), true, 'discipline na macro');
+    eq(/{{pr=Yes}}/.test(m), true, 'PR na macro');
+    eq(/{{saving_throw=Will half}}/.test(m), true, 'save na macro');
+    eq(/{{range=35 ft\.}} {{close=true}}/.test(m), true, 'range + flag close');
+    eq(/{{targets=One creature}}/.test(m), true, 'targets na macro');
+    eq(/{{duration=Instantaneous}}/.test(m), true, 'duration na macro');
+    eq(/{{manifesting_time=1 standard action}}/.test(m), true, 'manifesting time na macro');
+    eq(/{{display=Mental}}/.test(m), true, 'display na macro');
+  });
+
+  test('psionico: campos de catalogo vazios nao geram linhas quebradas', () => {
+    mock.reset({'psionic-ability': 'INT-mod', 'INT-mod': 0, 'repeating_powers_abc_power-level': 1, 'repeating_powers_abc_power-name': 'Empty'});
+    PFPsionics.updatePowerDC('abc');
+    const m = mock.state.writes['repeating_powers_abc_power-macro'];
+    eq(/{{discipline=/.test(m), false, 'sem discipline vazia');
+    eq(/{{pr=/.test(m), false, 'sem PR vazia');
+    eq(/{{range=/.test(m), false, 'sem range vazio');
+    eq(/{{saving_throw=/.test(m), false, 'sem save vazio');
+  });
+
   test('psionico: ranges = Close 25+5/2 niveis, Medium 100+10/nivel, Long 400+40/nivel', () => {
     mock.reset({'psionic-ml': 10});
     PFPsionics.updateRanges();

@@ -270,6 +270,9 @@ export function updatePowerDC(id, callback) {
   getAttrs(
     [prefix + 'power-level', prefix + 'power-dc', prefix + 'power-name', prefix + 'power-pp-cost',
       prefix + 'power-used', prefix + 'power-augment', prefix + 'power-description', prefix + 'power-macro',
+      prefix + 'power-discipline', prefix + 'power-pr', prefix + 'power-save', prefix + 'power-range-pick',
+      prefix + 'power-range', prefix + 'power-targets', prefix + 'power-duration', prefix + 'power-cast-time',
+      prefix + 'power-display',
       'psionic-ability', 'INT-mod', 'WIS-mod', 'CHA-mod', 'psionic-savedc-misc', 'psionic-savedc-buff'],
     function (v) {
       var setter = {};
@@ -284,6 +287,16 @@ export function updatePowerDC(id, callback) {
           ppCost = v[prefix + 'power-pp-cost'] || 0,
           augment = v[prefix + 'power-augment'] || '',
           description = v[prefix + 'power-description'] || '',
+          esc = SWUtils.escapeForRollTemplate,
+          discipline = v[prefix + 'power-discipline'] || '',
+          pr = v[prefix + 'power-pr'] || '',
+          save = v[prefix + 'power-save'] || '',
+          rangePick = v[prefix + 'power-range-pick'] || '',
+          rangeText = v[prefix + 'power-range'] || '',
+          targets = v[prefix + 'power-targets'] || '',
+          duration = v[prefix + 'power-duration'] || '',
+          castTime = v[prefix + 'power-cast-time'] || '',
+          display = v[prefix + 'power-display'] || '',
           // mesmo template de rolagem das magias (pf_spell)
           macro =
             '@{PC-whisper} &{template:pf_spell} ' +
@@ -294,7 +307,24 @@ export function updatePowerDC(id, callback) {
             lvl +
             '}} {{dc=' +
             dc +
-            '}} {{description=**PP Cost:** ' +
+            '}} ' +
+            (discipline ? '{{discipline=' + esc(discipline) + '}} ' : '') +
+            (pr ? '{{pr=' + esc(pr) + '}} ' : '') +
+            (save ? '{{saving_throw=' + esc(save) + '}} ' : '') +
+            (rangeText
+              ? '{{range=' + esc(rangeText) + '}} ' +
+                (rangePick === 'personal' ? '{{personal=true}} ' : '') +
+                (rangePick === 'touch' ? '{{touch=true}} ' : '') +
+                (rangePick === 'close' ? '{{close=true}} ' : '') +
+                (rangePick === 'medium' ? '{{medium=true}} ' : '') +
+                (rangePick === 'long' ? '{{long=true}} ' : '') +
+                (rangePick === 'see-text' ? '{{see_text=true}} ' : '')
+              : '') +
+            (targets ? '{{targets=' + esc(targets) + '}} ' : '') +
+            (duration ? '{{duration=' + esc(duration) + '}} ' : '') +
+            (castTime ? '{{manifesting_time=' + esc(castTime) + '}} ' : '') +
+            (display ? '{{display=' + esc(display) + '}} ' : '') +
+            '{{description=**PP Cost:** ' +
             ppCost +
             (augment ? ' | **Augment:** ' + SWUtils.escapeForRollTemplate(augment) : '') +
             (description ? ' | ' + SWUtils.escapeForRollTemplate(description) : '') +
