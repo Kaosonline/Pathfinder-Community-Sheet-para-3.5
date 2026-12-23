@@ -1674,8 +1674,8 @@
                                     <div class="table-row sect expand">
                                         <input type="checkbox" class="showarrow macro-text-show hide-readonly" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" name="attr_macro-text-show" value="1" />
                                         <span class="showsect macro-text-showlabel hide-readonly super note-d" data-i18n="macro-text">Macro Text</span>
-                                        <input type="checkbox" class="showarrow init-notes-show" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" name="attr_notes-show" value="1" />
-                                        <span class="showsect init-notes-showlabel" data-i18n="notes">Notes</span>
+                                        <input type="checkbox" class="showarrow init-notes-show" id="init-notes-toggle" data-i18n-title="showsect-cmd" data-i18n-aria-label="showsect-cmd" name="attr_notes-show" value="1" />
+                                        <label class="showsect init-notes-showlabel" for="init-notes-toggle" data-i18n="notes">Notes</label>
                                         <div class="macro-text hide-readonly">
                                             <h3 class="super note-d" data-i18n="full-macro">Full Macro:</h3>
                                             <textarea class="macro-text-inline" name="attr_init-macro-text" title="@{init-macro-text}" data-i18n-placeholder="full-macro-place">&{template:pf_generic} @{toggle_accessible_flag} @{toggle_rounded_flag} {{font=@{apply_specfont_chat}@{use_specfont}}} {{scroll_desc=@{scroll-desc}}} {{color=@{rolltemplate_color}}} {{character_name=@{character_name}}} {{character_id=@{character_id}}} {{subtitle}} {{name=^{initiative}}} {{check=[[ (1d20 + [[ @{init} ]][init] + [[ {(0.01 * @{init}),0}kh1 ]][tie-breaker]) &amp;{tracker} ]]}} @{init_options} {{buff_note=@{buff_init_notes}}} {{condition_note=@{condition_init_notes}}}</textarea>
