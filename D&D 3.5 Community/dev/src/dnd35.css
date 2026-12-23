@@ -3033,8 +3033,9 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 .charsheet .conditions {
     display: flex;
     flex-flow: row wrap;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
+    gap: .15em .5em;
     padding-left: .25em;
     padding-right: .25em;
     position: relative;
@@ -3042,15 +3043,18 @@ span[data-i18n-title="display-settings-config"]:has(.cssbutton:hover) ~ span[dat
 
 .charsheet .conditions .nontable-name,
 .charsheet .buffs .nontable-name {
-    margin: -.25em -.25em 0 -.25em;
-    width: calc(100% + .5em);
-    display: block;
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: .1em .35em;
+    width: 100%;
 }
 
 .charsheet .conditions .option-condition {
     align-items: center;
     display: flex;
-    flex: 0 1 0;
+    flex: 0 0 auto;
     flex-wrap: nowrap;
 }
 
@@ -8160,4 +8164,28 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 /* worn-items: duas tabelas na mesma linha com folga para o whitespace */
 .charsheet .pf-wrapper.is-readonly .tab99:checked ~ .section-equipment .col.col2.worn-items .table {
     width: calc(50% - 10px);
+}
+
+/* Set Conditions: Show no header sem posicionamento absoluto e estados visuais */
+.charsheet .conditions > .nontable-name label:has(.selectedlabel-check + span:not(.offCase)) {
+    color: inherit;
+    padding: 0;
+    position: static;
+}
+
+.charsheet .conditions > .nontable-name label:has(.extra-show:checked) {
+    background-color: #c9a227;
+    border-radius: 3px;
+    color: #2a1d11;
+}
+
+.charsheet .conditions > .nontable-name label:has(.selectedlabel-check + span:not(.offCase)):hover {
+    background-color: #c9a22766;
+    border-radius: 3px;
+}
+
+/* Energy Drain: input numerico centrado na linha dos checkboxes */
+.charsheet .conditions input[name="attr_condition-Drained"] {
+    margin: 0;
+    vertical-align: middle;
 }
