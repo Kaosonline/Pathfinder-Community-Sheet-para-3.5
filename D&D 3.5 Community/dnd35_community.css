@@ -7940,6 +7940,13 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     width: auto;
 }
 
+/* area expandida das notas: por ultimo, em largura total */
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .init-notes,
+.charsheet .pf-wrapper.is-readonly .main .section-core .h2-section.initiative .macro-text {
+    flex: 1 1 100%;
+    order: 11;
+}
+
 .charsheet .pf-wrapper.is-readonly .main .section-core .row.row2.flex-col > .flex-row {
     display: contents !important;
 }
