@@ -78,6 +78,15 @@ function clampPowerLevel(value) {
   return Math.min(9, Math.max(1, lvl));
 }
 
+/** powerPointCost - custo base em PP pela tabela do SRD 3.5: 2*nivel - 1.
+ * 1->1, 2->3, 3->5, ..., 9->17.
+ * @param {number} level nivel da power (1-9)
+ * @return {number} custo base em PP
+ */
+function powerPointCost(level) {
+  return 2 * clampPowerLevel(level) - 1;
+}
+
 /** powerSaveDC - DC de uma power: 10 + nivel + mod da habilidade + ajustes.
  * Unico lugar com a formula; usado pela linha da power e pelo resumo por nivel.
  * @param {number} level nivel da power (1-9)
@@ -365,8 +374,9 @@ export function updatePowerDC(id, callback) {
         if (String(lvl) !== (v[prefix + 'power-level-r'] || '')) {
           setter[prefix + 'power-level-r'] = String(lvl);
         }
-        if (lvl !== (parseInt(v[prefix + 'power-pp-cost'], 10) || 0)) {
-          setter[prefix + 'power-pp-cost'] = lvl;
+        var ppCost = powerPointCost(lvl);
+        if (ppCost !== (parseInt(v[prefix + 'power-pp-cost'], 10) || 0)) {
+          setter[prefix + 'power-pp-cost'] = ppCost;
         }
         if (macro !== (v[prefix + 'power-macro'] || '')) {
           setter[prefix + 'power-macro'] = macro;

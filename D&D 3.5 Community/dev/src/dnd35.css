@@ -8301,13 +8301,24 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     gap: .15em .35em;
 }
 
-/* minimize/expandir por row: o checkbox counted controla apenas o detalhamento,
-   preservando sempre a linha principal (Name/Level/PP/Aug/Used/DC e o roll) */
+/* minimize/expandir por row: o Roll20 pode mover o .counted para o .repitem,
+   entao o estado e lido no ancestral .repitem (ou no proprio border, se la ficar) */
+.charsheet .section-psionic .repeating_powers .repitem > .counted,
 .charsheet .section-psionic .repeating_powers .custrepeating-border > .counted {
-    flex: 0 0 1.5em;
+    display: inline-block !important;
+    position: relative;
+    opacity: 1;
+    width: 1.4em;
+    height: 1.4em;
+    left: auto;
+    top: auto;
+    margin: 0 .2em 0 0;
+    cursor: pointer;
+    z-index: 2;
     order: -2;
 }
 
+.charsheet .section-psionic .repeating_powers .repitem > .counted + span,
 .charsheet .section-psionic .repeating_powers .custrepeating-border > .counted + span {
     display: none;
 }
@@ -8316,14 +8327,16 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     order: -1;
 }
 
+.charsheet .section-psionic .repeating_powers .repitem:has(> .counted:not(:checked)) .custrepeating-border > .power-catalog,
+.charsheet .section-psionic .repeating_powers .repitem:has(> .counted:not(:checked)) .custrepeating-border > details,
 .charsheet .section-psionic .repeating_powers .custrepeating-border:has(> .counted:not(:checked)) > .power-catalog,
 .charsheet .section-psionic .repeating_powers .custrepeating-border:has(> .counted:not(:checked)) > details {
     display: none;
 }
 
 /* no editmode, seções avançadas fechadas por padrao (abrir sob demanda) */
-.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(> .counted:not(:checked))) > details.power-drawer:not([open]),
-.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(> .counted:not(:checked))) > details.extra-sect:not([open]) {
+.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(.counted:not(:checked))) > details.power-drawer:not([open]),
+.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(.counted:not(:checked))) > details.extra-sect:not([open]) {
     flex: 0 1 auto;
 }
 

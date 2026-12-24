@@ -353,6 +353,19 @@ function run() {
     mock.state.sections = {};
   });
 
+  test('psionico: custo PP pela tabela SRD (2*nivel-1) e gasto', () => {
+    mock.state.sections = {powers: ['a', 'b']};
+    mock.reset({
+      'psionic-pp-base': 20, 'psionic-ml': 5, 'psionic-ability': 'INT-mod', 'INT-mod': 0, 'psionic-pp-misc': 0,
+      'repeating_powers_a_power-level': 2, 'repeating_powers_a_power-pp-cost': 3, 'repeating_powers_a_power-augment-cost': 1, 'repeating_powers_a_power-used': 2,
+      'repeating_powers_b_power-level': 3, 'repeating_powers_b_power-pp-cost': 5, 'repeating_powers_b_power-augment-cost': 0, 'repeating_powers_b_power-used': 1,
+    });
+    PFPsionics.updatePP();
+    eq(mock.state.writes['psionic-pp-spent'], 13, '2*(3+1) + 1*5 = 13');
+    eq(mock.state.writes['psionic-pp-remaining'], 7, '20 - 13');
+    mock.state.sections = {};
+  });
+
   test('psionico: PP bonus nunca negativo e usa a habilidade escolhida', () => {
     mock.reset({'psionic-pp-base': 0, 'psionic-ml': 4, 'psionic-ability': 'WIS-mod', 'WIS-mod': -1, 'INT-mod': 5});
     PFPsionics.updatePP();
@@ -438,7 +451,7 @@ function run() {
     eq(mock.state.writes['repeating_powers_abc_power-dc'], 17, '10 + 3 + 2 + dc-mod 2');
     eq(mock.state.writes['repeating_powers_abc_power-range-numeric'], 55, 'ML 10+2 -> Close 55');
     eq(/{{range=55}} {{close=true}}/.test(mock.state.writes['repeating_powers_abc_power-macro']), true, 'range numerico na macro');
-    eq(mock.state.writes['repeating_powers_abc_power-pp-cost'], 3, 'PP derivado do nivel');
+    eq(mock.state.writes['repeating_powers_abc_power-pp-cost'], 5, 'PP tabela SRD: nivel 3 -> 5');
   });
 
   test('psionico: range nao-distancia nao gera distancia', () => {
