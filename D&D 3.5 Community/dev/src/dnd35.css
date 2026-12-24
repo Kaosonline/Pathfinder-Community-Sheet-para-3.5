@@ -8294,26 +8294,37 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 }
 
 /* faixa unica de campos da power: quebra natural sem cortar rotulos/valores */
-.charsheet .section-psionic .repeating_powers .custrepeating-border > .power-catalog {
+.charsheet .section-psionic .custrepeating-border > .power-catalog {
     display: flex;
     flex: 1 1 100%;
     flex-wrap: wrap;
     gap: .15em .35em;
 }
 
-/* minimize/expandir por row: label clicavel envolve o checkbox (display:none)
-   e a seta e pintada no span interno. display:none garante que nenhum estilo
-   de checkbox do Roll20/navegador apareca; o clique no label alterna o estado */
+/* minimize/expandir por row: seta pintada no span interno e o checkbox
+   invisivel sobreposto como alvo direto do clique (a ativacao via <label>
+   nao alterna o estado dentro das linhas do Roll20). Seletores curtos por
+   classe propria: o fieldset .repeating_powers nao existe no DOM gerado */
 .charsheet .power-row-toggle-wrap {
     cursor: pointer;
     flex: 0 0 1.4em;
     height: 1.4em;
     order: -2;
+    position: relative;
     width: 1.4em;
 }
 
 .charsheet .power-row-toggle-wrap .power-row-toggle {
-    display: none !important;
+    appearance: none;
+    cursor: pointer;
+    height: 100%;
+    left: 0;
+    margin: 0;
+    opacity: 0 !important;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 2;
 }
 
 .charsheet .power-row-toggle-label {
@@ -8332,19 +8343,19 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     content: '►';
 }
 
-.charsheet .section-psionic .repeating_powers .custrepeating-border > .repeating-rollbutton {
+.charsheet .section-psionic .custrepeating-border > .repeating-rollbutton {
     order: -1;
 }
 
 /* casamento sem '>' para tolerar .repcontainer/.repitem do Roll20 */
-.charsheet .section-psionic .repeating_powers .custrepeating-border:has(.power-row-toggle:not(:checked)) .power-catalog,
-.charsheet .section-psionic .repeating_powers .custrepeating-border:has(.power-row-toggle:not(:checked)) details {
+.charsheet .section-psionic .custrepeating-border:has(.power-row-toggle:not(:checked)) .power-catalog,
+.charsheet .section-psionic .custrepeating-border:has(.power-row-toggle:not(:checked)) details {
     display: none;
 }
 
 /* no editmode, seções avançadas fechadas por padrao (abrir sob demanda) */
-.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(.power-row-toggle:not(:checked))) details.power-drawer:not([open]),
-.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(.power-row-toggle:not(:checked))) details.extra-sect:not([open]) {
+.charsheet .pf-wrapper.is-editmode .section-psionic .custrepeating-border:not(:has(.power-row-toggle:not(:checked))) details.power-drawer:not([open]),
+.charsheet .pf-wrapper.is-editmode .section-psionic .custrepeating-border:not(:has(.power-row-toggle:not(:checked))) details.extra-sect:not([open]) {
     flex: 0 1 auto;
 }
 
