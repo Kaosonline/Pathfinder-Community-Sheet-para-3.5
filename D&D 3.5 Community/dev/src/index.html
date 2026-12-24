@@ -8207,9 +8207,9 @@
                             </div>
                             <div class="table-group">
                                 <div class="table-row">
-                                    <span class="table-cell left" style="width:50%;"><input type="text" name="attr_psionic-class-name" data-i18n-placeholder="class-name" /></span>
-                                    <span class="table-cell" style="width:15%;"><input type="number" name="attr_psionic-ml" value="0" /></span>
-                                    <span class="table-cell" style="width:35%;"><select name="attr_psionic-ability" class="select-small"><option value="INT-mod" selected>INT</option><option value="WIS-mod">WIS</option><option value="CHA-mod">CHA</option></select></span>
+                                    <span class="table-cell left" style="width:50%;"><input type="text" name="attr_psionic-class-name" data-i18n-placeholder="class-name" title="Psionic class name shown in power macros (e.g. Psion, Wilder)" data-i18n-title="psionic-class-name-title" /></span>
+                                    <span class="table-cell" style="width:15%;"><input type="number" name="attr_psionic-ml" value="0" title="Manifester Level (usually your psionic class level). Drives Power Level Checks, ranges and bonus PP." data-i18n-title="psionic-ml-title" /></span>
+                                    <span class="table-cell" style="width:35%;"><select name="attr_psionic-ability" class="select-small" title="Key ability for power save DCs (10 + level + mod) and bonus PP (mod x ML / 2)." data-i18n-title="psionic-ability-title"><option value="INT-mod" selected>INT</option><option value="WIS-mod">WIS</option><option value="CHA-mod">CHA</option></select></span>
                                 </div>
                             </div>
                         </div>
@@ -8223,18 +8223,18 @@
                                     <span class="table-header" style="width:16.6%;" data-i18n="base">Base</span>
                                     <span class="table-header" style="width:16.6%;" data-i18n="bonus">Bonus</span>
                                     <span class="table-header" style="width:16.6%;" data-i18n="spent">Spent</span>
-                                    <span class="table-header" style="width:16.6%;" data-i18n="miscellaneous-abbrv">Misc</span>
+                                    <span class="table-header" style="width:16.6%;" data-i18n="psionic-pp-extra-spent-abbrv" data-i18n-title="psionic-pp-extra-spent-title" title="PP spent outside the Powers list; adds to Spent only" aria-label="PP spent outside the Powers list; adds to Spent only">Extra Spent</span>
                                     <span class="table-header" style="width:16.6%;" data-i18n="remaining">Remaining</span>
                                 </div>
                             </div>
                             <div class="table-group">
                                 <div class="table-row">
-                                    <span class="table-cell" style="width:16.6%;"><input title="@{psionic-pp-total}" type="number" name="attr_psionic-pp-total" value="0" class="calc bigger-total" readonly /></span>
-                                    <span class="table-cell" style="width:16.6%;"><input title="@{psionic-pp-base}" type="number" name="attr_psionic-pp-base" value="0" /></span>
-                                    <span class="table-cell" style="width:16.6%;"><input title="@{psionic-pp-bonus}" type="number" name="attr_psionic-pp-bonus" value="0" class="calc" readonly /></span>
-                                    <span class="table-cell" style="width:16.6%;"><input title="@{psionic-pp-spent}" type="number" name="attr_psionic-pp-spent" value="0" class="calc" readonly /></span>
-                                    <span class="table-cell" style="width:16.6%;"><input title="@{psionic-pp-misc}" type="number" name="attr_psionic-pp-misc" value="0" /></span>
-                                    <span class="table-cell" style="width:16.6%;"><input title="@{psionic-pp-remaining}" type="number" name="attr_psionic-pp-remaining" value="0" class="calc bigger-total" readonly /></span>
+                                    <span class="table-cell" style="width:16.6%;"><input type="number" name="attr_psionic-pp-total" value="0" class="calc bigger-total" readonly title="Total = Base + Bonus. Bonus = max(0, floor(key ability modifier x ML / 2))." data-i18n-title="psionic-pp-total-title" /></span>
+                                    <span class="table-cell" style="width:16.6%;"><input type="number" name="attr_psionic-pp-base" value="0" title="Base power points from your psionic class levels, entered manually from the 3.5 class table." data-i18n-title="psionic-pp-base-title" /></span>
+                                    <span class="table-cell" style="width:16.6%;"><input type="number" name="attr_psionic-pp-bonus" value="0" class="calc" readonly title="Bonus PP = max(0, floor(key ability modifier x Manifester Level / 2)). Calculated automatically." data-i18n-title="psionic-pp-bonus-title" /></span>
+                                    <span class="table-cell" style="width:16.6%;"><input type="number" name="attr_psionic-pp-spent" value="0" class="calc" readonly title="Spent = Extra Spent + sum over powers of (Used x base PP + Aug PP). Calculated automatically." data-i18n-title="psionic-pp-spent-title" /></span>
+                                    <span class="table-cell" style="width:16.6%;"><input type="number" name="attr_psionic-pp-misc" value="0" title="PP spent outside the Powers list (items, feats, one-off costs). Adds to Spent only, never to Total; negative values refund PP. Augments of listed powers belong in each line's Aug PP." data-i18n-title="psionic-pp-extra-spent-title" /></span>
+                                    <span class="table-cell" style="width:16.6%;"><input type="number" name="attr_psionic-pp-remaining" value="0" class="calc bigger-total" readonly title="Remaining = Total - Spent. Calculated automatically." data-i18n-title="psionic-pp-remaining-title" /></span>
                                 </div>
                             </div>
                         </div>
@@ -8253,7 +8253,7 @@
                             <div class="table-group">
                                 <div class="table-row">
                                     <span class="table-cell" style="width:50%;"><button class="spellcaster-button" type="roll" name="roll_Power-Level-Check" title="%{selected|Power-Level-Check}" value="@{PC-whisper} &amp;{template:pf_generic} {{name=Power Level Check}} {{check=[[ 1d20 + [[ @{psionic-ml} + @{psionic-sp-total} ]] ]]}}"></button></span>
-                                    <span class="table-cell" style="width:50%;"><input type="number" name="attr_psionic-ml-display" value="0" class="calc" readonly /></span>
+                                    <span class="table-cell" style="width:50%;"><input type="number" name="attr_psionic-ml-display" value="0" class="calc" readonly title="Manifester Level (display only). The Power Level Check rolls 1d20 + ML + Power Penetration bonus." data-i18n-title="psionic-ml-display-title" /></span>
                                 </div>
                             </div>
                         </div>
@@ -8270,9 +8270,9 @@
                             </div>
                             <div class="table-group">
                                 <div class="table-row">
-                                    <span class="table-cell" style="width:33.33%;"><input class="calc" type="number" name="attr_psionic-close" value="0" readonly /></span>
-                                    <span class="table-cell" style="width:33.33%;"><input class="calc" type="number" name="attr_psionic-medium" value="0" readonly /></span>
-                                    <span class="table-cell" style="width:33.33%;"><input class="calc" type="number" name="attr_psionic-long" value="0" readonly /></span>
+                                    <span class="table-cell" style="width:33.33%;"><input class="calc" type="number" name="attr_psionic-close" value="0" readonly title="Range at your ML: Close 25 ft + 5 ft per 2 ML, Medium 100 ft + 10 ft per ML, Long 400 ft + 40 ft per ML (converted to meters with Use Metrics). Calculated automatically." data-i18n-title="psionic-range-title" /></span>
+                                    <span class="table-cell" style="width:33.33%;"><input class="calc" type="number" name="attr_psionic-medium" value="0" readonly title="Range at your ML: Close 25 ft + 5 ft per 2 ML, Medium 100 ft + 10 ft per ML, Long 400 ft + 40 ft per ML (converted to meters with Use Metrics). Calculated automatically." data-i18n-title="psionic-range-title" /></span>
+                                    <span class="table-cell" style="width:33.33%;"><input class="calc" type="number" name="attr_psionic-long" value="0" readonly title="Range at your ML: Close 25 ft + 5 ft per 2 ML, Medium 100 ft + 10 ft per ML, Long 400 ft + 40 ft per ML (converted to meters with Use Metrics). Calculated automatically." data-i18n-title="psionic-range-title" /></span>
                                 </div>
                             </div>
                         </div>
@@ -8289,10 +8289,10 @@
                             </div>
                             <div class="table-group">
                                 <div class="table-row">
-                                    <span class="table-cell" style="width:33.33%;"><input type="number" name="attr_psionic-savedc-misc" value="0" /></span>
-                                    <span class="table-cell" style="width:33.33%;"><input type="number" name="attr_psionic-savedc-buff" value="0" /></span>
+                                    <span class="table-cell" style="width:33.33%;"><input type="number" name="attr_psionic-savedc-misc" value="0" title="Flat bonus added to every power save DC (10 + power level + ability mod)." data-i18n-title="psionic-savedc-misc-title" /></span>
+                                    <span class="table-cell" style="width:33.33%;"><input type="number" name="attr_psionic-savedc-buff" value="0" title="Bonus to all power save DCs from active buffs." data-i18n-title="psionic-savedc-buff-title" /></span>
                                     <span class="table-cell" style="width:33.33%;">
-                                        <input type="number" name="attr_psionic-sp-misc" value="0" title="@{psionic-sp-misc} (somado no Power Level Check)" />
+                                        <input type="number" name="attr_psionic-sp-misc" value="0" title="Power Penetration bonus added to ML in Power Level Checks (1d20 + ML + bonus vs 11 + manifester level)." data-i18n-title="psionic-sp-misc-title" />
                                         <input type="hidden" name="attr_psionic-sp-total" value="0" />
                                     </span>
                                 </div>
@@ -8332,18 +8332,18 @@
                             <span class="repeating-rollbutton"><button type="roll" name="attr_roll" value="@{power-macro}" title="%{selected|power}"></button></span>
                             <label class="small-label2 entry-25p"><input type="text" name="attr_power-name" data-i18n-placeholder="name" /><span data-i18n="name">Name</span></label>
                             <label class="small-label2 entry-short">
-                                <select name="attr_power-level" class="select-small"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select>
+                                <select name="attr_power-level" class="select-small" title="Power level (1-9). Sets the base PP cost (1, 3, 5 ... 17) and feeds the save DC." data-i18n-title="power-level-title"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select>
                                 <input type="hidden" name="attr_power-level-r" value="1" />
                                 <span data-i18n="level">Level</span>
                             </label>
-                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-pp-cost" value="1" class="calc" readonly title="Base PP cost = power level; extra cost goes in Aug" /><span data-i18n="pp-abbrv">PP</span></label>
-                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-augment-cost" value="0" title="Extra PP per augmented manifestation (chat PP Cost reference; total spent goes in Aug PP)" /><span data-i18n="augment-abbrv">Aug</span></label>
-                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-used" value="0" /><span data-i18n="used-abbrv">Used</span></label>
-                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-aug-pp-spent" value="0" title="Total extra PP spent on augments of this power (sum of every augment paid)" /><span data-i18n="aug-pp-spent-abbrv">Aug PP</span></label>
-                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-dc" value="0" class="calc" readonly /><span data-i18n="dc-abbrv">DC</span></label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-pp-cost" value="1" class="calc" readonly title="Base PP cost from the power level: level 1 = 1 PP, 2 = 3, 3 = 5 ... 9 = 17. Augment extras are tracked in Aug PP." data-i18n-title="power-pp-cost-title" /><span data-i18n="pp-abbrv">PP</span></label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-augment-cost" value="0" title="Extra PP per augmented manifestation (chat PP Cost reference; total spent goes in Aug PP)" data-i18n-title="power-augment-cost-title" /><span data-i18n="augment-abbrv">Aug</span></label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-used" value="0" title="Times this power was manifested. Each use costs the base PP plus any augment paid (see Aug PP)." data-i18n-title="power-used-title" /><span data-i18n="used-abbrv">Used</span></label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-aug-pp-spent" value="0" title="Total extra PP spent on augments of this power (sum of every augment paid)" data-i18n-title="power-aug-pp-spent-title" /><span data-i18n="aug-pp-spent-abbrv">Aug PP</span></label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-dc" value="0" class="calc" readonly title="Save DC = 10 + power level + ability mod + Save DC Misc/Buff + DC Mod. Calculated automatically." data-i18n-title="power-dc-title" /><span data-i18n="dc-abbrv">DC</span></label>
                             <div class="power-catalog">
                                 <label class="small-label2 entry-short">
-                                    <select name="attr_power-discipline" class="select-small">
+                                    <select name="attr_power-discipline" class="select-small" title="Discipline of the power, shown in the roll." data-i18n-title="power-discipline-title">
                                         <option value="" data-i18n="select-one-default" selected>&#8226;Select One</option>
                                         <option value="Clairsentience">Clairsentience</option>
                                         <option value="Metacreativity">Metacreativity</option>
@@ -8355,16 +8355,16 @@
                                     <span data-i18n="discipline">Discipline</span>
                                 </label>
                                 <label class="small-label2 entry-vshort">
-                                    <select name="attr_power-pr" class="select-small">
+                                    <select name="attr_power-pr" class="select-small" title="Whether the power is subject to power resistance (PR), shown in the roll." data-i18n-title="power-pr-title">
                                         <option value="" selected></option>
                                         <option value="Yes" data-i18n="yes">Yes</option>
                                         <option value="No" data-i18n="no">No</option>
                                     </select>
                                     <span data-i18n="power-resistance-abbrv">PR</span>
                                 </label>
-                                <label class="small-label2 entry-short"><input type="text" name="attr_power-save" data-i18n-placeholder="saving-throw" /><span data-i18n="save">Save</span></label>
+                                <label class="small-label2 entry-short"><input type="text" name="attr_power-save" data-i18n-placeholder="saving-throw" title="Saving throw line (e.g. Will negates, Reflex half), shown in the roll." data-i18n-title="power-save-title" /><span data-i18n="save">Save</span></label>
                                 <label class="small-label2 entry-short">
-                                    <select name="attr_power-range-pick" class="select-small">
+                                    <select name="attr_power-range-pick" class="select-small" title="Range category; sets the numeric range and range flags in the roll." data-i18n-title="power-range-pick-title">
                                         <option value="" data-i18n="select-one-default" selected>&#8226;Select One</option>
                                         <option value="personal" data-i18n="personal">Personal</option>
                                         <option value="touch" data-i18n="touch">Touch</option>
@@ -8375,40 +8375,40 @@
                                     </select>
                                     <span data-i18n="range">Range</span>
                                 </label>
-                                <label class="small-label2 entry-short"><input type="text" name="attr_power-range" data-i18n-placeholder="range" /><span data-i18n="range">Range</span></label>
-                                <label class="small-label2 entry-short"><input type="text" name="attr_power-targets" data-i18n-placeholder="effects-target" /><span data-i18n="effects-target">Target/Area</span></label>
-                                <label class="small-label2 entry-short"><input type="text" name="attr_power-duration" data-i18n-placeholder="duration" /><span data-i18n="duration">Duration</span></label>
-                                <label class="small-label2 entry-short"><input type="text" name="attr_power-cast-time" data-i18n-placeholder="manifesting-time" /><span data-i18n="manifesting-time">Manifesting Time</span></label>
-                                <label class="small-label2 entry-short"><input type="text" name="attr_power-display" data-i18n-placeholder="display" /><span data-i18n="display">Display</span></label>
+                                <label class="small-label2 entry-short"><input type="text" name="attr_power-range" data-i18n-placeholder="range" title="Free-text range. When filled, overrides the numeric range in the roll." data-i18n-title="power-range-title" /><span data-i18n="range">Range</span></label>
+                                <label class="small-label2 entry-short"><input type="text" name="attr_power-targets" data-i18n-placeholder="effects-target" title="Targets or area of the power, shown in the roll." data-i18n-title="power-targets-title" /><span data-i18n="effects-target">Target/Area</span></label>
+                                <label class="small-label2 entry-short"><input type="text" name="attr_power-duration" data-i18n-placeholder="duration" title="Duration of the power, shown in the roll." data-i18n-title="power-duration-title" /><span data-i18n="duration">Duration</span></label>
+                                <label class="small-label2 entry-short"><input type="text" name="attr_power-cast-time" data-i18n-placeholder="manifesting-time" title="Manifesting time (e.g. 1 standard action), shown in the roll." data-i18n-title="power-cast-time-title" /><span data-i18n="manifesting-time">Manifesting Time</span></label>
+                                <label class="small-label2 entry-short"><input type="text" name="attr_power-display" data-i18n-placeholder="display" title="Visual and auditory display when manifesting, shown in the roll." data-i18n-title="power-display-title" /><span data-i18n="display">Display</span></label>
                             </div>
                             <details class="extra-sect power-drawer">
                                 <summary class="hide-readonly" data-i18n="power-modifiers">Modifiers</summary>
                                 <div class="power-catalog">
-                                    <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-ml-mod" value="0" /><span data-i18n="ml-mod-abbrv">ML Mod</span></label>
-                                    <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-dc-mod" value="0" /><span data-i18n="difficulty-class-modifier-abbrv">DC Mod</span></label>
-                                    <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-pen-mod" value="0" /><span data-i18n="power-penetration-bonus-abbrv">Pen Mod</span></label>
-                                    <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-range-numeric" value="0" class="calc" readonly title="Range distance for the selected range (feet, or meters with Use Metrics)" /><span data-i18n="range">Range</span></label>
+                                    <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-ml-mod" value="0" title="Bonus/penalty to this power's effective ML (numeric range and Power Level Check)." data-i18n-title="power-ml-mod-title" /><span data-i18n="ml-mod-abbrv">ML Mod</span></label>
+                                    <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-dc-mod" value="0" title="Bonus/penalty to this power's save DC only." data-i18n-title="power-dc-mod-title" /><span data-i18n="difficulty-class-modifier-abbrv">DC Mod</span></label>
+                                    <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-pen-mod" value="0" title="Bonus/penalty to this power's Power Level Check only." data-i18n-title="power-pen-mod-title" /><span data-i18n="power-penetration-bonus-abbrv">Pen Mod</span></label>
+                                    <label class="small-label2 narrow-numbers"><input type="number" name="attr_power-range-numeric" value="0" class="calc" readonly title="Range distance for the selected range (feet, or meters with Use Metrics)" data-i18n-title="power-range-numeric-title" /><span data-i18n="range">Range</span></label>
                                 </div>
                             </details>
                             <details class="extra-sect power-drawer">
                                 <summary class="hide-readonly" data-i18n="attack-damage">Attack/Damage</summary>
                                 <div class="power-catalog">
-                                    <label class="small-label2 entry-short"><input type="text" name="attr_power-attack-macro" data-i18n-placeholder="full-macro-place" /><span data-i18n="attack">Attack</span></label>
-                                    <label class="small-label2 entry-short"><input type="text" name="attr_power-damage-macro" data-i18n-placeholder="full-macro-place" /><span data-i18n="damage">Damage</span></label>
-                                    <label class="small-label2 entry-vshort"><input type="text" name="attr_power-damage-type" data-i18n-placeholder="damage-type" /><span data-i18n="damage-type">Type</span></label>
+                                    <label class="small-label2 entry-short"><input type="text" name="attr_power-attack-macro" data-i18n-placeholder="full-macro-place" title="Optional attack roll shown in the power roll." data-i18n-title="power-attack-title" /><span data-i18n="attack">Attack</span></label>
+                                    <label class="small-label2 entry-short"><input type="text" name="attr_power-damage-macro" data-i18n-placeholder="full-macro-place" title="Optional damage roll shown in the power roll." data-i18n-title="power-damage-title" /><span data-i18n="damage">Damage</span></label>
+                                    <label class="small-label2 entry-vshort"><input type="text" name="attr_power-damage-type" data-i18n-placeholder="damage-type" title="Optional damage type shown in the power roll." data-i18n-title="power-damage-type-title" /><span data-i18n="damage-type">Type</span></label>
                                 </div>
                             </details>
                             <details class="extra-sect">
                                 <summary class="hide-readonly" data-i18n="description">Description</summary>
-                                <textarea class="desc" name="attr_power-description" data-i18n-placeholder="description"></textarea>
+                                <textarea class="desc" name="attr_power-description" data-i18n-placeholder="description" title="Power description, shown in the roll after the PP Cost line." data-i18n-title="power-description-title"></textarea>
                             </details>
                             <details class="extra-sect">
                                 <summary class="hide-readonly" data-i18n="power-augment">Augment</summary>
-                                <textarea class="notes" name="attr_power-augment" data-i18n-placeholder="power-augment-placeholder"></textarea>
+                                <textarea class="notes" name="attr_power-augment" data-i18n-placeholder="power-augment-placeholder" title="Augment text: how spending extra PP changes this power." data-i18n-title="power-augment-title"></textarea>
                             </details>
                             <details class="extra-sect">
                                 <summary class="hide-readonly" data-i18n="macro-text">Macro Text</summary>
-                                <textarea class="macro-text" name="attr_power-macro" title="@{power-macro}"></textarea>
+                                <textarea class="macro-text" name="attr_power-macro" title="Generated power roll macro; regenerated whenever the power fields above change." data-i18n-title="power-macro-title"></textarea>
                             </details>
                         </div>
                     </fieldset>
@@ -8437,27 +8437,27 @@
                     <div class="table-group">
                         <div class="table-row">
                             <span class="table-cell" data-i18n="powers">Powers</span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-1" value="0" class="calc" readonly /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-2" value="0" class="calc" readonly /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-3" value="0" class="calc" readonly /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-4" value="0" class="calc" readonly /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-5" value="0" class="calc" readonly /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-6" value="0" class="calc" readonly /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-7" value="0" class="calc" readonly /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-8" value="0" class="calc" readonly /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-9" value="0" class="calc" readonly /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-1" value="0" class="calc" readonly title="Powers of this level in the list above, counted automatically." data-i18n-title="psionic-powers-known-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-2" value="0" class="calc" readonly title="Powers of this level in the list above, counted automatically." data-i18n-title="psionic-powers-known-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-3" value="0" class="calc" readonly title="Powers of this level in the list above, counted automatically." data-i18n-title="psionic-powers-known-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-4" value="0" class="calc" readonly title="Powers of this level in the list above, counted automatically." data-i18n-title="psionic-powers-known-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-5" value="0" class="calc" readonly title="Powers of this level in the list above, counted automatically." data-i18n-title="psionic-powers-known-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-6" value="0" class="calc" readonly title="Powers of this level in the list above, counted automatically." data-i18n-title="psionic-powers-known-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-7" value="0" class="calc" readonly title="Powers of this level in the list above, counted automatically." data-i18n-title="psionic-powers-known-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-8" value="0" class="calc" readonly title="Powers of this level in the list above, counted automatically." data-i18n-title="psionic-powers-known-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-powers-known-9" value="0" class="calc" readonly title="Powers of this level in the list above, counted automatically." data-i18n-title="psionic-powers-known-title" /></span>
                         </div>
                         <div class="table-row">
                             <span class="table-cell" data-i18n="dc-abbrv">DC</span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-1" value="0" class="calc" readonly title="Base save DC for level 1 powers" /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-2" value="0" class="calc" readonly title="Base save DC for level 2 powers" /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-3" value="0" class="calc" readonly title="Base save DC for level 3 powers" /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-4" value="0" class="calc" readonly title="Base save DC for level 4 powers" /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-5" value="0" class="calc" readonly title="Base save DC for level 5 powers" /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-6" value="0" class="calc" readonly title="Base save DC for level 6 powers" /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-7" value="0" class="calc" readonly title="Base save DC for level 7 powers" /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-8" value="0" class="calc" readonly title="Base save DC for level 8 powers" /></span>
-                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-9" value="0" class="calc" readonly title="Base save DC for level 9 powers" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-1" value="0" class="calc" readonly title="Base save DC for level 1 powers" data-i18n-title="psionic-power-dc-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-2" value="0" class="calc" readonly title="Base save DC for level 2 powers" data-i18n-title="psionic-power-dc-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-3" value="0" class="calc" readonly title="Base save DC for level 3 powers" data-i18n-title="psionic-power-dc-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-4" value="0" class="calc" readonly title="Base save DC for level 4 powers" data-i18n-title="psionic-power-dc-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-5" value="0" class="calc" readonly title="Base save DC for level 5 powers" data-i18n-title="psionic-power-dc-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-6" value="0" class="calc" readonly title="Base save DC for level 6 powers" data-i18n-title="psionic-power-dc-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-7" value="0" class="calc" readonly title="Base save DC for level 7 powers" data-i18n-title="psionic-power-dc-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-8" value="0" class="calc" readonly title="Base save DC for level 8 powers" data-i18n-title="psionic-power-dc-title" /></span>
+                            <span class="table-cell"><input type="number" name="attr_psionic-power-dc-9" value="0" class="calc" readonly title="Base save DC for level 9 powers" data-i18n-title="psionic-power-dc-title" /></span>
                         </div>
                     </div>
                 </div>
@@ -8486,11 +8486,11 @@
                     <fieldset class="repeating_psi-like">
                         <div class="custrepeating-border nontable-repeating background-color1">
                             <span class="repeating-rollbutton"><button type="roll" name="attr_roll" value="@{psilike-macro}" title="%{selected|psi-like}"></button></span>
-                            <label class="small-label2 entry-25p"><input type="text" name="attr_psilike-name" data-i18n-placeholder="name" /><span data-i18n="name">Name</span></label>
-                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_psilike-uses" value="0" /><span data-i18n="used-abbrv">Used</span></label>
-                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_psilike-max" value="0" /><span data-i18n="max-abbrv">Max</span></label>
-                            <label class="small-label2 entry-med"><textarea class="notes" name="attr_psilike-notes"></textarea><span data-i18n="notes">Notes</span></label>
-                            <textarea class="macro-text" name="attr_psilike-macro" title="@{psilike-macro}"></textarea>
+                            <label class="small-label2 entry-25p"><input type="text" name="attr_psilike-name" data-i18n-placeholder="name" title="Name of the psi-like ability, shown in the roll." data-i18n-title="psilike-name-title" /><span data-i18n="name">Name</span></label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_psilike-uses" value="0" title="Uses spent today. Psi-like abilities do not cost power points." data-i18n-title="psilike-uses-title" /><span data-i18n="used-abbrv">Used</span></label>
+                            <label class="small-label2 narrow-numbers"><input type="number" name="attr_psilike-max" value="0" title="Maximum uses per day (typically 1/day unless the ability says otherwise)." data-i18n-title="psilike-max-title" /><span data-i18n="max-abbrv">Max</span></label>
+                            <label class="small-label2 entry-med"><textarea class="notes" name="attr_psilike-notes" title="Notes on this psi-like ability (source, duration, cost)." data-i18n-title="psilike-notes-title"></textarea><span data-i18n="notes">Notes</span></label>
+                            <textarea class="macro-text" name="attr_psilike-macro" title="Generated psi-like roll macro; regenerated whenever the fields above change." data-i18n-title="psilike-macro-title"></textarea>
                         </div>
                     </fieldset>
                     <span class="repeating-tooltip add-tooltip" data-i18n="add-new-row">Add a new row.</span>
