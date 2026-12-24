@@ -8340,15 +8340,22 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     order: -1;
 }
 
-.charsheet .section-psionic .repeating_powers .custrepeating-border:has(> .power-row-toggle:not(:checked)) > .power-catalog,
-.charsheet .section-psionic .repeating_powers .custrepeating-border:has(> .power-row-toggle:not(:checked)) > details {
+/* casamento sem '>' para tolerar .repcontainer/.repitem do Roll20 */
+.charsheet .section-psionic .repeating_powers .custrepeating-border:has(.power-row-toggle:not(:checked)) .power-catalog,
+.charsheet .section-psionic .repeating_powers .custrepeating-border:has(.power-row-toggle:not(:checked)) details {
     display: none;
 }
 
 /* no editmode, seções avançadas fechadas por padrao (abrir sob demanda) */
-.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(> .power-row-toggle:not(:checked))) > details.power-drawer:not([open]),
-.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(> .power-row-toggle:not(:checked))) > details.extra-sect:not([open]) {
+.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(.power-row-toggle:not(:checked))) details.power-drawer:not([open]),
+.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(.power-row-toggle:not(:checked))) details.extra-sect:not([open]) {
     flex: 0 1 auto;
+}
+
+/* garante que o controle de adicionar linha do Roll20 receba clique */
+.charsheet .section-psionic .repeating-fields .repcontrol,
+.charsheet .section-psionic .repeating-fields .repcontrol_add {
+    pointer-events: auto;
 }
 
 /* larguras minimas maiores para nao cortar Discipline/Save/Range/Duration/Display */
