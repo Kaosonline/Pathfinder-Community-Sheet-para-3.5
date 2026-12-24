@@ -296,6 +296,7 @@ export function updatePowerDC(id, callback) {
   var prefix = 'repeating_powers_' + SWUtils.getRepeatingIDStr(id);
   getAttrs(
     [prefix + 'power-level', prefix + 'power-level-r', prefix + 'power-dc', prefix + 'power-name', prefix + 'power-pp-cost',
+      prefix + 'power-augment-cost',
       prefix + 'power-used', prefix + 'power-augment', prefix + 'power-description', prefix + 'power-macro',
       prefix + 'power-discipline', prefix + 'power-pr', prefix + 'power-save', prefix + 'power-range-pick',
       prefix + 'power-range', prefix + 'power-range-numeric', prefix + 'power-targets', prefix + 'power-duration',
@@ -317,6 +318,9 @@ export function updatePowerDC(id, callback) {
           penMod = parseInt(v[prefix + 'power-pen-mod'], 10) || 0,
           dc = powerSaveDC(lvl, mod, savedcMisc, savedcBuff, dcMod),
           name = v[prefix + 'power-name'] || '',
+          ppCost = powerPointCost(lvl),
+          augCost = parseInt(v[prefix + 'power-augment-cost'], 10) || 0,
+          totalCost = ppCost + augCost,
           description = v[prefix + 'power-description'] || '',
           esc = SWUtils.escapeForRollTemplate,
           discipline = v[prefix + 'power-discipline'] || '',
@@ -362,8 +366,13 @@ export function updatePowerDC(id, callback) {
             (attack ? '{{attack=' + esc(attack) + '}} ' : '') +
             (damage ? '{{damage=' + esc(damage) + '}} ' : '') +
             (damageType ? '{{type=' + esc(damageType) + '}} ' : '') +
-            '{{description=' +
-            (description ? SWUtils.escapeForRollTemplate(description) : '') +
+            '{{description=**PP Cost:** ' +
+            totalCost +
+            ' (' +
+            ppCost +
+            (augCost ? ' + ' + augCost + ' Aug' : '') +
+            ')' +
+            (description ? ' | ' + SWUtils.escapeForRollTemplate(description) : '') +
             '}}';
         if (dc !== (parseInt(v[prefix + 'power-dc'], 10) || 0)) {
           setter[prefix + 'power-dc'] = dc;

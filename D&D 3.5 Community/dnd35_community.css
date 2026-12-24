@@ -8301,13 +8301,11 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     gap: .15em .35em;
 }
 
-/* minimize/expandir por row: checkbox proprio, sem tocar no .counted do Roll20
-   (que e usado pelo sistema de repeating e pelo botao Add New Row) */
+/* minimize/expandir por row: seta no padrao Minimize row (sem caixa de checkbox) */
 .charsheet .section-psionic .repeating_powers .power-row-toggle {
     appearance: none;
-    background-color: #fff;
-    border: 1px solid #3c2a1a;
-    border-radius: 4px;
+    background: none;
+    border: none;
     cursor: pointer;
     display: inline-block;
     flex: 0 0 1.4em;
@@ -8320,16 +8318,16 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
 }
 
 .charsheet .section-psionic .repeating_powers .power-row-toggle::after {
-    color: #3c2a1a;
-    content: '−';
+    color: inherit;
+    content: '▼';
     display: block;
-    font-size: 1.1em;
-    line-height: 1.2em;
+    font-size: .9em;
+    line-height: 1.4em;
     text-align: center;
 }
 
 .charsheet .section-psionic .repeating_powers .power-row-toggle:not(:checked)::after {
-    content: '+';
+    content: '►';
 }
 
 .charsheet .section-psionic .repeating_powers .power-row-toggle-label {
@@ -8352,10 +8350,14 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     flex: 0 1 auto;
 }
 
-/* garante que o controle de adicionar linha do Roll20 receba clique */
+/* garante que o controle de adicionar linha do Roll20 receba clique
+   mesmo quando um filtro de nivel esta ativo */
 .charsheet .section-psionic .repeating-fields .repcontrol,
 .charsheet .section-psionic .repeating-fields .repcontrol_add {
-    pointer-events: auto;
+    display: block !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: 5;
 }
 
 /* larguras minimas maiores para nao cortar Discipline/Save/Range/Duration/Display */

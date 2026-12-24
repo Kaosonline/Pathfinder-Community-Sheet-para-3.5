@@ -414,7 +414,15 @@ function run() {
     eq(/{{targets=One creature}}/.test(m), true, 'targets na macro');
     eq(/{{duration=Instantaneous}}/.test(m), true, 'duration na macro');
     eq(/{{casting_time=1 standard action}}/.test(m), true, 'manifesting time na macro via casting_time');
-    eq(m.indexOf('PP Cost:') === -1 && m.indexOf('Augment:') === -1, true, 'sem PP/Aug injetados na descricao');
+    eq(/PP Cost:\*\* 3 \(3\)/.test(m), true, 'PP Cost = 3 (nivel 2 pela tabela SRD)');
+  });
+
+  test('psionico: PP Cost na macro soma augment ao custo base SRD', () => {
+    mock.reset({'psionic-ability': 'INT-mod', 'INT-mod': 0, 'repeating_powers_abc_power-level': 2, 'repeating_powers_abc_power-augment-cost': 2});
+    PFPsionics.updatePowerDC('abc');
+    const m = mock.state.writes['repeating_powers_abc_power-macro'];
+    eq(/PP Cost:\*\* 5 \(3 \+ 2 Aug\)/.test(m), true, 'custo total 3 + 2 Aug');
+    eq(mock.state.writes['repeating_powers_abc_power-pp-cost'], 3, 'PP base continua 3');
   });
 
   test('psionico: campos de catalogo vazios nao geram linhas quebradas', () => {
