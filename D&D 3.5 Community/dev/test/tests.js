@@ -372,6 +372,7 @@ function run() {
     });
     PFPsionics.updatePowerDC('abc');
     eq(mock.state.writes['repeating_powers_abc_power-dc'], 15, '10 + 3 + 2');
+    eq(mock.state.writes['repeating_powers_abc_power-level-r'], '3', 'espelho do nivel para o filtro de lista');
     eq(/\{template:pf_spell\}/.test(mock.state.writes['repeating_powers_abc_power-macro']), true, 'usa o template pf_spell');
     eq(/\{\{dc=15\}\}/.test(mock.state.writes['repeating_powers_abc_power-macro']), true, 'macro contem DC 15');
   });

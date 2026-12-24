@@ -286,7 +286,7 @@ export function updatePowerDC(id, callback) {
   });
   var prefix = 'repeating_powers_' + SWUtils.getRepeatingIDStr(id);
   getAttrs(
-    [prefix + 'power-level', prefix + 'power-dc', prefix + 'power-name', prefix + 'power-pp-cost',
+    [prefix + 'power-level', prefix + 'power-level-r', prefix + 'power-dc', prefix + 'power-name', prefix + 'power-pp-cost',
       prefix + 'power-used', prefix + 'power-augment', prefix + 'power-description', prefix + 'power-macro',
       prefix + 'power-discipline', prefix + 'power-pr', prefix + 'power-save', prefix + 'power-range-pick',
       prefix + 'power-range', prefix + 'power-range-numeric', prefix + 'power-targets', prefix + 'power-duration',
@@ -369,6 +369,9 @@ export function updatePowerDC(id, callback) {
         }
         if (rangeNumeric !== (parseInt(v[prefix + 'power-range-numeric'], 10) || 0)) {
           setter[prefix + 'power-range-numeric'] = rangeNumeric;
+        }
+        if (String(lvl) !== (v[prefix + 'power-level-r'] || '')) {
+          setter[prefix + 'power-level-r'] = String(lvl);
         }
         if (macro !== (v[prefix + 'power-macro'] || '')) {
           setter[prefix + 'power-macro'] = macro;
