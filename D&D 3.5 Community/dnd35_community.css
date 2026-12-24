@@ -8293,8 +8293,43 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     font-size: 1rem;
 }
 
+/* faixa unica de campos da power: quebra natural sem cortar rotulos/valores */
+.charsheet .section-psionic .repeating_powers .custrepeating-border > .power-catalog {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: .15em .35em;
+}
+
+.charsheet .section-psionic .repeating_powers .custrepeating-border > .power-catalog > label,
+.charsheet .section-psionic .repeating_powers .power-drawer .power-catalog > label {
+    flex: 0 1 auto;
+    min-width: 4.5em;
+    margin: 0;
+}
+
+.charsheet .section-psionic .repeating_powers .custrepeating-border > .power-catalog > label > input[type="text"],
+.charsheet .section-psionic .repeating_powers .custrepeating-border > .power-catalog > label > select,
+.charsheet .section-psionic .repeating_powers .power-drawer .power-catalog > label > input[type="text"] {
+    width: auto;
+    min-width: 4.5em;
+}
+
+.charsheet .section-psionic .repeating_powers .custrepeating-border > .power-catalog > label.small-label2.narrow-numbers,
+.charsheet .section-psionic .repeating_powers .power-drawer .power-catalog > label.small-label2.narrow-numbers {
+    flex: 0 0 4.5em;
+    min-width: 4.5em;
+}
+
 .charsheet .section-psionic .repeating_powers .power-drawer .power-catalog {
     display: flex;
     flex-wrap: wrap;
     gap: .15em .35em;
+}
+
+.charsheet .section-psionic .repeating_powers input[type="text"],
+.charsheet .section-psionic .repeating_powers input[type="number"],
+.charsheet .section-psionic .repeating_powers select {
+    box-sizing: border-box;
+    min-width: 0;
 }

@@ -308,8 +308,6 @@ export function updatePowerDC(id, callback) {
           penMod = parseInt(v[prefix + 'power-pen-mod'], 10) || 0,
           dc = powerSaveDC(lvl, mod, savedcMisc, savedcBuff, dcMod),
           name = v[prefix + 'power-name'] || '',
-          ppCost = v[prefix + 'power-pp-cost'] || 0,
-          augment = v[prefix + 'power-augment'] || '',
           description = v[prefix + 'power-description'] || '',
           esc = SWUtils.escapeForRollTemplate,
           discipline = v[prefix + 'power-discipline'] || '',
@@ -323,7 +321,6 @@ export function updatePowerDC(id, callback) {
           targets = v[prefix + 'power-targets'] || '',
           duration = v[prefix + 'power-duration'] || '',
           castTime = v[prefix + 'power-cast-time'] || '',
-          display = v[prefix + 'power-display'] || '',
           attack = v[prefix + 'power-attack-macro'] || '',
           damage = v[prefix + 'power-damage-macro'] || '',
           damageType = v[prefix + 'power-damage-type'] || '',
@@ -338,8 +335,8 @@ export function updatePowerDC(id, callback) {
             '}} {{dc=' +
             dc +
             '}} ' +
-            (discipline ? '{{discipline=' + esc(discipline) + '}} ' : '') +
-            (pr ? '{{pr=' + esc(pr) + '}} ' : '') +
+            (discipline ? '{{school=' + esc(discipline) + '}} ' : '') +
+            (pr ? '{{sr=' + esc(pr) + '}} ' : '') +
             (save ? '{{saving_throw=' + esc(save) + '}} ' : '') +
             (rangeValue
               ? '{{range=' + esc(rangeValue) + '}} ' +
@@ -352,17 +349,12 @@ export function updatePowerDC(id, callback) {
               : '') +
             (targets ? '{{targets=' + esc(targets) + '}} ' : '') +
             (duration ? '{{duration=' + esc(duration) + '}} ' : '') +
-            (castTime ? '{{manifesting_time=' + esc(castTime) + '}} ' : '') +
-            (display ? '{{display=' + esc(display) + '}} ' : '') +
+            (castTime ? '{{casting_time=' + esc(castTime) + '}} ' : '') +
             (attack ? '{{attack=' + esc(attack) + '}} ' : '') +
             (damage ? '{{damage=' + esc(damage) + '}} ' : '') +
             (damageType ? '{{type=' + esc(damageType) + '}} ' : '') +
-            '{{description=**PP Cost:** ' +
-            ppCost +
-            (mlMod ? ' | **ML Mod:** ' + (mlMod > 0 ? '+' : '') + mlMod : '') +
-            (penMod ? ' | **Pen Mod:** ' + (penMod > 0 ? '+' : '') + penMod : '') +
-            (augment ? ' | **Augment:** ' + SWUtils.escapeForRollTemplate(augment) : '') +
-            (description ? ' | ' + SWUtils.escapeForRollTemplate(description) : '') +
+            '{{description=' +
+            (description ? SWUtils.escapeForRollTemplate(description) : '') +
             '}}';
         if (dc !== (parseInt(v[prefix + 'power-dc'], 10) || 0)) {
           setter[prefix + 'power-dc'] = dc;
@@ -372,6 +364,9 @@ export function updatePowerDC(id, callback) {
         }
         if (String(lvl) !== (v[prefix + 'power-level-r'] || '')) {
           setter[prefix + 'power-level-r'] = String(lvl);
+        }
+        if (lvl !== (parseInt(v[prefix + 'power-pp-cost'], 10) || 0)) {
+          setter[prefix + 'power-pp-cost'] = lvl;
         }
         if (macro !== (v[prefix + 'power-macro'] || '')) {
           setter[prefix + 'power-macro'] = macro;

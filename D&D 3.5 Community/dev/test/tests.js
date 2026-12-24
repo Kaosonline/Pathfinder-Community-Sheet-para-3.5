@@ -394,22 +394,22 @@ function run() {
     });
     PFPsionics.updatePowerDC('abc');
     const m = mock.state.writes['repeating_powers_abc_power-macro'];
-    eq(/{{discipline=Telepathy}}/.test(m), true, 'discipline na macro');
-    eq(/{{pr=Yes}}/.test(m), true, 'PR na macro');
+    eq(/{{school=Telepathy}}/.test(m), true, 'discipline na macro via school');
+    eq(/{{sr=Yes}}/.test(m), true, 'PR na macro via sr');
     eq(/{{saving_throw=Will half}}/.test(m), true, 'save na macro');
     eq(/{{range=35 ft\.}} {{close=true}}/.test(m), true, 'range + flag close');
     eq(/{{targets=One creature}}/.test(m), true, 'targets na macro');
     eq(/{{duration=Instantaneous}}/.test(m), true, 'duration na macro');
-    eq(/{{manifesting_time=1 standard action}}/.test(m), true, 'manifesting time na macro');
-    eq(/{{display=Mental}}/.test(m), true, 'display na macro');
+    eq(/{{casting_time=1 standard action}}/.test(m), true, 'manifesting time na macro via casting_time');
+    eq(m.indexOf('PP Cost:') === -1 && m.indexOf('Augment:') === -1, true, 'sem PP/Aug injetados na descricao');
   });
 
   test('psionico: campos de catalogo vazios nao geram linhas quebradas', () => {
     mock.reset({'psionic-ability': 'INT-mod', 'INT-mod': 0, 'repeating_powers_abc_power-level': 1, 'repeating_powers_abc_power-name': 'Empty'});
     PFPsionics.updatePowerDC('abc');
     const m = mock.state.writes['repeating_powers_abc_power-macro'];
-    eq(/{{discipline=/.test(m), false, 'sem discipline vazia');
-    eq(/{{pr=/.test(m), false, 'sem PR vazia');
+    eq(/{{school=/.test(m), false, 'sem discipline vazia');
+    eq(/{{sr=/.test(m), false, 'sem PR vazia');
     eq(/{{range=/.test(m), false, 'sem range vazio');
     eq(/{{saving_throw=/.test(m), false, 'sem save vazio');
   });
@@ -438,7 +438,7 @@ function run() {
     eq(mock.state.writes['repeating_powers_abc_power-dc'], 17, '10 + 3 + 2 + dc-mod 2');
     eq(mock.state.writes['repeating_powers_abc_power-range-numeric'], 55, 'ML 10+2 -> Close 55');
     eq(/{{range=55}} {{close=true}}/.test(mock.state.writes['repeating_powers_abc_power-macro']), true, 'range numerico na macro');
-    eq(/ML Mod:\*\* \+2/.test(mock.state.writes['repeating_powers_abc_power-macro']), true, 'ML mod na descricao');
+    eq(mock.state.writes['repeating_powers_abc_power-pp-cost'], 3, 'PP derivado do nivel');
   });
 
   test('psionico: range nao-distancia nao gera distancia', () => {
