@@ -8,7 +8,11 @@ import * as PFUtils from './PFUtils';
 
 /** updatePP - Power Points da aba Psionic.
  * total = base + bonus ; bonus = max(0, floor(mod da habilidade-chave * ML / 2))
- * gastos = misc manual + soma das powers (usados x (custo + augment))
+ * gastos = misc manual + soma das powers (usados x custo base + aug PP gasto)
+ * aug PP gasto (power-aug-pp-spent) = soma manual de todos os augments pagos
+ * na linha (cada manifestacao pode ter um augment diferente); o campo Aug
+ * (power-augment-cost) e so referencia para o PP Cost da macro. Linhas antigas
+ * sem o campo sao migradas uma vez com o total legado (usados x augment).
  * restantes = total - gastos
  * @param {function} callback when done
  * @param {boolean} silently if true call SWUtils.setWrapper with silent
@@ -25,7 +29,7 @@ export function updatePP(callback, silently) {
       'STR-mod', 'DEX-mod', 'CON-mod', 'INT-mod', 'WIS-mod', 'CHA-mod'];
     _.each(ids, function (id) {
       var prefix = 'repeating_powers_' + SWUtils.getRepeatingIDStr(id);
-      fields.push(prefix + 'power-used', prefix + 'power-pp-cost', prefix + 'power-augment-cost');
+      fields.push(prefix + 'power-used', prefix + 'power-pp-cost', prefix + 'power-augment-cost', prefix + 'power-aug-pp-spent');
     });
     getAttrs(fields, function (v) {
       var setter = {};
@@ -43,8 +47,16 @@ export function updatePP(callback, silently) {
           var prefix = 'repeating_powers_' + SWUtils.getRepeatingIDStr(id),
             used = parseInt(v[prefix + 'power-used'], 10) || 0,
             cost = parseInt(v[prefix + 'power-pp-cost'], 10) || 0,
-            aug = parseInt(v[prefix + 'power-augment-cost'], 10) || 0;
-          spent += used * (cost + aug);
+            aug = parseInt(v[prefix + 'power-augment-cost'], 10) || 0,
+            augSpentRaw = v[prefix + 'power-aug-pp-spent'],
+            augSpent = parseInt(augSpentRaw, 10) || 0;
+          if (augSpentRaw === undefined) {
+            augSpent = used * aug;
+            if (augSpent !== 0) {
+              setter[prefix + 'power-aug-pp-spent'] = augSpent;
+            }
+          }
+          spent += used * cost + augSpent;
         });
         remaining = total - spent;
         if (bonus !== (parseInt(v['psionic-pp-bonus'], 10) || 0)) {
@@ -483,7 +495,7 @@ function registerEventHandlers() {
       updateRanges(updateAllPowers);
     }
   }));
-  on('change:repeating_powers:power-level change:repeating_powers:power-name change:repeating_powers:power-pp-cost change:repeating_powers:power-augment-cost change:repeating_powers:power-used change:repeating_powers:power-augment change:repeating_powers:power-description change:repeating_powers:power-discipline change:repeating_powers:power-pr change:repeating_powers:power-save change:repeating_powers:power-range-pick change:repeating_powers:power-range change:repeating_powers:power-targets change:repeating_powers:power-duration change:repeating_powers:power-cast-time change:repeating_powers:power-display change:repeating_powers:power-ml-mod change:repeating_powers:power-dc-mod change:repeating_powers:power-pen-mod change:repeating_powers:power-attack-macro change:repeating_powers:power-damage-macro change:repeating_powers:power-damage-type',
+  on('change:repeating_powers:power-level change:repeating_powers:power-name change:repeating_powers:power-pp-cost change:repeating_powers:power-augment-cost change:repeating_powers:power-used change:repeating_powers:power-aug-pp-spent change:repeating_powers:power-augment change:repeating_powers:power-description change:repeating_powers:power-discipline change:repeating_powers:power-pr change:repeating_powers:power-save change:repeating_powers:power-range-pick change:repeating_powers:power-range change:repeating_powers:power-targets change:repeating_powers:power-duration change:repeating_powers:power-cast-time change:repeating_powers:power-display change:repeating_powers:power-ml-mod change:repeating_powers:power-dc-mod change:repeating_powers:power-pen-mod change:repeating_powers:power-attack-macro change:repeating_powers:power-damage-macro change:repeating_powers:power-damage-type',
     TAS.callback(function eventUpdatePower(eventInfo) {
       TAS.debug('caught ' + eventInfo.sourceAttribute + ' event: ' + eventInfo.sourceType);
       if (eventInfo.sourceType === 'player' || eventInfo.sourceType === 'api') {

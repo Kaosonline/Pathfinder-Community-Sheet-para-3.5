@@ -309,16 +309,40 @@ function run() {
     eq(mock.state.writes['psionic-pp-remaining'], 4, 'restantes = 7 - 3');
   });
 
-  test('psionico: gastos automaticos = soma das powers usadas x (custo + augment)', () => {
+  test('psionico: gastos automaticos = misc + soma(usados x custo base + aug PP gasto)', () => {
     mock.state.sections = {powers: ['aaa', 'bbb']};
     mock.reset({
       'psionic-pp-base': 20, 'psionic-ml': 0, 'psionic-pp-misc': 1,
-      'repeating_powers_aaa_power-used': 2, 'repeating_powers_aaa_power-pp-cost': 3, 'repeating_powers_aaa_power-augment-cost': 1,
-      'repeating_powers_bbb_power-used': 1, 'repeating_powers_bbb_power-pp-cost': 2, 'repeating_powers_bbb_power-augment-cost': 0,
+      'repeating_powers_aaa_power-used': 2, 'repeating_powers_aaa_power-pp-cost': 3, 'repeating_powers_aaa_power-augment-cost': 1, 'repeating_powers_aaa_power-aug-pp-spent': 2,
+      'repeating_powers_bbb_power-used': 1, 'repeating_powers_bbb_power-pp-cost': 2, 'repeating_powers_bbb_power-augment-cost': 0, 'repeating_powers_bbb_power-aug-pp-spent': 0,
     });
     PFPsionics.updatePP();
-    eq(mock.state.writes['psionic-pp-spent'], 11, 'misc 1 + 2x4 + 1x2');
+    eq(mock.state.writes['psionic-pp-spent'], 11, 'misc 1 + (2x3 + 2) + 1x2');
     eq(mock.state.writes['psionic-pp-remaining'], 9, '20 - 11');
+    mock.state.sections = {};
+  });
+
+  test('psionico: augments variados na mesma power somam no Aug PP Spent', () => {
+    mock.state.sections = {powers: ['ccc']};
+    mock.reset({
+      'psionic-pp-base': 20, 'psionic-ml': 0, 'psionic-pp-misc': 0,
+      'repeating_powers_ccc_power-used': 3, 'repeating_powers_ccc_power-pp-cost': 3, 'repeating_powers_ccc_power-augment-cost': 2, 'repeating_powers_ccc_power-aug-pp-spent': 6,
+    });
+    PFPsionics.updatePP();
+    eq(mock.state.writes['psionic-pp-spent'], 15, '3 manifestacoes x base 3 + extras 2+4+0');
+    eq(mock.state.writes['psionic-pp-remaining'], 5, '20 - 15');
+    mock.state.sections = {};
+  });
+
+  test('psionico: linha antiga sem Aug PP Spent e migrada do total legado', () => {
+    mock.state.sections = {powers: ['ddd']};
+    mock.reset({
+      'psionic-pp-base': 20, 'psionic-ml': 0, 'psionic-pp-misc': 0,
+      'repeating_powers_ddd_power-used': 2, 'repeating_powers_ddd_power-pp-cost': 3, 'repeating_powers_ddd_power-augment-cost': 1,
+    });
+    PFPsionics.updatePP();
+    eq(mock.state.writes['psionic-pp-spent'], 8, 'total legado 2x(3+1) preservado');
+    eq(mock.state.writes['repeating_powers_ddd_power-aug-pp-spent'], 2, 'migracao grava usados x augment');
     mock.state.sections = {};
   });
 

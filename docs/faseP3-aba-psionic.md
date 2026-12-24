@@ -99,9 +99,13 @@ Espelhados da aba de magias:
 - Layout em tres blocos: Manifesting | Power Points
   (Total/Base/Bonus/**Spent automatico**/Misc manual/Remaining); Power Level
   Check | Power Ranges | Roll adjustments; Powers; Psi-like abilities.
-- **PP gastos automaticos**: `Spent = Misc + soma(powers: usados x (custo + augment))`,
+- **PP gastos automaticos**: `Spent = Misc + soma(powers: usados x custo base + Aug PP gasto)`,
   recalculado ao editar/adicionar/remover powers.
-- **Augment numerico** por power (`power-augment-cost`) somando no custo.
+- **Augment numerico** por power (`power-augment-cost`): custo extra de referencia
+  para o `PP Cost` da macro (base + Aug). O total de extras pagos na linha vai no
+  campo **Aug PP** (`power-aug-pp-spent`), que soma augments de valores diferentes
+  manifestados no mesmo poder. Linhas antigas sem o campo sao migradas uma vez
+  com o total legado (`usados x augment`) para preservar o `Spent` anterior.
 - **Resumo de powers por nivel** (1-9): contadores readonly (`psionic-powers-known-N`).
 - **Psi-like abilities**: secao repetivel com nome, usados, maximo, notas e macro
   gerada pelo worker.
