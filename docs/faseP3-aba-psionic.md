@@ -109,6 +109,26 @@ Espelhados da aba de magias:
 - 5 chaves i18n novas; harness com 73 asserts (PP automatico, augment,
   resumo por nivel, ranges).
 
+## Paridade com a aba Spells (2026-12-23)
+
+- **Filtro de nivel 1-9/All** na lista de powers (nav `.powersnav`, so CSS via
+  `:has`, sem worker) e **contraste dourado** do ativo no padrao das abas de Spells.
+- **Resumo por nivel** (1-9) ampliado com DC base (`psionic-power-dc-N`) via
+  helper unico `powerSaveDC`, recalculado tambem ao mudar a habilidade, seus mods
+  ou `savedc-misc/buff`.
+- **Penetracao de poder** (`psionic-sp-misc` -> `psionic-sp-total` com fallback
+  numerico) somada ao Power Level Check.
+- **Notas da manifestacao** (`psionic-notes`, `psionic-ml-note`, `psionic-pp-note`).
+- **Catalogo expandido de `repeating_powers`** em tres gavetas recolhiveis
+  (`Power Details`, `Modifiers`, `Attack/Damage`, ocultas no compacto):
+  Discipline, PR, Saving Throw, Range (tipo/texto + `power-range-numeric` via
+  `PFUtils.calculateSpellRanges` com `use_metrics`), Target/Area, Duration,
+  Manifesting Time, Display, ML Mod, DC Mod, Pen Mod, Attack/Damage e tipo de
+  dano; campos opcionais nao emitem linhas vazias na macro `pf_spell`.
+- **Sem logica vanciana**: nenhum `#Prep`, slots/dia, preparacao ou Spell Failure
+  arcano. Cards em 6px e inputs em 4px. Harness com 109 asserts; `final-check.py`
+  limpo.
+
 ## Pendente
 
 - Teste em jogo (fase 5): toggle ligado/desligado, PP, DC e macro das powers.

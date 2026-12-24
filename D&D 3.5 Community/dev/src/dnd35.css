@@ -8261,10 +8261,13 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     width: 33.33%;
 }
 
-/* catalogo da power: disciplina, PR, save, range, alvo, duracao, tempo, display */
-.charsheet .section-psionic .repeating_powers .custrepeating-border > .power-catalog {
-    display: flex;
+/* gavetas recolhiveis do catalogo da power (mesmo fluxo inline dos details existentes) */
+.charsheet .section-psionic .repeating_powers .custrepeating-border > details.power-drawer {
     flex: 1 1 100%;
+}
+
+.charsheet .section-psionic .repeating_powers .power-drawer .power-catalog {
+    display: flex;
     flex-wrap: wrap;
     gap: .15em .35em;
 }
