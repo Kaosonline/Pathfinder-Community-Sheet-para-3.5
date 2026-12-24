@@ -8301,37 +8301,42 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     gap: .15em .35em;
 }
 
-/* minimize/expandir por row: seta no padrao Minimize row (sem caixa de checkbox) */
+/* minimize/expandir por row: checkbox invisivel como area de clique e a seta
+   pintada no span irmao (padrao .counted + span da ficha). ::after em <input>
+   nao pinta, pois input e elemento substituido */
 .charsheet .section-psionic .repeating_powers .power-row-toggle {
     appearance: none;
     background: none;
     border: none;
     cursor: pointer;
-    display: inline-block;
     flex: 0 0 1.4em;
     height: 1.4em;
-    margin: 0 .2em 0 0;
-    opacity: 1;
+    margin: 0;
+    opacity: 0 !important;
     order: -2;
     position: relative;
     width: 1.4em;
-}
-
-.charsheet .section-psionic .repeating_powers .power-row-toggle::after {
-    color: inherit;
-    content: '▼';
-    display: block;
-    font-size: .9em;
-    line-height: 1.4em;
-    text-align: center;
-}
-
-.charsheet .section-psionic .repeating_powers .power-row-toggle:not(:checked)::after {
-    content: '►';
+    z-index: 2;
 }
 
 .charsheet .section-psionic .repeating_powers .power-row-toggle-label {
-    display: none;
+    flex: 0 0 1.4em;
+    font-size: .9em;
+    height: 1.4em;
+    line-height: 1.4em;
+    margin-left: calc(-1.4em - .35em);
+    order: -2;
+    pointer-events: none;
+    text-align: center;
+    width: 1.4em;
+}
+
+.charsheet .section-psionic .repeating_powers .power-row-toggle-label::before {
+    content: '▼';
+}
+
+.charsheet .section-psionic .repeating_powers .custrepeating-border:has(.power-row-toggle:not(:checked)) .power-row-toggle-label::before {
+    content: '►';
 }
 
 .charsheet .section-psionic .repeating_powers .custrepeating-border > .repeating-rollbutton {
