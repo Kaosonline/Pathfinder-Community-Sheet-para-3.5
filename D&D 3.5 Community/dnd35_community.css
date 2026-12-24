@@ -8301,25 +8301,38 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     gap: .15em .35em;
 }
 
-/* minimize/expandir por row: o Roll20 pode mover o .counted para o .repitem,
-   entao o estado e lido no ancestral .repitem (ou no proprio border, se la ficar) */
-.charsheet .section-psionic .repeating_powers .repitem > .counted,
-.charsheet .section-psionic .repeating_powers .custrepeating-border > .counted {
-    display: inline-block !important;
-    position: relative;
-    opacity: 1;
-    width: 1.4em;
-    height: 1.4em;
-    left: auto;
-    top: auto;
-    margin: 0 .2em 0 0;
+/* minimize/expandir por row: checkbox proprio, sem tocar no .counted do Roll20
+   (que e usado pelo sistema de repeating e pelo botao Add New Row) */
+.charsheet .section-psionic .repeating_powers .power-row-toggle {
+    appearance: none;
+    background-color: #fff;
+    border: 1px solid #3c2a1a;
+    border-radius: 4px;
     cursor: pointer;
-    z-index: 2;
+    display: inline-block;
+    flex: 0 0 1.4em;
+    height: 1.4em;
+    margin: 0 .2em 0 0;
+    opacity: 1;
     order: -2;
+    position: relative;
+    width: 1.4em;
 }
 
-.charsheet .section-psionic .repeating_powers .repitem > .counted + span,
-.charsheet .section-psionic .repeating_powers .custrepeating-border > .counted + span {
+.charsheet .section-psionic .repeating_powers .power-row-toggle::after {
+    color: #3c2a1a;
+    content: '−';
+    display: block;
+    font-size: 1.1em;
+    line-height: 1.2em;
+    text-align: center;
+}
+
+.charsheet .section-psionic .repeating_powers .power-row-toggle:not(:checked)::after {
+    content: '+';
+}
+
+.charsheet .section-psionic .repeating_powers .power-row-toggle-label {
     display: none;
 }
 
@@ -8327,16 +8340,14 @@ also if multiple repeating sects inside h2 they are 100% wide and only h2 is nar
     order: -1;
 }
 
-.charsheet .section-psionic .repeating_powers .repitem:has(> .counted:not(:checked)) .custrepeating-border > .power-catalog,
-.charsheet .section-psionic .repeating_powers .repitem:has(> .counted:not(:checked)) .custrepeating-border > details,
-.charsheet .section-psionic .repeating_powers .custrepeating-border:has(> .counted:not(:checked)) > .power-catalog,
-.charsheet .section-psionic .repeating_powers .custrepeating-border:has(> .counted:not(:checked)) > details {
+.charsheet .section-psionic .repeating_powers .custrepeating-border:has(> .power-row-toggle:not(:checked)) > .power-catalog,
+.charsheet .section-psionic .repeating_powers .custrepeating-border:has(> .power-row-toggle:not(:checked)) > details {
     display: none;
 }
 
 /* no editmode, seções avançadas fechadas por padrao (abrir sob demanda) */
-.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(.counted:not(:checked))) > details.power-drawer:not([open]),
-.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(.counted:not(:checked))) > details.extra-sect:not([open]) {
+.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(> .power-row-toggle:not(:checked))) > details.power-drawer:not([open]),
+.charsheet .pf-wrapper.is-editmode .section-psionic .repeating_powers .custrepeating-border:not(:has(> .power-row-toggle:not(:checked))) > details.extra-sect:not([open]) {
     flex: 0 1 auto;
 }
 
